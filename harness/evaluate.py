@@ -1,0 +1,97 @@
+#!/usr/bin/env python3
+"""Run a set of solvers on a set of instances and seeds, one run per evaluation slot.
+
+Each slot is a fixed cpuset (EVAL_SLOTS); runs never share CPUs. The run order is seed-major,
+so partial results cover all solvers and instances evenly. Resumable: a run whose record
+already exists is skipped. Appends one row per run to the scores CSV.
+
+usage: evaluate.py --solvers name=/path/to/bin[::arg template] ... --instances DIR --ids m01 m02 ...
+                   --seeds 1 2 ... --slots "0,2,4,6;1,3,5,7" --out DIR --scores FILE
+"""
+import argparse
+import concurrent.futures as cf
+import csv
+import json
+import os
+import pathlib
+import queue
+import shlex
+import subprocess
+import sys
+import threading
+import time
+
+HARNESS = pathlib.Path(__file__).resolve().parent
+FIELDS = ["solver", "instance", "seed", "feasible", "violations", "cost", "wall_s", "over_time_limit",
+          "killed_at_hard_limit", "exit_code", "peak_solver_tasks", "peak_memory_bytes", "cpus", "solution"]
+
+
+def main():
+    p = argparse.ArgumentParser()
+    p.add_argument("--solvers", nargs="+", required=True)
+    p.add_argument("--instances", required=True)
+    p.add_argument("--ids", nargs="+", required=True)
+    p.add_argument("--seeds", nargs="+", type=int, required=True)
+    p.add_argument("--slots", required=True)
+    p.add_argument("--limit", type=int, required=True)
+    p.add_argument("--out", required=True)
+    p.add_argument("--scores", required=True)
+    a = p.parse_args()
+
+    solvers = {}
+    for spec in a.solvers:
+        name, rest = spec.split("=", 1)
+        binpath, _, tmpl = rest.partition("::")
+        solvers[name] = (binpath, shlex.split(tmpl) if tmpl else [])
+    out = pathlib.Path(a.out)
+    jobs = [(s, i, seed) for seed in a.seeds for i in a.ids for s in solvers]
+    todo = [j for j in jobs if not (out / "records" / j[0] / f"{j[1]}_s{j[2]}.json").exists()]
+    slots = queue.Queue()
+    for cs in a.slots.split(";"):
+        slots.put(cs.strip())
+    nslots = slots.qsize()
+    print(f"{len(jobs)} runs, {len(jobs) - len(todo)} done, {len(todo)} to go on {nslots} slot(s); "
+          f"about {len(todo) * (a.limit + 10) / nslots / 3600:.1f} h", flush=True)
+
+    lock = threading.Lock()
+    scores = pathlib.Path(a.scores)
+    scores.parent.mkdir(parents=True, exist_ok=True)
+    if not scores.exists():
+        with open(scores, "w", newline="") as f:
+            csv.writer(f).writerow(FIELDS)
+
+    def run(job):
+        name, inst, seed = job
+        binpath, tmpl = solvers[name]
+        cpus = slots.get()
+        try:
+            rec = out / "records" / name / f"{inst}_s{seed}.json"
+            sol = out / "solutions" / name / f"{inst}_s{seed}.json"
+            tmp = rec.with_suffix(".partial.json")
+            cmd = [str(HARNESS / "run_one.sh"), "--cpus", cpus, "--instance", os.path.join(a.instances, f"{inst}.json"),
+                   "--out", str(sol), "--seed", str(seed), "--limit", str(a.limit), "--record", str(tmp),
+                   "--", binpath, *tmpl]
+            subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL)
+            r = json.loads(tmp.read_text())
+            for ext in (".validator.txt", ".stdout.log", ".stderr.log"):
+                src = tmp.with_name(tmp.name.removesuffix(".json") + ext)
+                if src.exists():
+                    src.rename(rec.with_name(rec.name.removesuffix(".json") + ext))
+            tmp.rename(rec)
+            row = {**r, "solver": name, "solution": str(sol.relative_to(out)) if sol.exists() else ""}
+            with lock:
+                with open(scores, "a", newline="") as f:
+                    csv.DictWriter(f, FIELDS, extrasaction="ignore").writerow(row)
+                print(f"{time.strftime('%F %T')} {name} {inst} s{seed}: "
+                      f"{'feasible' if r['feasible'] else 'INFEASIBLE'} cost={r['cost']} wall={r['wall_s']}s", flush=True)
+        finally:
+            slots.put(cpus)
+
+    with cf.ThreadPoolExecutor(nslots) as ex:
+        for f in cf.as_completed([ex.submit(run, j) for j in todo]):
+            if f.exception():
+                print(f"run failed: {f.exception()}", file=sys.stderr, flush=True)
+
+
+if __name__ == "__main__":
+    main()

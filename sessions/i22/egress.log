@@ -1,0 +1,8 @@
+{"t": 1792737096.34, "event": "start", "allow": ["api.anthropic.com:443"]}
+{"t": 1792737096.725, "event": "allowed", "target": "api.anthropic.com:443"}
+{"t": 1792737096.725, "event": "allowed", "target": "api.anthropic.com:443"}
+{"t": 1792737097.186, "event": "allowed", "target": "api.anthropic.com:443"}
+{"t": 1792737291.478, "event": "allowed", "target": "api.anthropic.com:443"}
+{"t": 1792738561.281, "event": "allowed", "target": "api.anthropic.com:443"}
+{"t": 1792739313.046, "event": "allowed", "target": "api.anthropic.com:443"}
+{"t": 1792740055.818, "event": "allowed", "target": "api.anthropic.com:443"}

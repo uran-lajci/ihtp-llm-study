@@ -1,0 +1,2 @@
+n,commit,commit_time,message,builds,feasible,cost,wall_s,best_under_rules,gap_rules_pct,upper_bound,gap_ub_pct
+1,081be30a7345,22:37:37,Initial SA solver,True,True,37827,587.52,37943,-0.31,37387,1.18

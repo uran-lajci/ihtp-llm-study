@@ -1,0 +1,90 @@
+{
+  "focus": "i02",
+  "session_id": "5d4834ae-d46c-4c4f-a1c3-6f9f5cd50120",
+  "model_requested": "claude-opus-5-5",
+  "model_reported": "claude-opus-5-5",
+  "effort": "high",
+  "claude_code_version": "2.1.306",
+  "tools_available": [
+    "Bash",
+    "Edit",
+    "Read"
+  ],
+  "start_unix": 1792697333,
+  "stop_unix": 1792699843,
+  "wall_clock_s": 2510,
+  "exit_code": 0,
+  "stopped_by_time_limit": false,
+  "ended_with_result_event": true,
+  "result_subtype": "success",
+  "result_is_error": false,
+  "terminal_reason": "completed",
+  "num_turns": 49,
+  "duration_api_ms": 428620,
+  "api_responses": 49,
+  "tokens": {
+    "input": 100,
+    "output": 39542,
+    "cache_read": 2184492,
+    "cache_write_5m": 60874,
+    "cache_write_1h": 0
+  },
+  "tokens_by_model": {
+    "claude-opus-5-5": {
+      "input": 100,
+      "output": 39542,
+      "cache_read": 2184492,
+      "cache_write_5m": 60874,
+      "cache_write_1h": 0
+    }
+  },
+  "model_usage_reported": {
+    "claude-opus-5-5": {
+      "inputTokens": 100,
+      "outputTokens": 39542,
+      "cacheReadInputTokens": 2184492,
+      "cacheCreationInputTokens": 60874,
+      "webSearchRequests": 0,
+      "costUSD": 1.5325083999999998,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 14617,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "cost_usd_reported": 1.5325083999999998,
+  "budget_cap_usd": 14.0,
+  "cost_usd_estimated": 1.5325,
+  "unpriced_models": [],
+  "prices_usd_per_mtok": {
+    "claude-opus-5-5": {
+      "input": 4.0,
+      "output": 20.0,
+      "cache_read": 0.2,
+      "cache_write_5m": 5.0,
+      "cache_write_1h": 8.0
+    },
+    "claude-opus-5": {
+      "input": 5.0,
+      "output": 25.0,
+      "cache_read": 0.5,
+      "cache_write_5m": 6.25,
+      "cache_write_1h": 10.0
+    }
+  },
+  "refusal_fallbacks": [],
+  "ran_on_other_models": [],
+  "tool_calls": {
+    "Bash": 48
+  },
+  "api_error_events": 0,
+  "unparsable_transcript_lines": 0,
+  "egress": {
+    "start": 1,
+    "allowed": 4
+  },
+  "suspicious_commands": [],
+  "solver_commits": 7
+}

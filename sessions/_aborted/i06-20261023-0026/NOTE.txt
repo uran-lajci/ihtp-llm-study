@@ -1,0 +1,1 @@
+Session stopped at 00:52 after 26 minutes when the agent's own test runs exceeded the 10 GB session memory cap (OOM kill of the solver processes and Claude Code). The user decided to rerun i06; this attempt is not part of the study.

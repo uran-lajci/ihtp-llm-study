@@ -1,0 +1,2 @@
+$ g++ -O3 -std=c++20 -pthread -Iinclude solver/*.cpp -o solver/ihtp
+exit code: 0

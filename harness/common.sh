@@ -1,0 +1,69 @@
+# Shared settings and helpers for the harness scripts. Source it; do not run it.
+set -euo pipefail
+
+STUDY_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+HARNESS="$STUDY_ROOT/harness"
+TEMPLATE="$STUDY_ROOT/workspace_template"
+WORK="$STUDY_ROOT/work"              # scratch space, not part of the record (gitignored)
+# shellcheck source=../config/versions.txt
+source "$STUDY_ROOT/config/versions.txt"
+
+INSTANCE_IDS=$(printf 'i%02d ' $(seq 1 30))
+HIDDEN_IDS=$(printf 'm%02d ' $(seq 1 30))
+
+log() { printf '[%s] %s\n' "$(date '+%F %T')" "$*" >&2; }
+die() { log "ERROR: $*"; exit 1; }
+
+valid_focus() { [[ " $INSTANCE_IDS " == *" $1 "* ]] || die "unknown focus instance '$1' (expected i01..i30)"; }
+
+check_versions() {
+  local gxx cc
+  gxx=$(g++ -dumpfullversion)
+  [[ "$gxx" == "$GXX_VERSION" ]] || die "g++ is $gxx, config expects $GXX_VERSION"
+  [[ -x "$CLAUDE_BIN" ]] || die "Claude Code binary not found at $CLAUDE_BIN"
+  cc=$("$CLAUDE_BIN" --version | awk '{print $1}')
+  [[ "$cc" == "$CLAUDE_CODE_VERSION" ]] || die "Claude Code is $cc, config expects $CLAUDE_CODE_VERSION"
+  command -v bwrap >/dev/null || die "bubblewrap (bwrap) is required"
+  command -v systemd-run >/dev/null || die "systemd-run is required"
+}
+
+# bwrap arguments for a minimal read-only system: /usr, /etc, fresh /tmp, /proc and /dev.
+# No host home directory, no study repository. Callers add their own binds.
+# --unshare-all includes the network namespace, so the sandbox only has loopback.
+sandbox_base_args() {
+  printf '%s\n' \
+    --unshare-all --die-with-parent --new-session \
+    --ro-bind /usr /usr --ro-bind /etc /etc \
+    --symlink usr/bin /bin --symlink usr/sbin /sbin \
+    --symlink usr/lib /lib --symlink usr/lib64 /lib64 \
+    --proc /proc --dev /dev --tmpfs /tmp \
+    --clearenv --setenv PATH /usr/local/bin:/usr/bin:/bin --setenv LANG C.UTF-8
+}
+
+# Build the official validator once (trusted code, runs on the host).
+validator_bin() {
+  local bin="$WORK/bin/validator"
+  if [[ ! -x "$bin" ]]; then
+    mkdir -p "$WORK/bin"
+    g++ -O3 -std=c++20 -I"$TEMPLATE/include" "$TEMPLATE/validator/IHTP_Validator.cc" -o "$bin"
+  fi
+  echo "$bin"
+}
+
+# Compile a solver source tree with the exact study command, inside a network-less sandbox.
+# usage: build_solver <src_root containing solver/> <log_file>; produces <src_root>/solver/ihtp
+build_solver() {
+  local root="$1" logf="$2"
+  mkdir -p "$root/include"
+  cp "$TEMPLATE/include/json.hpp" "$root/include/json.hpp"
+  rm -f "$root/solver/ihtp"
+  local -a base; mapfile -t base < <(sandbox_base_args)
+  set +e
+  timeout 600 bwrap "${base[@]}" --bind "$root" /build --chdir /build \
+    bash -c 'echo "$ g++ -O3 -std=c++20 -pthread -Iinclude solver/*.cpp -o solver/ihtp"; g++ -O3 -std=c++20 -pthread -Iinclude solver/*.cpp -o solver/ihtp' \
+    >"$logf" 2>&1
+  local rc=$?
+  set -e
+  echo "exit code: $rc" >>"$logf"
+  [[ $rc -eq 0 && -x "$root/solver/ihtp" ]]
+}

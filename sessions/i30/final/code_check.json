@@ -1,0 +1,17 @@
+{
+  "files": {
+    ".gitignore": 5,
+    "main.cpp": 19806
+  },
+  "total_bytes": 19811,
+  "non_standard_includes": [],
+  "findings": [
+    {
+      "file": ".gitignore",
+      "check": "non_source_file",
+      "line": 0,
+      "text": ""
+    }
+  ],
+  "needs_review": true
+}

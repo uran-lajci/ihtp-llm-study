@@ -1,0 +1,51 @@
+# Fixed for all sessions and evaluation runs. Sourced by the harness scripts (bash syntax).
+# Changing any value after the first session is a protocol deviation and must be recorded.
+
+# Agent
+MODEL=claude-opus-5-5
+EFFORT=high
+CLAUDE_CODE_VERSION=2.1.306
+CLAUDE_BIN="$HOME/.local/share/claude/versions/2.1.306"
+GXX_VERSION=13.3.0
+
+# Development sessions
+SESSION_SECONDS=3600              # wall-clock budget per session
+SESSION_CPUS=0,2,4,6              # logical CPUs for the whole session (4 physical cores, one SMT thread each)
+SESSION_MEMORY=10G                # memory cap for the whole session (agent + its test runs)
+# What happens when Opus 5.5's safeguards refuse a request: "on" lets Claude Code switch the rest
+# of the session to FALLBACK_MODEL (its default); "off" sets the undocumented
+# CLAUDE_CODE_DISABLE_REFUSAL_FALLBACK=1, so the model stays fixed and the refusal is recorded.
+REFUSAL_FALLBACK=off
+MAX_BUDGET_USD=14                 # safety cap passed to --max-budget-usd; set below the account balance so
+                                  # running out of credit ends a session cleanly instead of stalling it
+API_ALLOWED_HOSTS="api.anthropic.com:443"   # the only egress the session has, via the harness proxy
+
+# Solver runs (final-solver selection, evaluation, calibration)
+TIME_LIMIT=600                    # seconds, passed to the solver
+GRACE_SECONDS=5                   # hard kill at TIME_LIMIT + GRACE_SECONDS; runs past TIME_LIMIT are flagged
+RUN_MEMORY=8G                     # memory cap per solver run
+SELECT_SEED=1                     # seed of the 600 s selection run
+EVAL_SEEDS="1 2 3 4 5 6 7 8 9 10"
+# One evaluation slot per entry (';'-separated cpusets). Each slot runs one 4-thread run at a time.
+# This machine (Ryzen 5 5600H, 6 cores) fits one slot; set more slots on the evaluation server.
+EVAL_SLOTS="0,2,4,6"
+
+# Calibration solver (SDU-IMADA, open source, 2nd in IHTC-2024)
+SDU_REPO=https://github.com/Arthod/ihtc2024-imada-submission
+SDU_COMMIT=7a3ed16d20dc1d07fa52dd70e3dd0d20dc662bba
+
+# Prices for estimating the cost of sessions that end without a result event (USD per million tokens).
+# Claude Opus 5.5 first-party API rates; cache writes at 1.25x (5 min) and 2x (1 h) of input.
+PRICE_INPUT=4.00
+PRICE_OUTPUT=20.00
+PRICE_CACHE_WRITE_5M=5.00
+PRICE_CACHE_WRITE_1H=8.00
+PRICE_CACHE_READ=0.20
+# Model Claude Code switches to when Opus 5.5's safeguards refuse a request (seen in the smoke test),
+# priced so such sessions can still be estimated. Claude Opus 5 first-party rates.
+FALLBACK_MODEL=claude-opus-5
+FALLBACK_PRICE_INPUT=5.00
+FALLBACK_PRICE_OUTPUT=25.00
+FALLBACK_PRICE_CACHE_WRITE_5M=6.25
+FALLBACK_PRICE_CACHE_WRITE_1H=10.00
+FALLBACK_PRICE_CACHE_READ=0.50
