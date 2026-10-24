@@ -211,7 +211,7 @@ This procedure reproduces the published ranks of the finalists exactly (checked 
 
 | Item | Setting |
 |---|---|
-| Cores | 64. Planned: 15 parallel runs × 4 cores; the 4 spare cores take the system, validator and harness. If the 64 are hardware threads (32 physical cores), 8 parallel runs with one thread per physical core, and all server times double |
+| Cores | 64 hardware threads = 32 physical cores on 2 sockets (checked by `server_setup.sh`, 24 Oct 2026). 7 parallel runs × 4 physical cores, one hardware thread per core, slots within one socket; 4 cores are left to the system, validator and harness. The server times in this plan assume 15 runs and are therefore about ×2.1: E3 ≈ 51 h, all server parts ≈ 414 h (17 days) |
 | Software | Linux with bubblewrap, a systemd user session with lingering, g++ 13.3.0, Python 3; Claude Code is not needed. Another g++ is accepted only with `IHTP_ALLOW_GXX=1` and recorded in `run.log` |
 | Memory | runs are capped at 8 GB; the solvers measured so far use under 10 MB |
 | Configuration | `harness/server_setup.sh` writes the slots to `work/eval_slots.txt`: 4 physical cores per slot, one hardware thread per core, the first 4 cores left to the system (15 slots on 64 cores). `config/versions.txt` keeps the laptop slot as fallback |
