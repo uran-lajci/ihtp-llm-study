@@ -9,6 +9,9 @@
 # Run harness/server_setup.sh once on a new machine first.
 source "$(dirname "$0")/common.sh"
 check_eval_env
+# Two copies would share the slots and halve every run's CPU time.
+exec 9>"$WORK/e3.lock"
+flock -n 9 || die "E3 is already running on this machine (another run_e3.sh holds $WORK/e3.lock)"
 [[ -s "$WORK/eval_slots.txt" ]] || die "no evaluation slots for this machine; run harness/server_setup.sh first"
 SLOTS=$(eval_slots)
 
