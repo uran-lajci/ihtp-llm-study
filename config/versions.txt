@@ -5,7 +5,7 @@
 MODEL=claude-opus-5-5
 EFFORT=high
 CLAUDE_CODE_VERSION=2.1.306
-CLAUDE_BIN="$HOME/.local/share/claude/versions/2.1.306"
+CLAUDE_BIN="$HOME/.local/share/ihtp-study/claude-2.1.306"   # installed by harness/pin_claude.sh (moved from the auto-updater folder on 24 Oct 2026, same release)
 GXX_VERSION=13.3.0
 
 # Development sessions
@@ -19,6 +19,11 @@ REFUSAL_FALLBACK=off
 MAX_BUDGET_USD=14                 # safety cap passed to --max-budget-usd; set below the account balance so
                                   # running out of credit ends a session cleanly instead of stalling it
 API_ALLOWED_HOSTS="api.anthropic.com:443"   # the only egress the session has, via the harness proxy
+
+# Analysis sessions (A1, A2, L): same agent and sandbox as the development sessions
+ANALYSIS_SECONDS=1800             # wall-clock budget per analysis session
+ANALYSIS_BUDGET_USD=5             # --max-budget-usd per analysis session
+PAPERS_DIR="$HOME/Documents/ihtp-llm/papers"   # the literature PDFs (not in the repository); keys in literature/papers_index.csv
 
 # Solver runs (final-solver selection, evaluation, calibration)
 TIME_LIMIT=600                    # seconds, passed to the solver
