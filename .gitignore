@@ -1,5 +1,6 @@
 work/
 __pycache__/
-.env# Paper analysis sessions: the logs contain the papers' text; only the codings are committed
+.env
+# Paper analysis sessions: the logs contain the papers' text; only the codings are committed
 analysis/lpaper/*/transcript.jsonl
 analysis/lpaper/*/claude_logs/
