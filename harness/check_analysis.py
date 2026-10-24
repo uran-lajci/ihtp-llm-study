@@ -11,11 +11,13 @@ fails the check is not merged; it is reported and rerun or corrected by hand (an
 """
 import csv
 import json
+import os
 import pathlib
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-CB = json.loads((ROOT / "prompts" / "codebook.json").read_text())
+# IHTP_CODEBOOK selects another codebook file, e.g. the version an earlier session saw (for repeats).
+CB = json.loads(pathlib.Path(os.environ.get("IHTP_CODEBOOK", ROOT / "prompts" / "codebook.json")).read_text())
 FIELDS = CB["method_fields"]
 
 

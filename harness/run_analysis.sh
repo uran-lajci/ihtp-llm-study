@@ -7,6 +7,7 @@
 #   harness/run_analysis.sh a2 all            all 30 sessions together (needs every A1 output)
 #   harness/run_analysis.sh lsynth all        literature vs agent (needs the L outputs and A2)
 #   harness/run_analysis.sh --rep 2 a1 i07    repeat for the agreement check; writes analysis/a1/i07.r2/
+#   IHTP_CODEBOOK=<file> harness/run_analysis.sh ...   use another codebook file (repeats use the one the originals saw)
 #
 # The workspace holds only the inputs of that kind (below) and the codebook; the agent writes its
 # results to output/, which is checked with harness/check_analysis.py. Time and budget limits are
@@ -33,6 +34,7 @@ EGRESS=$(mktemp -d "${TMPDIR:-/tmp}/ihtp-egress.XXXXXX")
 ( umask 077; printf '%s' "$ANTHROPIC_API_KEY" >"$RUN/secret/api_key" )
 W="$RUN/workspace"
 python3 "$HARNESS/check_analysis.py" codebook >"$W/codebook.md"
+cp "$W/codebook.md" "$OUT/codebook.md"     # the codebook this session saw
 problem() { mkdir -p "$W/problem"; cp "$TEMPLATE/problem/ihtp_description.pdf" "$W/problem/"; pdftotext -layout "$W/problem/ihtp_description.pdf" "$W/problem/ihtp_description.txt"; }
 
 case "$KIND" in

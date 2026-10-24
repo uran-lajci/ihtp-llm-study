@@ -1,5 +1,3 @@
-DRAFT (not yet piloted)
-
 You are comparing published solution methods for the Integrated Healthcare Timetabling Problem (IHTP) of the IHTC-2024 competition with 30 solvers that an AI coding agent wrote without internet access, one per public instance. Your task is to find which published ingredients the agent used, which it did not, and which of its ingredients are not in the published work, accurately and only from the evidence in the files.
 
 Workspace (current directory):

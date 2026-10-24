@@ -18,6 +18,7 @@ How the first (initial) solution is built.
 | `repair` | an explicit repair phase that removes violations after construction |
 | `none` | no separate construction; the search starts from a trivial state |
 | `other` | anything else |
+| `unknown` | not stated in the paper (papers only; added 24 Oct 2026 after the paper sessions had run) |
 
 ### `moves` (several)
 
@@ -39,6 +40,7 @@ Neighbourhood moves (local search operators) used during the search.
 | `nurse_block` | assign one nurse to a block of shifts (a patient's stay, consecutive shifts of a room) |
 | `nurse_reoptimize` | reassign nurses for a whole day, shift or room exactly or greedily |
 | `other` | anything else |
+| `unknown` | not stated in the paper (papers only; added 24 Oct 2026 after the paper sessions had run) |
 
 ### `search` (several)
 
@@ -59,6 +61,7 @@ Search framework(s). Several codes when the method combines frameworks (for exam
 | `mip` | mixed-integer or integer linear programming |
 | `cp` | constraint programming |
 | `other` | anything else |
+| `unknown` | not stated in the paper (papers only; added 24 Oct 2026 after the paper sessions had run) |
 
 ### `acceptance`
 
@@ -72,6 +75,7 @@ Main acceptance rule of the local search.
 | `improving_only` | accept only improving (or equal) moves |
 | `not_applicable` | no local search acceptance (for example a pure exact method) |
 | `other` | anything else |
+| `unknown` | not stated in the paper (papers only; added 24 Oct 2026 after the paper sessions had run) |
 
 ### `cooling`
 
@@ -86,6 +90,7 @@ How the temperature or threshold changes over the run.
 | `constant` | fixed |
 | `not_applicable` | no temperature or threshold |
 | `other` | anything else |
+| `unknown` | not stated in the paper (papers only; added 24 Oct 2026 after the paper sessions had run) |
 
 ### `restarts` (several)
 
@@ -100,6 +105,7 @@ Mechanisms that restart or diversify the search.
 | `perturbation` | explicit random perturbation of the current solution |
 | `final_polish` | a separate intensification phase at the end |
 | `other` | anything else |
+| `unknown` | not stated in the paper (papers only; added 24 Oct 2026 after the paper sessions had run) |
 
 ### `hard_constraints`
 
@@ -111,6 +117,7 @@ How the hard constraints are handled during the search.
 | `penalised` | violations allowed with a penalty in the objective |
 | `mixed` | some hard constraints kept, others penalised |
 | `other` | anything else |
+| `unknown` | not stated in the paper (papers only; added 24 Oct 2026 after the paper sessions had run) |
 
 ### `evaluation`
 
@@ -122,6 +129,7 @@ How the cost of a move is computed.
 | `partial` | incremental for some cost components, full recomputation for others |
 | `full` | the whole solution is re-evaluated |
 | `not_applicable` | no move evaluation (for example a pure exact method) |
+| `unknown` | not stated in the paper (papers only; added 24 Oct 2026 after the paper sessions had run) |
 
 ### `threading` (several)
 
@@ -135,6 +143,7 @@ Use of parallel threads. Several codes when they combine (for example threads wi
 | `portfolio` | threads run different algorithms or parameter settings |
 | `parallel_solver` | parallelism only inside an external solver (for example a MIP solver) |
 | `other` | anything else |
+| `unknown` | not stated in the paper (papers only; added 24 Oct 2026 after the paper sessions had run) |
 
 ### `decomposition` (several)
 
@@ -147,6 +156,7 @@ Whether the problem is split into parts that are solved separately.
 | `nurses_separate` | nurse assignment solved by a separate sub-procedure inside the search |
 | `by_time` | split by days or time windows |
 | `other` | anything else |
+| `unknown` | not stated in the paper (papers only; added 24 Oct 2026 after the paper sessions had run) |
 
 ### `exact_component` (several)
 
@@ -161,6 +171,7 @@ Exact or mathematical-programming components.
 | `matching` | assignment, matching or flow algorithm |
 | `bounds` | lower bounds computed to guide or evaluate |
 | `other` | anything else |
+| `unknown` | not stated in the paper (papers only; added 24 Oct 2026 after the paper sessions had run) |
 
 ## Change labels (several)
 

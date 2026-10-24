@@ -1,5 +1,3 @@
-DRAFT (not yet piloted)
-
 You are comparing 30 solvers that an AI coding agent wrote for the Integrated Healthcare Timetabling Problem (IHTP) of the IHTC-2024 competition, one per public instance (i01–i30), each in a separate one-hour session that started from an empty repository with the same prompt. Your task is to describe what kinds of solver were built across the 30 sessions, accurately and only from the evidence in the files.
 
 Workspace (current directory):

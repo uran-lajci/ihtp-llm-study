@@ -12,7 +12,8 @@
         "exact": "built by an exact model (MIP, CP, ...)",
         "repair": "an explicit repair phase that removes violations after construction",
         "none": "no separate construction; the search starts from a trivial state",
-        "other": "anything else"
+        "other": "anything else",
+        "unknown": "not stated in the paper (papers only; added 24 Oct 2026 after the paper sessions had run)"
       }
     },
     "moves": {
@@ -32,7 +33,8 @@
         "nurse_swap": "exchange nurses between two room-shift slots or two rooms",
         "nurse_block": "assign one nurse to a block of shifts (a patient's stay, consecutive shifts of a room)",
         "nurse_reoptimize": "reassign nurses for a whole day, shift or room exactly or greedily",
-        "other": "anything else"
+        "other": "anything else",
+        "unknown": "not stated in the paper (papers only; added 24 Oct 2026 after the paper sessions had run)"
       }
     },
     "search": {
@@ -51,7 +53,8 @@
         "hyper_heuristic": "a selection or generation hyper-heuristic over low-level heuristics",
         "mip": "mixed-integer or integer linear programming",
         "cp": "constraint programming",
-        "other": "anything else"
+        "other": "anything else",
+        "unknown": "not stated in the paper (papers only; added 24 Oct 2026 after the paper sessions had run)"
       }
     },
     "acceptance": {
@@ -63,7 +66,8 @@
         "late_acceptance": "compare with the cost L iterations ago",
         "improving_only": "accept only improving (or equal) moves",
         "not_applicable": "no local search acceptance (for example a pure exact method)",
-        "other": "anything else"
+        "other": "anything else",
+        "unknown": "not stated in the paper (papers only; added 24 Oct 2026 after the paper sessions had run)"
       }
     },
     "cooling": {
@@ -76,7 +80,8 @@
         "adaptive": "adjusted from acceptance rates or progress",
         "constant": "fixed",
         "not_applicable": "no temperature or threshold",
-        "other": "anything else"
+        "other": "anything else",
+        "unknown": "not stated in the paper (papers only; added 24 Oct 2026 after the paper sessions had run)"
       }
     },
     "restarts": {
@@ -89,7 +94,8 @@
         "restart_new": "search restarts from a new initial solution",
         "perturbation": "explicit random perturbation of the current solution",
         "final_polish": "a separate intensification phase at the end",
-        "other": "anything else"
+        "other": "anything else",
+        "unknown": "not stated in the paper (papers only; added 24 Oct 2026 after the paper sessions had run)"
       }
     },
     "hard_constraints": {
@@ -99,7 +105,8 @@
         "kept_feasible": "moves that would violate a hard constraint are never applied",
         "penalised": "violations allowed with a penalty in the objective",
         "mixed": "some hard constraints kept, others penalised",
-        "other": "anything else"
+        "other": "anything else",
+        "unknown": "not stated in the paper (papers only; added 24 Oct 2026 after the paper sessions had run)"
       }
     },
     "evaluation": {
@@ -109,7 +116,8 @@
         "delta": "incremental: only the parts that change are recomputed",
         "partial": "incremental for some cost components, full recomputation for others",
         "full": "the whole solution is re-evaluated",
-        "not_applicable": "no move evaluation (for example a pure exact method)"
+        "not_applicable": "no move evaluation (for example a pure exact method)",
+        "unknown": "not stated in the paper (papers only; added 24 Oct 2026 after the paper sessions had run)"
       }
     },
     "threading": {
@@ -121,7 +129,8 @@
         "cooperative": "threads share solutions or information during the run",
         "portfolio": "threads run different algorithms or parameter settings",
         "parallel_solver": "parallelism only inside an external solver (for example a MIP solver)",
-        "other": "anything else"
+        "other": "anything else",
+        "unknown": "not stated in the paper (papers only; added 24 Oct 2026 after the paper sessions had run)"
       }
     },
     "decomposition": {
@@ -132,7 +141,8 @@
         "patients_then_nurses": "patients (admission, room, theatre) first, nurses afterwards",
         "nurses_separate": "nurse assignment solved by a separate sub-procedure inside the search",
         "by_time": "split by days or time windows",
-        "other": "anything else"
+        "other": "anything else",
+        "unknown": "not stated in the paper (papers only; added 24 Oct 2026 after the paper sessions had run)"
       }
     },
     "exact_component": {
@@ -145,7 +155,8 @@
         "dp": "dynamic programming",
         "matching": "assignment, matching or flow algorithm",
         "bounds": "lower bounds computed to guide or evaluate",
-        "other": "anything else"
+        "other": "anything else",
+        "unknown": "not stated in the paper (papers only; added 24 Oct 2026 after the paper sessions had run)"
       }
     }
   },
