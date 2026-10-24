@@ -46,6 +46,14 @@ eval_slots() {
   if [[ -s "$WORK/eval_slots.txt" ]]; then cat "$WORK/eval_slots.txt"; else echo "$EVAL_SLOTS"; fi
 }
 
+# Only one experiment may use the evaluation slots at a time: two would share the slots and
+# halve every run's CPU time. The lock is held until the calling script exits.
+lock_eval_slots() {
+  mkdir -p "$WORK"
+  exec 9>"$WORK/eval.lock"
+  flock -n 9 || die "another experiment is already running on this machine (it holds $WORK/eval.lock)"
+}
+
 # bwrap arguments for a minimal read-only system: /usr, /etc, fresh /tmp, /proc and /dev.
 # No host home directory, no study repository. Callers add their own binds.
 # --unshare-all includes the network namespace, so the sandbox only has loopback.
