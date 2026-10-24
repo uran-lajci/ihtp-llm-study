@@ -123,9 +123,9 @@ How the cost of a move is computed.
 | `full` | the whole solution is re-evaluated |
 | `not_applicable` | no move evaluation (for example a pure exact method) |
 
-### `threading`
+### `threading` (several)
 
-Use of parallel threads.
+Use of parallel threads. Several codes when they combine (for example threads with different settings that also share solutions: 'portfolio;cooperative'). Changed from one code to several on 24 Oct 2026, after all analysis sessions had run.
 
 | Code | Meaning |
 |---|---|

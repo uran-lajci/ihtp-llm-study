@@ -113,8 +113,8 @@
       }
     },
     "threading": {
-      "multi": false,
-      "about": "Use of parallel threads.",
+      "multi": true,
+      "about": "Use of parallel threads. Several codes when they combine (for example threads with different settings that also share solutions: 'portfolio;cooperative'). Changed from one code to several on 24 Oct 2026, after all analysis sessions had run.",
       "codes": {
         "single": "one thread",
         "independent": "several threads run independent searches; the best is kept at the end",
@@ -191,9 +191,64 @@
     }
   },
   "files": {
-    "version_features.csv": ["instance", "version", "lines", "construction", "moves", "search", "acceptance", "cooling", "restarts", "hard_constraints", "evaluation", "threading", "decomposition", "exact_component", "notes"],
-    "changes.csv": ["instance", "change_id", "kind", "from_version", "to_version", "minute", "labels", "description", "agent_reason", "agent_assessment", "agent_evidence"],
-    "paper.csv": ["key", "title", "authors", "year", "venue", "type", "team", "competition_rank", "code_available", "results_reported", "notes"],
-    "method.csv": ["key", "construction", "moves", "search", "acceptance", "cooling", "restarts", "hard_constraints", "evaluation", "threading", "decomposition", "exact_component", "distinctive_features", "notes"]
+    "version_features.csv": [
+      "instance",
+      "version",
+      "lines",
+      "construction",
+      "moves",
+      "search",
+      "acceptance",
+      "cooling",
+      "restarts",
+      "hard_constraints",
+      "evaluation",
+      "threading",
+      "decomposition",
+      "exact_component",
+      "notes"
+    ],
+    "changes.csv": [
+      "instance",
+      "change_id",
+      "kind",
+      "from_version",
+      "to_version",
+      "minute",
+      "labels",
+      "description",
+      "agent_reason",
+      "agent_assessment",
+      "agent_evidence"
+    ],
+    "paper.csv": [
+      "key",
+      "title",
+      "authors",
+      "year",
+      "venue",
+      "type",
+      "team",
+      "competition_rank",
+      "code_available",
+      "results_reported",
+      "notes"
+    ],
+    "method.csv": [
+      "key",
+      "construction",
+      "moves",
+      "search",
+      "acceptance",
+      "cooling",
+      "restarts",
+      "hard_constraints",
+      "evaluation",
+      "threading",
+      "decomposition",
+      "exact_component",
+      "distinctive_features",
+      "notes"
+    ]
   }
 }

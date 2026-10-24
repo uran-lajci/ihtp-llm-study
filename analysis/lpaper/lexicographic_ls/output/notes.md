@@ -1,0 +1,29 @@
+# lexicographic_ls: Othman & Chiarandini (2026), ORDAL 47, 200513
+
+**Type:** solution method. This is the IHTC-2024 entry of team **SDU-IMADA**. It ranked 2nd in the final and 1st among open-source entries. The code is at github.com/Arthod/ihtc2024-imada-submission (ref. [4]).
+
+## Method
+- **Representation and objective (Sec. 3.1):** σ maps each patient to (day, room, OT), or to ⊥ for unscheduled optional patients. π maps each (room, day, shift) to a nurse working that shift. Solutions are evaluated as a vector f = (sum of hard violations, weighted soft cost) and compared lexicographically. There are no artificial hard-constraint weights and only one search phase. The soft delta is computed lazily, only when the hard delta is 0 (Sec. 3.5.1). Appendix A gives the hard and soft delta formulas and the auxiliary counters.
+- **Preprocessing (Sec. 3.2):** H2, H5, H6 and H8 are enforced by restricting domains. H9 is implicit because every room-day-shift always has a nurse. The domains are also restricted for H1/H7 using occupants, and for H3/H4 where a single surgery already exceeds the OT or surgeon capacity. H1, H3, H4 and H7 remain and are penalised in the first component (so `mixed`). The search space shrinks by several orders of magnitude (Sec. 6.1, Fig. 3).
+- **Construction (Sec. 3.3):** a uniformly random triple for each patient (⊥ allowed for optional patients) and a uniformly random available nurse for each room-day-shift.
+- **Neighbourhoods (Sec. 3.4):** there are three atomic moves: UOP (unassign an optional patient), AP (assign a patient to an admissible triple) and AN (assign a nurse). There are five chain moves: SP (swap two patients), SSNR (swap one room between two nurses on a shared shift), SNR (swap all rooms of two nurses in a shift), KP (j1 takes j2's slot and j2 is randomly reassigned) and KPO (j1 takes optional j2's slot and j2 is unscheduled). Chain moves are evaluated incrementally as sequences of atomic moves and have an undo operation.
+- **Lexicographic SA (Alg. 1, Sec. 3.5.1):** a neighbourhood is picked with fixed probabilities (parameters), and a move is then sampled uniformly within it. A move is accepted if Δ ⪯lex 0. Otherwise the Metropolis test is applied to the first positive component, using its own temperature. T_H and T_S fall linearly with elapsed time and reach 0 after α_H (resp. α_S = 1) of the SA duration. The run stops after a fixed duration.
+- **ILS (Alg. 2, Sec. 3.5.2):** this phase runs for the time left until 600 s and starts from the SA best. LocalSearch is a cyclic VND with first improvement over the 8 neighbourhoods in a fixed order; it stops when a full cycle gives no improvement. Perturb applies one of 20 perturbations chosen uniformly at random (Appendix B). Their parameters were set by hand. x_current is reset to a new best, or to a solution whose soft cost is within β of the best.
+- **Parameters, tuning and threads (Sec. 4, Tables 1–2):** there are 13 parameters: SA duration, T_H max, T_S max, α_H, 8 neighbourhood probabilities and β. About 200 configurations were collected through manual tuning and irace, and about 40 of them were comparable. Four complementary configurations were chosen offline with a set-covering ILP with cardinality 4: δ was raised until every public instance was within gap δ of the best seen for at least one configuration, and the total gap was minimised. The four configurations run **independently in 4 threads** and the best result is returned (portfolio):
+  - c1/c2: SA for 530 s, T_H = 80, T_S = 25, α_H = 0.3, β = 0 and 25 respectively;
+  - c3: SA for 410 s, T_H = 41, T_S = 24, α_H = 0.2, β = 25;
+  - c4: SA only for 600 s, with no ILS.
+
+  Table 2 in the PDF lists "p_SP" twice. The second entry is presumably p_SSNR, but the paper does not say so.
+- **Implementation (Sec. 3.6):** C++20 with g++ -Ofast -flto, following the ROAR-NET API. The solver uses no exact or MIP component; the authors' earlier attempts with a Gurobi MILP and with MILP-in-local-search hybrids were abandoned (Sec. 3).
+
+## Results (Sec. 5)
+- **Public instances i01–i30:** the qualification runs were done on the authors' machine with a scaled limit of 700 s. All solutions were feasible (Table 4). The method had the most best-known UBs (13/30) and the lowest average gap (1.70%) of 32 teams.
+- **Hidden instances m01–m30** (official 10 runs, Table 5): 2nd, with average rank 19.89 against 19.16 for the winner v777v. It had the best average gap (1.12% against 2.27%) and 12 best UBs. A Friedman post hoc test finds the difference to v777v not significant (Fig. 2).
+
+## Analyses and authors' conclusions (Sec. 6–7)
+- **Profiling on i01 (Fig. 4):** about 1/3 of the time goes to soft deltas, with S4 the most expensive. There were about 917M hard delta computations against about 254M soft ones, which shows the gain from lazy evaluation. In total about 3.4B moves were evaluated and about 240M accepted.
+- **ILS:** LocalSearch reaches a local optimum in under 1 s except on the largest instances (Fig. 5). On large instances only 20–30 perturbations fit in the time (Fig. 6). ILS found the overall best on 17 of 60 instances, mostly small ones (Fig. 7). The authors judge that ILS "could be left out without significantly worsening the performance", although it may have mattered for the ranking.
+- **SA:** SA dominates the run, and feasibility is reached early (Fig. 8). Longer SA runs (1800 s) keep improving, but the authors consider the convergence question ill-posed because the schedule is tied to the time limit (Sec. 6.7).
+- **What mattered:** the authors attribute their success to lazy evaluation and efficiency, which let the solver visit more solutions. Preprocessing made feasibility easy, and the main difficulty was the nurse-related soft constraints.
+- **Future work they suggest:** moving the benefits of ILS into SA, geometric cooling or cut-offs, cooperative threads and per-instance configuration selection.

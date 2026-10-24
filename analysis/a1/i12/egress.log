@@ -1,0 +1,5 @@
+{"t": 1792853614.68, "event": "start", "allow": ["api.anthropic.com:443"]}
+{"t": 1792853619.421, "event": "allowed", "target": "api.anthropic.com:443"}
+{"t": 1792853619.421, "event": "allowed", "target": "api.anthropic.com:443"}
+{"t": 1792853619.422, "event": "allowed", "target": "api.anthropic.com:443"}
+{"t": 1792853624.161, "event": "allowed", "target": "api.anthropic.com:443"}

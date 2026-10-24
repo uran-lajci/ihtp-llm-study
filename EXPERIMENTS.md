@@ -15,7 +15,7 @@ The paper's contribution is not the solvers. They were written by Claude Code wi
 | E3 on the server | running since 24 Oct 2026 (restarted after the clone was deleted); about 51 h on 7 slots |
 | E4 runner (`run_e4.sh`) | ready: smoke test passed on the laptop; starts when E3 is complete |
 | METHOD.md | written: setting, the agent's working pattern, worked example i01, version and final-solver definitions |
-| Analysis sessions (`run_analysis.sh`, codebook, prompts) | pilot done 24 Oct 2026: A1 i30 (7.2 min, $0.82) and the paper `multi_neighborhood_sa` (3.9 min, $0.47); both outputs pass the codebook check, and a spot check of 8 claims against code, log and paper found no error. Estimated cost of all 58 sessions: about $35–55. A2 and synthesis prompts are drafts; the G prompt is a draft |
+| A1 and L analysis sessions | done 24 Oct 2026: all 30 A1 and 21 paper sessions, $30.85 in total, 1–9 min each. Merged into `results/analysis/` (212 version rows, 289 changes, 20 papers, 14 method codings); the `memetic` paper is not merged yet (it used `unknown`, which is not a code). A1 repeats, A2 and the synthesis are next; the G prompt is a draft |
 | Everything else | planned |
 
 ## Overview
@@ -243,3 +243,8 @@ This plan replaces the version of 23 October 2026. The changes:
 - **Hidden instances later.** They are used only in F, and for the generalists plus one specialist instead of all 30 specialists.
 - **No calibration.** The SDU-IMADA calibration run was dropped.
 - **Selection runs.** These now come from E3 on the server, not from runs on the development machine. The extra 600 s runs of the i30 and i01 solvers on the laptop are kept for reference and not used in the results.
+
+### During the analysis sessions (24 Oct 2026)
+
+- **Threading may take several codes.** The A1 session for i27 coded two versions as `portfolio;cooperative`: their threads run different settings and also share solutions. The codebook allowed one code, so the output failed the check. The codebook was changed to allow several threading codes after all sessions had run, and i27's output was kept unchanged. All sessions were told to pick a single threading code, so a second threading feature may be missing in other codings; A2 checks the final solvers' code.
+- **One paper session was run three times.** `thesis_metaheuristics_es` failed twice before doing anything (connection dropped on the first API request, $0). The cause was the harness: the proxy's Unix socket path for this key was 108 characters, above the Linux limit, so the proxy never started. `run_analysis.sh` now puts the socket in a short temporary directory and stops if the proxy does not start. The two failed attempts are in `analysis/_aborted/` with notes; the third ran normally with the same prompt and codebook.

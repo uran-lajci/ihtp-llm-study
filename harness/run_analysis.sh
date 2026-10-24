@@ -27,7 +27,9 @@ fi
 check_versions
 command -v pdftotext >/dev/null || die "pdftotext is required (poppler-utils)"
 
-rm -rf "$RUN"; mkdir -p "$RUN/home" "$RUN/egress" "$RUN/secret" "$RUN/workspace/output" "$OUT"
+rm -rf "$RUN"; mkdir -p "$RUN/home" "$RUN/secret" "$RUN/workspace/output" "$OUT"
+# The proxy socket lives in a short path: a Unix socket path may not exceed 107 characters.
+EGRESS=$(mktemp -d "${TMPDIR:-/tmp}/ihtp-egress.XXXXXX")
 ( umask 077; printf '%s' "$ANTHROPIC_API_KEY" >"$RUN/secret/api_key" )
 W="$RUN/workspace"
 python3 "$HARNESS/check_analysis.py" codebook >"$W/codebook.md"
@@ -100,18 +102,19 @@ cp "$RUN/prompt.md" "$OUT/prompt.md"
 MAX_BUDGET_USD=$ANALYSIS_BUDGET_USD
 
 read -r -a ALLOW <<<"$API_ALLOWED_HOSTS"
-python3 "$HARNESS/api_proxy.py" serve --socket "$RUN/egress/proxy.sock" --allow "${ALLOW[@]}" --log "$OUT/egress.log" &
+python3 "$HARNESS/api_proxy.py" serve --socket "$EGRESS/proxy.sock" --allow "${ALLOW[@]}" --log "$OUT/egress.log" &
 PROXY_PID=$!
 UNIT="ihtp-analysis-$KIND-$$"
-cleanup() { kill "$PROXY_PID" 2>/dev/null || true; systemctl --user stop "$UNIT.scope" 2>/dev/null || true; rm -f "$RUN/secret/api_key"; }
+cleanup() { kill "$PROXY_PID" 2>/dev/null || true; systemctl --user stop "$UNIT.scope" 2>/dev/null || true; rm -f "$RUN/secret/api_key"; rm -rf "$EGRESS"; }
 trap cleanup EXIT
-for _ in $(seq 50); do [[ -S "$RUN/egress/proxy.sock" ]] && break; sleep 0.1; done
+for _ in $(seq 50); do [[ -S "$EGRESS/proxy.sock" ]] && break; sleep 0.1; done
+[[ -S "$EGRESS/proxy.sock" ]] || die "the egress proxy did not start (see $OUT/egress.log)"
 
 mapfile -t BASE < <(sandbox_base_args)
 SANDBOX=(bwrap "${BASE[@]}"
   --bind "$W" /workspace
   --bind "$RUN/home" /home/agent
-  --bind "$RUN/egress" /run/egress
+  --bind "$EGRESS" /run/egress
   --ro-bind "$CLAUDE_BIN" /opt/claude/claude
   --ro-bind "$HARNESS/api_proxy.py" /opt/harness/api_proxy.py
   --ro-bind "$HARNESS/session_init.sh" /opt/harness/session_init.sh
