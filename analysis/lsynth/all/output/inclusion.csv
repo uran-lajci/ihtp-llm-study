@@ -1,0 +1,22 @@
+key,included,reason
+algorithm_selection,no,"type context: algorithm selection over the five finalists, no IHTP solver of its own"
+anticipatory_mip,yes,type solution_method: proposes its own IHTP solution method
+competition,no,"type competition: problem/rules/results by the organisers, no solution method of its own"
+competition_insights,no,"type competition: problem/rules/results by the organisers, no solution method of its own"
+healthplanify,no,"type context: visualiser/editor tool; only a trivial random constructive backend, no evaluated method"
+hybrid,yes,type solution_method: proposes its own IHTP solution method
+hyper_heuristic,yes,type solution_method: proposes its own IHTP solution method
+lexicographic_ls,yes,type solution_method: proposes its own IHTP solution method
+memetic,yes,"type solution_method: proposes its own IHTP solution method; note: proposal only, method not evaluated and many fields unknown"
+mip,yes,type solution_method: proposes its own IHTP solution method
+model_driven_case_study,yes,type solution_method: proposes its own IHTP solution method
+model_driven_milp,yes,type solution_method: proposes its own IHTP solution method
+multi_neighborhood_sa,yes,type solution_method: proposes its own IHTP solution method
+multi_stage_ilp,yes,type solution_method: proposes its own IHTP solution method
+nurse_reoptimization,yes,"type bounds: exact (CP-SAT) reoptimisation of the nurse layer of published solutions; coded method.csv, included as bounds paper"
+parallel_cp_sa,yes,type solution_method: proposes its own IHTP solution method
+problem_description,no,"type competition: problem/rules/results by the organisers, no solution method of its own"
+thesis_digital_twins_es,no,"type context: simulation (digital twin) of existing solutions, no solution method"
+thesis_metaheuristics_es,yes,type solution_method: proposes its own IHTP solution method
+thesis_sa,yes,type solution_method: proposes its own IHTP solution method
+two_phase_matheuristic,yes,type solution_method: proposes its own IHTP solution method

@@ -1,0 +1,33 @@
+item,n,agreement,jaccard,kappa
+feature:construction,40,0.575,0.787,
+feature:moves,40,0.75,0.979,
+feature:search,40,0.975,0.988,
+feature:acceptance,40,1.0,1.0,
+feature:cooling,40,1.0,1.0,
+feature:restarts,40,0.95,0.981,
+feature:hard_constraints,40,1.0,1.0,
+feature:evaluation,40,1.0,1.0,
+feature:threading,40,1.0,1.0,
+feature:decomposition,40,1.0,1.0,
+feature:exact_component,40,1.0,1.0,
+label:bug_fix,35,0.914,,0.356
+label:construction,35,0.971,,0.653
+label:io,35,0.971,,0.653
+label:move_selection,35,0.971,,0.941
+label:new_move,35,1.0,,1.0
+label:other,35,0.914,,0.677
+label:penalty_weights,35,1.0,,1.0
+label:refactor,35,0.971,,0.0
+label:restart_reheat,35,0.971,,0.928
+label:robustness,35,1.0,,1.0
+label:search_parameters,35,0.943,,0.851
+label:speed,35,1.0,,1.0
+label:threading,35,1.0,,1.0
+label:time_management,35,1.0,,1.0
+labels:pooled,595,0.978,,0.901
+agent_assessment,35,1.0,,1.0
+attempts:i03,2 vs 2,2,,
+attempts:i06,4 vs 6,4,,
+attempts:i10,3 vs 4,3,,
+attempts:i19,5 vs 1,1,,
+attempts:i24,1 vs 2,1,,
