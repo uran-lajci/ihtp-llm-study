@@ -7,6 +7,8 @@ already exists is skipped. Appends one row per run to the scores CSV.
 
 usage: evaluate.py --solvers name=/path/to/bin[::arg template] ... --instances DIR --ids m01 m02 ...
                    --seeds 1 2 ... --slots "0,2,4,6;1,3,5,7" --out DIR --scores FILE
+       evaluate.py --pairs pairs.csv --instances DIR --seeds ... --slots ... --out DIR --scores FILE
+With --pairs, only the listed (solver, instance) pairs run; the CSV has columns solver,binary,instance.
 """
 import argparse
 import concurrent.futures as cf
@@ -28,9 +30,10 @@ FIELDS = ["solver", "instance", "seed", "feasible", "violations", "cost", "wall_
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("--solvers", nargs="+", required=True)
+    p.add_argument("--solvers", nargs="+")
+    p.add_argument("--pairs")
     p.add_argument("--instances", required=True)
-    p.add_argument("--ids", nargs="+", required=True)
+    p.add_argument("--ids", nargs="+")
     p.add_argument("--seeds", nargs="+", type=int, required=True)
     p.add_argument("--slots", required=True)
     p.add_argument("--limit", type=int, required=True)
@@ -39,12 +42,22 @@ def main():
     a = p.parse_args()
 
     solvers = {}
-    for spec in a.solvers:
-        name, rest = spec.split("=", 1)
-        binpath, _, tmpl = rest.partition("::")
-        solvers[name] = (binpath, shlex.split(tmpl) if tmpl else [])
+    if a.pairs:
+        pairs = []
+        with open(a.pairs, newline="") as f:
+            for r in csv.DictReader(f):
+                solvers[r["solver"]] = (r["binary"], [])
+                pairs.append((r["solver"], r["instance"]))
+        jobs = [(s, i, seed) for seed in a.seeds for s, i in pairs]
+    else:
+        if not (a.solvers and a.ids):
+            p.error("either --pairs or both --solvers and --ids are required")
+        for spec in a.solvers:
+            name, rest = spec.split("=", 1)
+            binpath, _, tmpl = rest.partition("::")
+            solvers[name] = (binpath, shlex.split(tmpl) if tmpl else [])
+        jobs = [(s, i, seed) for seed in a.seeds for i in a.ids for s in solvers]
     out = pathlib.Path(a.out)
-    jobs = [(s, i, seed) for seed in a.seeds for i in a.ids for s in solvers]
     todo = [j for j in jobs if not (out / "records" / j[0] / f"{j[1]}_s{j[2]}.json").exists()]
     slots = queue.Queue()
     for cs in a.slots.split(";"):

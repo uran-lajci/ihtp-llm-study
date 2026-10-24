@@ -21,7 +21,7 @@ else
   read -r -a FOCI <<<"$INSTANCE_IDS"
   OUT="$STUDY_ROOT/results"
 fi
-check_versions
+check_eval_env
 
 SPECS=()
 for F in "${FOCI[@]}"; do
@@ -46,6 +46,6 @@ done
 read -r -a IDS <<<"$HIDDEN_IDS"
 read -r -a SEEDS <<<"$EVAL_SEEDS"
 mkdir -p "$OUT"
-{ date -Is; echo "solvers: ${SPECS[*]}"; echo "slots: $EVAL_SLOTS"; echo "limit: $TIME_LIMIT"; } >>"$OUT/evaluation_runs.log"
+{ date -Is; echo "solvers: ${SPECS[*]}"; echo "slots: $(eval_slots)"; echo "limit: $TIME_LIMIT"; } >>"$OUT/evaluation_runs.log"
 python3 "$HARNESS/evaluate.py" --solvers "${SPECS[@]}" --instances "$STUDY_ROOT/hidden" --ids "${IDS[@]}" \
-  --seeds "${SEEDS[@]}" --slots "$EVAL_SLOTS" --limit "$TIME_LIMIT" --out "$OUT" --scores "$OUT/scores.csv"
+  --seeds "${SEEDS[@]}" --slots "$(eval_slots)" --limit "$TIME_LIMIT" --out "$OUT" --scores "$OUT/scores.csv"

@@ -1,0 +1,11 @@
+solver,instance,seed,feasible,violations,cost,wall_s,over_time_limit,killed_at_hard_limit,exit_code,peak_solver_tasks,peak_memory_bytes,cpus,solution
+i01,i01,1,True,0,3857,595.02,False,False,0,5,3272704,"0,2,4,6",solutions/i01/i01_s1.json
+i01,i01,2,True,0,3879,595.02,False,False,0,5,3145728,"0,2,4,6",solutions/i01/i01_s2.json
+i01,i01,3,True,0,3859,595.01,False,False,0,5,3321856,"0,2,4,6",solutions/i01/i01_s3.json
+i01,i01,4,True,0,3868,595.01,False,False,0,5,3571712,"0,2,4,6",solutions/i01/i01_s4.json
+i01,i01,5,True,0,3883,595.01,False,False,0,5,3293184,"0,2,4,6",solutions/i01/i01_s5.json
+i01,i01,6,True,0,3859,595.01,False,False,0,5,3026944,"0,2,4,6",solutions/i01/i01_s6.json
+i01,i01,7,True,0,3847,595.01,False,False,0,5,3395584,"0,2,4,6",solutions/i01/i01_s7.json
+i01,i01,8,True,0,3858,595.01,False,False,0,5,3567616,"0,2,4,6",solutions/i01/i01_s8.json
+i01,i01,9,True,0,3847,595.01,False,False,0,5,3129344,"0,2,4,6",solutions/i01/i01_s9.json
+i01,i01,10,True,0,3860,595.01,False,False,0,5,3059712,"0,2,4,6",solutions/i01/i01_s10.json

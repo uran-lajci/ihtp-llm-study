@@ -27,6 +27,25 @@ check_versions() {
   command -v systemd-run >/dev/null || die "systemd-run is required"
 }
 
+# For machines that only build and run solvers (the evaluation server): no Claude Code needed.
+# A different g++ is allowed only with IHTP_ALLOW_GXX=1, and is then logged with the results.
+check_eval_env() {
+  local cmd gxx
+  for cmd in g++ python3 bwrap systemd-run taskset; do
+    command -v "$cmd" >/dev/null || die "$cmd is required (run harness/server_setup.sh)"
+  done
+  gxx=$(g++ -dumpfullversion)
+  if [[ "$gxx" != "$GXX_VERSION" ]]; then
+    [[ "${IHTP_ALLOW_GXX:-0}" == 1 ]] || die "g++ is $gxx, config expects $GXX_VERSION (set IHTP_ALLOW_GXX=1 to accept and record it)"
+    log "WARNING: g++ is $gxx, config expects $GXX_VERSION; recorded as a deviation"
+  fi
+}
+
+# Evaluation slots of this machine, written by harness/server_setup.sh; falls back to EVAL_SLOTS.
+eval_slots() {
+  if [[ -s "$WORK/eval_slots.txt" ]]; then cat "$WORK/eval_slots.txt"; else echo "$EVAL_SLOTS"; fi
+}
+
 # bwrap arguments for a minimal read-only system: /usr, /etc, fresh /tmp, /proc and /dev.
 # No host home directory, no study repository. Callers add their own binds.
 # --unshare-all includes the network namespace, so the sandbox only has loopback.

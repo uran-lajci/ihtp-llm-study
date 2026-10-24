@@ -1,108 +1,261 @@
 # Experiment plan
 
-This plan covers the two evaluation experiments that follow the 30 development sessions described in [README.md](README.md). The sessions produce the solvers; Experiment 1 measures the final solvers on all 30 public instances, including the one each was developed for; Experiment 2 measures the final solvers on the hidden instances and compares them with the IHTC-2024 finalists.
+This plan defines the experiments and analyses for the paper. The study definition and the development protocol are in [README.md](README.md).
 
-## Development sessions (input to both experiments)
+The paper's contribution is not the solvers. They were written by Claude Code with Claude Opus 5.5. The contribution is the study of *how* the agent designs and improves solvers, how good the result is, and how it compares with published methods.
 
-One session per public instance, 30 in total, each with one hour of wall-clock time and the unchanged prompt in [prompts/session_prompt.md](prompts/session_prompt.md). Each session yields a git history of solver versions (commits) and, after selection, one final solver.
+**Rule for the instances.** Every experiment and analysis uses only the 30 public instances (i01–i30). The 30 hidden instances (m01–m30) are used once, in the final evaluation F.
 
-| Batch | Instances | When |
-|---|---|---|
-| Pilot | i30 | 21 Oct 2026, done (8 commits, 48 min, $1.56) |
-| Overnight | i01, i11, i13, i18, i19, i21, i25, i28 (drawn at random, seed 20261021) | night of 21–22 Oct 2026 |
-| Remaining | the other 21 public instances | from 22 Oct 2026 |
+## Status
 
-Sessions run on the development laptop (AMD Ryzen 5 5600H), one at a time, with `harness/run_queue.sh`. The order of the remaining 21 is the instance order; it has no influence on the results because sessions are independent.
-
-## Experiment 1: final solvers on the public instances
-
-**Question.** How good is each session's final solver on the instance it was developed for, and how well does it carry over to the other 29 public instances?
-
-**Design.** Only the final solver of each session is evaluated; the intermediate commits the agent made during the session are not run. The final solver is the one the agent leaves as its final version: the last commit in the session's history, as the session prompt defines it. Each of the 30 final solvers runs on each of the 30 public instances (i01–i30), 10 times with seeds 1–10, 600 s each, 4 threads. The official validator checks every solution.
-
-| Factor | Levels |
+| Step | State |
 |---|---|
-| Solver | the final solver of each session (30) |
-| Instance | all 30 public instances (the focus instance plus the 29 others) |
-| Seed | 1–10 |
-| Time limit | 600 s, hard kill at 605 s |
+| 30 specialist sessions (one per public instance, 1 h each) | done: 212 committed versions in `solver_versions/`, final solvers in `solvers/` |
+| i01 final solver on i01, 10 seeds × 600 s (laptop) | done: `results/final_on_focus/`; to be rerun on the server for consistency |
+| E3 harness (`server_setup.sh`, `build_versions.sh`, `run_e3.sh`) | ready: all 212 versions build; 3-run smoke test passed on the laptop |
+| Everything below | planned |
 
-**Runs.** 30 × 30 × 10 = 9,000, of which 300 are the solvers on their own focus instance.
+## Overview
 
-**Final-solver selection comes out of this experiment.** The selection rule in the README uses one 600 s run with seed 1 on the focus instance. For the agent's last commit, that run is the seed-1 run of Experiment 1. Only if the last commit does not build or its seed-1 run is infeasible does the harness walk back through the history, with one extra seed-1 run per earlier commit tried; the first commit that qualifies becomes the final solver and gets the full 30 × 10 runs. Fallbacks are reported per session.
+| ID | Question | Design | Runs | Time |
+|---|---|---|---|---|
+| A1 | What kind of solver is built within one session? | One Claude Code analysis session per development session (30). Each reads the session's versions and transcript, codes every version with the codebook, and describes how the solver evolved from v01 to the final version | – | 30 analysis sessions |
+| A2 | What kind of solver is built across the 30 instances? | One analysis session over the 30 A1 outputs and the 30 final solvers: compare, group, summarise | – | 1 analysis session |
+| A3 | Which changes worked and which did not? | The A1 sessions label each of the 182 version-to-version changes, and the attempts the agent tried but did not commit or reverted. The effect of each change is computed by script from E3 | – | inside A1 |
+| L | How did published work solve the problem, and did the LLM use the same methods? | One analysis session per paper (21 PDFs) codes its method with the same codebook. A synthesis session then compares the published methods with the LLM's | – | 22 analysis sessions |
+| E3 | In which iteration were the best scores found? | All 212 versions on their own focus instance, 10 seeds each | 2,120 | ~24 h server |
+| E4 | How do the specialists do on the other public instances? | 30 final solvers × 30 public instances × 10 seeds. The diagonal is reused from E3 | 8,700 | ~98 h server |
+| G | Can the agent generalise? | 10 Claude Code sessions, 4 h each, identical prompt. Input: the 30 specialist sources and the E4 score table. Goal: one solver at least as good as each specialist on its own instance | 10 sessions | ~40 h laptop |
+| E5 | How good are the generalists? | 10 generalists × 30 public instances × 10 seeds | 3,000 | ~34 h server |
+| F | Final evaluation on unseen instances | 10 generalists plus the best specialist (best mean rank in E4) × 30 hidden instances × 10 seeds, ranked against the 5 IHTC-2024 finalists | 3,300 | ~37 h server |
 
-**Measures.**
-- *Per solver and instance:* builds (yes/no), feasibility rate over 10 seeds, cost (min, median, mean, standard deviation, max), gap to the best result under the competition rules and to the upper bound for that instance.
-- *Own instance:* whether the final solver beats the best result under the rules on its focus instance (reported with the caveat that the agent developed and tuned on that instance, and that public-instance references come from the competition's first phase); whether the selection fell back to an earlier commit.
-- *Own vs. other public instances:* each solver's gap on its focus instance vs. its gaps on the other 29 public instances.
-- *Best per public instance:* best feasible run over all 30 solvers × 10 seeds vs. the best result under the rules, with the same best-of-300 caveat as in Experiment 2.
-- *Spread across solvers:* distribution of feasibility rates and gaps over the public instances.
+**Order:**
+1. L, A1 and E3 start right away. A2 follows A1, and the A3 effect table needs E3.
+2. E4 follows E3.
+3. G needs the E4 score table.
+4. E5 follows G.
+5. F comes last.
 
-## Experiment 2: final solvers on the hidden instances
+The total is about 193 server hours (8 days, with 15 parallel runs), 40 laptop hours for G, and 10–20 laptop hours for the analysis sessions.
 
-**Question.** Do the LLM-designed solvers beat the IHTC-2024 finalists on instances they have never seen?
+## Run conditions (E3, E4, E5, F)
 
-**Starts only when** all 30 final solvers are selected (from Experiment 1) and every code review in `sessions/<id>/final/code_review.md` has a PASS or FAIL verdict.
+All runs follow the IHTC-2024 competition rules:
+- 600 s wall-clock time per run, hard kill at 605 s;
+- at most 4 threads, each run pinned to its own 4 cores;
+- seeds 1–10;
+- the build command from the session prompt;
+- every solution checked by the official validator.
 
-**Design.** Each of the 30 final solvers runs on each of the 30 hidden instances (m01–m30), 10 times with seeds 1–10, 600 s each, 4 threads. Same conditions as Experiment 1.
+A run is feasible when the validator reports 0 violations. Measured per run: feasibility, cost, wall time, peak threads and peak memory (`harness/run_one.sh`).
 
-**Runs.** 30 × 30 × 10 = 9,000.
+## Analysis sessions (A1, A2, A3, L)
 
-**Measures.**
-- *Per solver and instance:* feasibility rate, cost statistics, gap to the best result under the rules.
-- *Ranking against the finalists (main result):* each solver joins the five finalists' published runs (10 per instance) and is ranked with the IHTC-2024 procedure (pooled ranks per instance, average ranks for ties, last rank for infeasible runs, mean rank over all runs). The procedure reproduces the published final ranks exactly. Reported: mean rank and place among six methods per solver; how many solvers place first.
-- *Best per hidden instance (secondary):* best feasible run over all 30 solvers × 10 seeds vs. the best result under the rules; reported with the caveat that it takes the best of 300 runs against the finalists' 10.
-- *Spread across solvers:* distribution of mean ranks and feasibility rates.
-- *Focus vs. general performance:* each solver's gap on its own instance and on the other public instances (Experiment 1) vs. its gaps on the hidden instances.
+The analysis of the solvers, transcripts and papers is done by Claude Code, in sessions separate from the development sessions.
 
-## Calibration (same server, same conditions)
+- **Setup.** Same as the development sessions:
+  - headless Claude Code, `claude-opus-5-5`, effort `high`;
+  - the same sandbox, without internet.
+- **Inputs.** Each session gets a fresh workspace holding only its inputs: for A1, the versions of one session with its transcript and logs; for L, one paper.
+- **Record.** The transcript, tokens and cost are recorded under `analysis/<id>/`.
+- **Prompts.** Fixed files: `prompts/analysis_a1.md`, `analysis_a2.md`, `analysis_l_paper.md`, `analysis_l_synthesis.md`.
+- **Output.** CSV rows with fixed columns from the codebook, plus a short Markdown summary. A script checks the columns and the allowed values, then merges the rows into these files:
+  - `results/analysis/version_features.csv`;
+  - `results/analysis/change_labels.csv`;
+  - `literature/methods.csv`.
+- **Reliability.**
+  - A1 is repeated for 5 randomly drawn sessions, and the agreement on the change labels is reported (Cohen's κ).
+  - A person checks a random 20% of the change labels and paper codings, and the share confirmed as correct is reported.
+  - The effects of the changes (A3) are computed by script, not by the LLM.
+- **Limitation.** The same model wrote the solvers and analyses them. The repeated sessions, the human check and the script-computed effects are the safeguards against this.
+- **Limits and cost.** 30 min and a $3 budget cap per session. 58 sessions in total (30 A1, 5 A1 repeats, 1 A2, 21 L, 1 synthesis), estimated at $20–50.
 
-SDU-IMADA (2nd in the IHTC-2024 final, open source, pinned commit) runs on the 30 hidden instances with seeds 1–10, in the same 15-slot setup as Experiment 2. Its results are compared with its published final-round results to estimate how the server's hardware and the 15-way parallel load shift costs. Optionally also on the 30 public instances, to put Experiment 1 in the same perspective.
+### Codebook (shared by A1, A2, A3 and L)
+
+**Method features**, recorded for each solver version and each paper:
+- construction heuristic;
+- neighbourhood moves;
+- metaheuristic and acceptance rule;
+- cooling schedule, reheats and restarts;
+- incremental (delta) evaluation;
+- threading model (independent or cooperating threads);
+- decomposition and exact parts (MIP, CP);
+- lines of code (solver versions only).
+
+The codebook covers heuristic and exact methods because the literature has both. The prompt names no algorithm, so the choice of method is the agent's own. A keyword scan of the 30 final solvers finds simulated annealing in all 30 and ruin-and-recreate in one. That scan is only a hint; the A1 sessions do the coding.
+
+**Change labels** for each version-to-version change:
+- new move;
+- move weights;
+- SA parameters;
+- restart or reheat;
+- construction;
+- speed (data structures, delta evaluation);
+- threading;
+- bug fix;
+- refactor.
+
+The labels are assigned from the diff, the commit message and the reason the agent gave in the transcript.
+
+**Uncommitted attempts** are changes the agent tested and then dropped. They are found in the transcript through test runs, `git checkout` and `git restore` commands, and statements such as "worse, revert". They get the same labels, with the outcome the agent reported.
+
+### A3: effect of a change
+
+For each pair of consecutive versions of a session, the effect is the difference in median cost on the focus instance over seeds 1–10, from E3, tested with a two-sided Mann–Whitney test on the 10 vs 10 runs. A change counts as *improved* or *worse* at p < 0.05, otherwise as *no effect*. A version that is infeasible on some seeds is compared on its feasibility rate first. The result is a table of change type × improved / no effect / worse.
+
+### L: literature comparison
+
+- **Corpus.** The 21 PDFs in `/home/uran/Documents/ihtp-llm/papers`. They include:
+  - the competition and problem description papers, including "Insights, Benchmarking and Algorithmic Trends";
+  - method papers: simulated annealing, multi-neighbourhood local search, hyper-heuristic, MIP, matheuristic, CP with SA, memetic algorithm, exact reoptimisation of the nurse layer;
+  - side topics: algorithm selection, model-driven specification, a visualiser, digital twins, and two Spanish theses.
+- **Inclusion.** The synthesis session first sorts the papers into *solution method* (coded) and *context* (cited only), and writes down the rule it used. Each method paper is matched to its competition team and final place where possible.
+- **Output.**
+  - `literature/papers.csv`: bibliographic data, team, competition place, whether code and results are available, inclusion decision;
+  - `literature/notes/<key>.md`: one method summary per paper;
+  - `literature/methods.csv`: one codebook row per method paper.
+
+  The PDFs stay in their folder and are not committed.
+- **Comparison.**
+  1. A side-by-side table of the published methods and the LLM's methods.
+  2. Which published ingredients the LLM used and which it never used (for example MIP or CP parts, decomposition, large neighbourhood search). Also which LLM ingredients do not appear in the literature.
+  3. For moves, weights and parameter values that are distinctive to a single paper, whether a solver reproduces them closely.
+- **Contamination.** The agent had no internet. Opus 5.5's training data (cutoff June 2026) probably includes the IHTC-2024 papers and the open-source finalist code. Comparison step 3 is evidence on whether the agent recalled specific published designs or wrote a generic method. The paper reports this as a limitation either way.
+
+## E3: all versions on their focus instance
+
+Each of the 212 versions runs on the instance its session was developed for, with seeds 1–10. Measures:
+- the cost trajectory per session (median and spread per version);
+- the version with the best median;
+- whether the final version is the best;
+- regressions between consecutive versions;
+- the minute of the session in which the best version was committed;
+- the agent's own claimed score vs the measured one.
+
+Run on the server, from the repository root:
+
+```
+harness/server_setup.sh        # once: checks tools, sandbox, lingering; writes the slots to work/eval_slots.txt
+harness/run_e3.sh --smoke      # 3 versions, 10 s each; output in work/e3_smoke/
+harness/run_e3.sh              # the full run; resumable; output in results/e3/
+```
+
+Output in `results/e3/`: `builds.csv`, `pairs.csv`, `scores.csv` (one row per run), `records/` and `solutions/`, and `run.log` with host, CPU, g++, kernel, slots and repository commit.
+
+E3 also gives the selection run for each final solver (seed 1). If the last commit does not build or its seed-1 run is infeasible, the harness walks back through the history to the last commit that qualifies, as defined in the session prompt.
+
+## E4: specialists on all public instances
+
+The 30 final solvers each run on all 30 public instances with seeds 1–10. The 300 runs on their own focus instance come from E3. Measures:
+- feasibility rate and cost statistics per solver and instance;
+- gap to the best result under the competition rules and to the upper bound;
+- a 30 × 30 gap heatmap;
+- each solver's gap on its own instance vs on the other 29;
+- the best run per instance over all solvers (reported as best of 300 runs);
+- the mean rank of each specialist over the 30 instances, which picks the best specialist for F.
+
+The E4 score table is the input of G.
+
+## G: generalisation sessions
+
+The 30 specialist sessions *intensified*: each tuned a solver on one instance. G tests *generalisation*: one solver for all instances, built from the 30 specialists.
+
+- **Sessions.** 10 sessions (g01–g10) with the identical prompt, 4 hours each. Otherwise the settings match the specialist sessions: same model, effort, sandbox and 4 cores.
+- **Prompt.** `prompts/general_prompt.md` states:
+  - the task: one solver that is at least as good as each specialist on that specialist's own instance;
+  - where the reference solvers and the score table are;
+  - the same build, run and commit rules as the specialist prompt;
+  - the 4 h budget.
+
+  It names no algorithm and gives no best known scores, as in the specialist sessions.
+- **Workspace.** `workspace_template/` plus:
+  - `reference/solvers/i01.cpp … i30.cpp`;
+  - `reference/scores.csv`: E4, and the target per instance, which is the specialist's E3 median on its focus instance.
+- **Final generalist.** The last commit that builds and is feasible on all 30 public instances in its E5 seed-1 runs. Otherwise the harness walks back through the history.
+- **Replicates.** The 10 sessions also show how much the outcome varies when the same session is repeated.
+- **Before G.**
+  - reinstall Claude Code 2.1.306 and turn off auto-update (pinned in `config/versions.txt`);
+  - rotate the API key that leaked into the systemd journal (see README);
+  - raise the budget cap to $40 per session (estimated $6–15 each) and check the account balance.
+
+## E5: generalists on the public instances
+
+The 10 generalists each run on all 30 public instances with seeds 1–10. Measures:
+- the same statistics as E4;
+- per instance, the generalist vs the specialist built for that instance: wins / ties / losses and a Wilcoxon signed-rank test over the 30 instance medians;
+- the spread over the 10 replicates.
+
+## F: final evaluation on the hidden instances
+
+The 10 generalists and the best specialist from E4 each run on the 30 hidden instances with seeds 1–10.
+
+**The 5 finalists** are the teams in the final round of IHTC-2024. The organisers ran their solvers on the same hidden instances with 10 seeds each, under the same rules, and published all 1,500 results (`baselines/finalists_results.csv`). Final places with mean ranks:
+1. V777V, 19.16;
+2. SDU (SDU-IMADA), 19.89;
+3. Twente, 27.15;
+4. Ortec, 28.56;
+5. UGent, 32.74.
+
+**Ranking.** Each of our solvers joins the finalists as if it had been a sixth entrant:
+- for each instance, all runs are ranked together by cost;
+- ties get the average rank, and an infeasible run gets the last rank;
+- a method's score is its mean rank over all its runs.
+
+This procedure reproduces the published ranks of the finalists exactly (checked in `harness/analyze.py`). Reported for each of our solvers:
+- the mean rank and its place among the six methods;
+- the best run per hidden instance compared with the best result under the rules, reported as best of 110 runs against each finalist's 10.
+
+**Limitation.** The finalists ran on the organisers' hardware, our solvers on the study's server. A difference in machine speed shifts costs, so the ranking is an approximation. No calibration run is planned.
 
 ## Server
 
 | Item | Setting |
 |---|---|
-| Cores | 60; 15 slots of 4 cores if they are physical cores, 7 slots if 30 physical cores with hyperthreading (one thread per physical core) |
-| Software | Linux with bubblewrap and a systemd user session; g++ 13.3.0; Python 3; no Claude Code needed |
-| Memory | ample; the i30 solver peaked under 6 MB, runs are capped at 8 GB |
-| Configuration | `EVAL_SLOTS` in `config/versions.txt` set to the server's 15 (or 7) cpusets |
+| Cores | 64. Planned: 15 parallel runs × 4 cores; the 4 spare cores take the system, validator and harness. If the 64 are hardware threads (32 physical cores), 8 parallel runs with one thread per physical core, and all server times double |
+| Software | Linux with bubblewrap, a systemd user session with lingering, g++ 13.3.0, Python 3; Claude Code is not needed. Another g++ is accepted only with `IHTP_ALLOW_GXX=1` and recorded in `run.log` |
+| Memory | runs are capped at 8 GB; the solvers measured so far use under 10 MB |
+| Configuration | `harness/server_setup.sh` writes the slots to `work/eval_slots.txt`: 4 physical cores per slot, one hardware thread per core, the first 4 cores left to the system (15 slots on 64 cores). `config/versions.txt` keeps the laptop slot as fallback |
 
-All runs of all three parts use the same slot layout, so every run sees the same parallel load.
+Each run takes about 610 s: the 600 s limit, the kill margin and validation. All parts use the same slot layout, so every run sees the same parallel load. Every part can be resumed; an interrupted run is redone, never reused.
 
-## Time on the server
+## Harness changes
 
-Each run takes about 610 s (600 s limit, kill margin, validation).
-
-| Part | Runs | 15 slots | 7 slots |
-|---|---|---|---|
-| Experiment 1 | 9,000 (plus one run per fallback commit) | ~102 h | ~218 h |
-| Calibration (hidden instances) | 300 | ~3.4 h | ~7.3 h |
-| Calibration (public instances, optional) | 300 | ~3.4 h | ~7.3 h |
-| Experiment 2 | 9,000 | ~102 h | ~218 h |
-| **Total** | ~18,600 | **~8.8 days** | **~19 days** |
-
-Order: Experiment 1 → code reviews → calibration → Experiment 2. Every part is resumable; an interrupted run is redone, never reused.
-
-## Outputs
-
-| Part | Location |
+| Change | For |
 |---|---|
-| Experiment 1 | `results/exp1/` (records, solutions, `scores.csv`), final selections in `sessions/<id>/final/` |
-| Calibration | `results/calibration/` |
-| Experiment 2 | `results/exp2/` (records, solutions, `scores.csv`) |
-| Analysis | `results/summary/` |
+| `build_versions.sh` (done for E3): build every version in `solver_versions/` and every G commit with `build_solver` (`harness/common.sh`) | E3, E5 |
+| `evaluate.py --pairs <csv>` (done): (solver, instance) pairs through the existing slot scheduler, records and resume | E3, E4, E5, F |
+| `check_eval_env` and `eval_slots` in `common.sh`, `server_setup.sh`, `run_e3.sh` (done): server checks without Claude Code, slot layout, E3 runner | all server runs |
+| `run_session.sh --analysis <kind> <id>`: analysis prompt, inputs, 30 min, $3 cap | A1, A2, L |
+| `run_session.sh --general <gNN>`: general prompt, reference files, 4 h, $40 cap | G |
+| `check_analysis.py`: validate and merge the analysis CSVs | A1–A3, L |
+| `timeline.py`: per session commits, test runs and reverts with timestamps, from `sessions/<f>/claude_logs` and `solver.bundle` (reuses the parser in `harness/progress.py`) | A1, A3, E3 |
+| `analyze.py`: E3 trajectories, A3 effect table, agreement figures, E4 heatmap, E5 comparisons, F ranking | all |
 
-## Changes to the harness before the server runs
+**Checks before the full runs:**
+- all 212 versions build (a version that fails is a result, not something to fix);
+- `evaluate.py --pairs` dry run with a 10 s limit on 3 pairs;
+- an analysis-session pilot on i30 and on one paper, with the CSV validated and a sample checked;
+- a smoke run of `--general` before the 10 sessions;
+- `analyze.py` still reproduces the published finalist ranks.
 
-1. A runner for Experiment 1 that builds each session's last commit, runs the seed-1 selection run on the focus instance first, falls back to earlier commits only when the selection rule requires it, and then schedules the solver × public instance × seed runs over the slots.
-2. Final-solver selection read from the Experiment 1 seed-1 runs instead of separate runs.
-3. Experiment 2 runner reading the selected solvers, writing to `results/exp2/`.
-4. Version checks on the server that require g++ only, not Claude Code.
-5. `analyze.py` extended with the Experiment 1 measures and the focus-vs-hidden comparison.
+## Paper outputs (`results/summary/`)
 
-## Deviations from the original definition
+| Output | From |
+|---|---|
+| Sessions: time, commits, tokens, cost | development sessions |
+| Solver taxonomy, within and across sessions | A1, A2 |
+| Published vs LLM methods | L |
+| Cost trajectory per version for each session | E3 |
+| Change type × improved / no effect / worse | A3 |
+| Specialist × instance gap heatmap | E4 |
+| Generalists vs specialists on the public instances | E5 |
+| Ranking on the hidden instances against the finalists | F |
 
-- Final-solver selection runs on the server as part of Experiment 1, not on the development machine right after each session.
-- Experiment 1 (final solvers on all 30 public instances) is an addition to the original evaluation. Intermediate commits are not evaluated.
-- The i30 solver was given extra 600 s runs on i30 on the development machine before this plan (selection run and two per-commit runs); they are kept for reference and not used in the results.
+## Deviations from the earlier plan
+
+This plan replaces the version of 23 October 2026. The changes:
+- **Intermediate commits are evaluated (E3).** Before, only the final solvers were run.
+- **New steps.** The analyses A1–A3 and L were added, as was the generalisation step G with its evaluation E5.
+- **Hidden instances later.** They are used only in F, and for the generalists plus one specialist instead of all 30 specialists.
+- **No calibration.** The SDU-IMADA calibration run was dropped.
+- **Selection runs.** These now come from E3 on the server, not from runs on the development machine. The extra 600 s runs of the i30 and i01 solvers on the laptop are kept for reference and not used in the results.

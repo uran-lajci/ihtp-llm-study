@@ -1,0 +1,213 @@
+instance,version,file,commit,commit_time,message,is_final
+i01,v01,i01/v01.cpp,a66e462672e179f4422e9859ff62c74ca061e8fc,2026-10-21 23:57:22,"SA solver v1",no
+i01,v02,i01/v02.cpp,7d7bd06480e7a0f756cdf77d8e3395cf69d58903,2026-10-22 00:02:59,"swap moves",no
+i01,v03,i01/v03.cpp,9426f58f9cae84292cfe64ce014f46c4da3dc0ef,2026-10-22 00:11:25,"segments with reheat from global best",no
+i01,v04,i01/v04.cpp,1689ac6f3b2529cab2dc4fdbd86329b5080d35ed,2026-10-22 00:19:50,"patient-centric nurse move, polish",no
+i01,v05,i01/v05.cpp,2373c22c2de1af3f6a30c937f9ef221030cd30df,2026-10-22 00:22:51,"more patient moves",no
+i01,v06,i01/v06.cpp,538f42d47774c1a786b5a2c6e7f912389ff39cf1,2026-10-22 00:28:33,"single long anneal",no
+i01,v07,i01/v07.cpp,5e01267be8a949519bc2ee78cbd95f18e8e02e50,2026-10-22 00:32:40,"T1=0.15",no
+i01,v08,i01/v08.cpp,c0310a21850c63174db77d10af5d5e92d08cb947,2026-10-22 00:43:23,"guard for empty windows",yes
+i02,v01,i02/v01.cpp,64bb142118a51140cf66981f263a7e0c271408d7,2026-10-22 21:31:46,"SA solver v1",no
+i02,v02,i02/v02.cpp,d5b9219f68e21d630fff365af25464da95bf8919,2026-10-22 21:36:39,"ejection for mandatory",no
+i02,v03,i02/v03.cpp,7fd6bddb7f3930acfee11c532f64711f4edb1f3d,2026-10-22 21:44:52,"nurse repair in patient moves, cycles, init loading",no
+i02,v04,i02/v04.cpp,ab6a2aff8893d5ef2f8f51889566bdd102dae9bb,2026-10-22 21:48:49,"tuning REP=50 THI=40",no
+i02,v05,i02/v05.cpp,daba618d0f70f4d7837fbba0f50d21e69b473924,2026-10-22 21:54:03,"cycles default ~25s with global best sharing",no
+i02,v06,i02/v06.cpp,90304f604a981b821882c70e951665b2a8052502,2026-10-22 21:56:22,"repair in swap moves",no
+i02,v07,i02/v07.cpp,0ec6dd1926026d700be1dc49d19cab4a4c436286,2026-10-22 22:00:22,"12s cycles",yes
+i03,v01,i03/v01.cpp,a61d25dc6ae0d738481b7b105d139d96951c2211,2026-10-22 22:13:40,"Initial SA solver",no
+i03,v02,i03/v02.cpp,e153b712e9526a04e56a4e8ad1c8af021a6170ab,2026-10-22 22:18:27,"swap with unscheduled move",no
+i03,v03,i03/v03.cpp,485ad5c54cc3659de43edd4a2a0f883a3e6666f7,2026-10-22 22:19:49,"block nurse move",no
+i03,v04,i03/v04.cpp,aadf508271605cbc937aa0913639f661f4e105fc,2026-10-22 22:22:33,"adaptive penalty",no
+i03,v05,i03/v05.cpp,9872c387a1cc2d68b7c931487250530c9318add5,2026-10-22 22:30:18,"params",no
+i03,v06,i03/v06.cpp,a0a3ba8e8b8273066322004ec5434d541935e311,2026-10-22 22:34:55,"surgeon-aware swaps, targeted nurse choice",no
+i03,v07,i03/v07.cpp,860e3887560f0d394fd9d752157c8c3fea08b5c8,2026-10-22 22:38:20,"periodic sync to global best",no
+i03,v08,i03/v08.cpp,586cfa8ae1e21269675713c2c845e936fa4bfcf9,2026-10-22 22:50:46,"restart cycles for small instances, final polish from best",yes
+i04,v01,i04/v01.cpp,08179e98441bffcb1c594d52e948f8c8cdfa73ee,2026-10-22 23:04:14,"SA solver v1",no
+i04,v02,i04/v02.cpp,7bf2c5bea79e3e4ce021709c89e05b9dc3489a21,2026-10-22 23:15:57,"more moves, params",no
+i04,v03,i04/v03.cpp,6730765e37f55e466bfa0d98bed4a7e1a301eb2d,2026-10-22 23:26:02,"tuned defaults, init loading",no
+i04,v04,i04/v04.cpp,d255fdceea33312870250f01a1a99e7d791d1433,2026-10-22 23:30:59,"surgeon day swap + best-room moves; fixes i28 feasibility",no
+i04,v05,i04/v05.cpp,46eda77d36834dab552efb3403a10743b4f97856,2026-10-22 23:34:27,"fallback output, per-thread temperature diversity",no
+i04,v06,i04/v06.cpp,c3559a6157c5211e008fea6d9036269ed52976aa,2026-10-22 23:36:42,"input guards",yes
+i05,v01,i05/v01.cpp,d6d246ce24ea3ea0b00eed0483e88d6a53660534,2026-10-22 23:52:23,"SA solver v1",no
+i05,v02,i05/v02.cpp,e1a088dea5d99ee58e149c9d1f0dfb5da54887c4,2026-10-22 23:54:20,"replace move",no
+i05,v03,i05/v03.cpp,45b9c32a8a46c52aa963daf27d0cd23ac5717297,2026-10-22 23:56:49,"separate overtime weight, feasibility check",no
+i05,v04,i05/v04.cpp,8446df1d150f9bb66402328aa92f2f56e151952e,2026-10-23 00:02:16,"restarts from global best",no
+i05,v05,i05/v05.cpp,51f257b36853da9d7e99e0bcfb086608330cf621,2026-10-23 00:08:48,"slack-day insertion moves",yes
+i06,v01,i06/v01.cpp,003d83ccd305ecee7e73259229850d862f26bc72,2026-10-23 16:27:50,"SA solver v1",no
+i06,v02,i06/v02.cpp,26d7efd9416a7cd7856b57f75ed501071dfce86b,2026-10-23 16:29:01,"replace move, tunable weights",no
+i06,v03,i06/v03.cpp,a46cf1cbdd60838e26534f09c7aa7a7f5e3ccdf3,2026-10-23 16:34:03,"ejection chain, best-room moves, targeted moves",no
+i06,v04,i06/v04.cpp,ccfd751ab912e04b667bfb566db04592119cd1e0,2026-10-23 16:40:19,"block nurse move, env params",no
+i06,v05,i06/v05.cpp,69f7f8111eea1b78ed7bbe4d2d37e90520b710b9,2026-10-23 16:48:06,"share global best between threads at cycle boundaries",no
+i06,v06,i06/v06.cpp,e1923d7a17d0a8ad502df68cc8ec914fdece2bdb,2026-10-23 16:54:27,"best-room insertion/replace, tuned temps",no
+i06,v07,i06/v07.cpp,c019ba7796ce522ea563a71da8d505190dc5d13e,2026-10-23 16:54:55,"guards",no
+i06,v08,i06/v08.cpp,631506dd3cb6aa80eb1cfddfb10d42131246ba74,2026-10-23 17:06:38,"ignore binary",yes
+i07,v01,i07/v01.cpp,b102133b0ecd6a28b9f31bacc583af2a9d1768bd,2026-10-23 00:55:32,"SA solver v1",no
+i07,v02,i07/v02.cpp,ba121324ce7f15013015d83bcf76e5c093f21a0e,2026-10-23 01:01:26,"continuity moves",no
+i07,v03,i07/v03.cpp,bf61c1325626f5e61e4cb92bdba148df596a2970,2026-10-23 01:10:01,"day shift moves, OT choice, loadSol/sync option",no
+i07,v04,i07/v04.cpp,94379a28e51dbf65c7456a1cdc05a8be7fc23d60,2026-10-23 01:25:36,"eject move, same-surgeon swap, targeted days, nurse swap-all, sync default",no
+i07,v05,i07/v05.cpp,c44b4749994749ee7782f350b851084b33fc7ca5,2026-10-23 01:32:16,"restart while infeasible, temp schedule from first feasible",no
+i07,v06,i07/v06.cpp,ab775e68070f89406444ed02c23a9edea2f1d4bd,2026-10-23 01:32:48,"input guards",yes
+i08,v01,i08/v01.cpp,3ba8c6840d3b57e851f36639c05ce72ef92fbe46,2026-10-23 01:46:17,"SA solver v1",no
+i08,v02,i08/v02.cpp,4bd48fe9cb7ca450c8f50334db07993af615f18f,2026-10-23 01:51:43,"nurse exchange move, fallback",no
+i08,v03,i08/v03.cpp,cf058215e1f82045a29eafa359697602e4efb53d,2026-10-23 01:52:22,"slot swap + replace moves",no
+i08,v04,i08/v04.cpp,451b22867ec66b94abc060399b1565e4dbea057f,2026-10-23 01:55:21,"periodic sync to global best",no
+i08,v05,i08/v05.cpp,a3d8c3f5ec0d4fdaa9d434c562ca023e67f42c5a,2026-10-23 02:04:16,"gitignore",no
+i08,v06,i08/v06.cpp,2d7998a6287a8d9a630ccb4ccfecaa6290f9cd79,2026-10-23 02:19:37,"directed continuity nurse move",yes
+i09,v01,i09/v01.cpp,0082cd914541ca239e24e189bd1a3d4e077ded66,2026-10-23 02:33:15,"SA solver v1",no
+i09,v02,i09/v02.cpp,8afa3396219e223e84276e08922334281ec4f73a,2026-10-23 02:44:44,"tail swap move, env params",no
+i09,v03,i09/v03.cpp,c8e74c30fa63ec519e0902716c3c12bc3f239d13,2026-10-23 02:54:05,"eject move, surrogate two-phase on odd threads",no
+i09,v04,i09/v04.cpp,c8998b9060006511c24725f2b959af9348fb03e7,2026-10-23 02:57:33,"better mandatory repair: OT ejection, targeted eject, slack ordering",no
+i09,v05,i09/v05.cpp,c3f98010d53b6da1a17fdabd697445da629c790d,2026-10-23 03:02:02,"fallback to two-phase when infeasible, allow mandatory ejection chains, extend phase1",no
+i09,v06,i09/v06.cpp,20486a7d4d457f752ecfe7d95e996ae94835f0e3,2026-10-23 03:05:37,"more patient moves in joint SA (PX=0.4)",no
+i09,v07,i09/v07.cpp,9a46f702b398a7d3ef1b23f49505d91026280ef8,2026-10-23 03:10:58,"optional restart-from-best phase (disabled by default)",yes
+i10,v01,i10/v01.cpp,58d7d990458667f441346a295190285d4e21df46,2026-10-23 03:17:52,"SA solver v1",no
+i10,v02,i10/v02.cpp,20c2a4313186359bc3363987e2c82afecf627f0e,2026-10-23 03:21:37,"replace move, nurse block moves",no
+i10,v03,i10/v03.cpp,d7b14a403dd539adc06520f59321ef6a1ad27817,2026-10-23 03:25:50,"lower hard weights, phase option",no
+i10,v04,i10/v04.cpp,5614590b5e537a3eb44efc417edc508c40e219d6,2026-10-23 03:33:54,"smart picks, rounds",no
+i10,v05,i10/v05.cpp,8abdeb33181bd22372bc01ba6a0f94d81f0365ad,2026-10-23 03:46:42,"single long anneal (NR=0) default",yes
+i11,v01,i11/v01.cpp,4623441d946398b69af86ce7a9db2137607ae8b0,2026-10-22 00:46:37,"SA solver v1",no
+i11,v02,i11/v02.cpp,b85b252b9f2a1804d34eb877921bb3e1dce2681a,2026-10-22 00:47:51,"swap move",no
+i11,v03,i11/v03.cpp,50a3de6e424ae5e0cbb44e65da2371a3072f9978,2026-10-22 00:49:52,"2-for-1 move, env temps",no
+i11,v04,i11/v04.cpp,180fe017a40b922c8f65353a10c50f20bddd2396,2026-10-22 00:53:56,"nurse swap, adaptive penalty",no
+i11,v05,i11/v05.cpp,6fc3cf07cca3b83ee39985bf090f36799cfe74b6,2026-10-22 00:58:35,"cycles with restart from global best",no
+i11,v06,i11/v06.cpp,33cea0eb1bdfd1dd9f53a7e93f75465a33fa13ed,2026-10-22 01:03:06,"cycle schedule",no
+i11,v07,i11/v07.cpp,abd1197297de6cd00f20d118794978d77727bb9f,2026-10-22 01:06:56,"per-thread adapt",no
+i11,v08,i11/v08.cpp,299d24af0ef09054074245abe420c075ff79b3b1,2026-10-22 01:08:25,"neighbor nurse picks",no
+i11,v09,i11/v09.cpp,92101436d6c3fd4ca6cd6089a335daddf26d2524,2026-10-22 01:10:59,"restarts in phase 1, +-1 day move",yes
+i12,v01,i12/v01.cpp,d6235576cc30fd826ec00548230438c55bfc439a,2026-10-23 04:00:28,"SA solver v1",no
+i12,v02,i12/v02.cpp,43ce35c364ec2208827be792e256ad39bf98869e,2026-10-23 04:07:10,"replace move",no
+i12,v03,i12/v03.cpp,24072098f711781cb25f82f0ff2d513f6a0911c9,2026-10-23 04:13:56,"OT merge, range swap, cycles",no
+i12,v04,i12/v04.cpp,530eded5454b7a8e7df20a89c19efe9e85b4798a,2026-10-23 04:21:01,"tuned params, local day move",no
+i12,v05,i12/v05.cpp,ec94d14c83b6491df7483c29088ee78e799cde8c,2026-10-23 04:23:37,"multi-run + refine orchestration",no
+i12,v06,i12/v06.cpp,46e4a40eea2bb8b33ec0105200fd46d8ce3d993f,2026-10-23 04:35:52,"low-temp refine phase, 80% multi-start",no
+i12,v07,i12/v07.cpp,294d1955e8823bb00534af8a088a9d392f5407ae,2026-10-23 04:46:02,"README",yes
+i13,v01,i13/v01.cpp,8bc1dd368969fa53594bb8f7c6d7504558d7de14,2026-10-22 01:26:14,"SA solver v1",no
+i13,v02,i13/v02.cpp,d3cddc94d5db9aa39d019d6271f14a50baf7dbff,2026-10-22 01:30:54,"adaptive penalty, swap and best-room moves",no
+i13,v03,i13/v03.cpp,a41cc39f4cc23e10be0b472fe55645931ccd8855,2026-10-22 01:38:29,"feasibility phase, ejection, fallback output",no
+i13,v04,i13/v04.cpp,06df00adbb5f34ac92d2438b2baee21706e66bca,2026-10-22 01:46:56,"pwmin, shift move",no
+i13,v05,i13/v05.cpp,0988bf3452aaa2f59d93901ef10a102b7b59a2c7,2026-10-22 01:54:59,"block nurse move, R&R",no
+i13,v06,i13/v06.cpp,a2968617f2ed1df379ddce9bf1395e63403c22ae,2026-10-22 01:57:14,"thread sync",yes
+i14,v01,i14/v01.cpp,609bf7c968d71cd22c1b12a22965579489206853,2026-10-23 04:49:18,"SA solver v1",no
+i14,v02,i14/v02.cpp,968038a8c716460b8a33699be77453c5153a716e,2026-10-23 04:54:51,"more moves",no
+i14,v03,i14/v03.cpp,d513b4cefd93c1137aefcaa021537f16b3546f55,2026-10-23 05:06:19,"best nurse move, temps",no
+i14,v04,i14/v04.cpp,5892af9d4b2b2104729950aa6f9e69ee418d1d34,2026-10-23 05:10:15,"sync",no
+i14,v05,i14/v05.cpp,e1ae672537e24170e61c968399bca59274469e89,2026-10-23 05:16:22,"targeted replace, no sync default",no
+i14,v06,i14/v06.cpp,a9bd5ec20d1e9e13d87732262959af2feaaf2262,2026-10-23 05:27:23,"64-bit stamps, guards",no
+i14,v07,i14/v07.cpp,815e3ec29e8bb68234a9a5858f6c942920132ed1,2026-10-23 05:27:36,"gitignore",yes
+i15,v01,i15/v01.cpp,0958e5f41c185d58ba01f19d5ca5e142e25686db,2026-10-23 05:44:21,"SA solver v1",no
+i15,v02,i15/v02.cpp,9b09ab478d1b6c5ba467d18dc3b5dc8ed081cf80,2026-10-23 05:48:15,"day shift move, H floor",no
+i15,v03,i15/v03.cpp,9e9d6625190a66643c171e4d75149cd8df10b3fc,2026-10-23 05:54:41,"pickOT, fallback",no
+i15,v04,i15/v04.cpp,f348c9023a1babc7c96ed39e6e96a9ced4524360,2026-10-23 05:56:48,"day-stride nurse chains",no
+i15,v05,i15/v05.cpp,965534e754673499b97c3f382c108d519f01dcc1,2026-10-23 06:02:24,"sync, move mix",yes
+i16,v01,i16/v01.cpp,c92a8e28bf07c14f98b58fafb329b05e88028f88,2026-10-23 06:18:14,"Initial SA solver",no
+i16,v02,i16/v02.cpp,5765d8e2eb1c891d8cce04b6c6ecf343a64d84fd,2026-10-23 06:19:31,"Dynamic hard weight, feasible on i16",no
+i16,v03,i16/v03.cpp,aefff5b3c6ce6a54d0739c7f3ce7e65e68de965d,2026-10-23 06:25:50,"strict mode, surgeon swap move",no
+i16,v04,i16/v04.cpp,126b34e2c8331194c1201cfe50dd9fa2b7b8725d,2026-10-23 06:31:07,"fix incompat bug in swap; hard check for compat/window; TS=300",no
+i16,v05,i16/v05.cpp,6dbcb6db9be9216575518d1c3e4d9739d3f2bcea,2026-10-23 06:37:54,"cycles, more moves",no
+i16,v06,i16/v06.cpp,6149000915d395b8072b93fefef4c53d5f77833f,2026-10-23 06:43:00,"repair move (rare)",no
+i16,v07,i16/v07.cpp,55773f36e27d10661e7fee8c749c37cd5a7eb0b8,2026-10-23 06:53:55,"safety: clamp due day, larger age array",no
+i16,v08,i16/v08.cpp,ae8e5ac28724b6430eb44b361d980b3b4c448f0a,2026-10-23 07:00:03,"More patient moves (PEXTRA=40)",yes
+i17,v01,i17/v01.cpp,9026c88e1db20cb4620707ee5ef5648334a74b39,2026-10-23 07:03:39,"SA solver v1",no
+i17,v02,i17/v02.cpp,dd883d811ce3579eb4790d6f32ed90005d1d6b37,2026-10-23 07:08:09,"same-surgeon swap, penalty mode",no
+i17,v03,i17/v03.cpp,ad28b1d6816a23adc2ab08e621e60b0e2c1d8961,2026-10-23 07:10:21,"epoch sync, nurse swap",no
+i17,v04,i17/v04.cpp,d96ce8d862b3b5399d3ff7bb9c686b7f952a4cf7,2026-10-23 07:19:02,"pickDay/pickOT targeted moves, T tuning",no
+i17,v05,i17/v05.cpp,35e547faad13094f59ef760404e725cd6c514ffa,2026-10-23 07:22:56,"targeted nurse move, move mix 50/50",no
+i17,v06,i17/v06.cpp,7117ef3145666cac938067c77a0f3cfb065449be,2026-10-23 07:24:47,"ejection move",no
+i17,v07,i17/v07.cpp,eb64a97b37135edfa86986a2ee01d05958e9680f,2026-10-23 07:27:42,"avoid barrier deadlock at end",no
+i17,v08,i17/v08.cpp,6f2d44ef6bc7631f7c275d8fb59f005a4f9514e8,2026-10-23 07:37:47,"final nurse descent",yes
+i18,v01,i18/v01.cpp,83abfc6fc69ca7e712a60a902dc09569b99d5364,2026-10-22 02:17:30,"SA solver v1",no
+i18,v02,i18/v02.cpp,78b8beaf1ddb6c556f996266eea09a286aea7a61,2026-10-22 02:18:49,"day swap + eject moves",no
+i18,v03,i18/v03.cpp,2baa95060db6ade7b0a3f367eab578bae759fcee,2026-10-22 02:22:38,"tune temps",no
+i18,v04,i18/v04.cpp,0f3699e5201d40eb2ea304ba9219bd43d8dd4f54,2026-10-22 02:27:53,"general ejection move",no
+i18,v05,i18/v05.cpp,159ca47e98801c1d549f5a72e3794e5d0b7d53ca,2026-10-22 02:29:32,"thread sync",no
+i18,v06,i18/v06.cpp,7516098e1b03c893e341d492db11672534d89159,2026-10-22 02:30:51,"env params",no
+i18,v07,i18/v07.cpp,52a5c092540dfdba8dd95fea622d8755d33e454b,2026-10-22 02:41:34,"block nurse move, guards",no
+i18,v08,i18/v08.cpp,2e3f155583c3e4e4ad465c59122e66c63352503f,2026-10-22 02:42:19,"block move uses neighbor nurse",no
+i18,v09,i18/v09.cpp,a839f192c6c7ae197a0a4d1573b12987fbf01462,2026-10-22 02:46:16,"more patient moves",yes
+i19,v01,i19/v01.cpp,196c4cb6755f5a04b76762c744d3017c0e4cc7f9,2026-10-22 03:02:47,"SA solver v1",no
+i19,v02,i19/v02.cpp,4d9d5bc4d62a9405306e78bd4f07789e0f2f2f72,2026-10-22 03:09:06,"phased sync, tuned temp",no
+i19,v03,i19/v03.cpp,05a8e972637b9f66dce9e329c77c221fbd3df0a3,2026-10-22 03:13:12,"nurse repair in patient moves",no
+i19,v04,i19/v04.cpp,28dfb840a22fd045e6d678351400731037711ab3,2026-10-22 03:19:57,"surgeon swap moves, adaptive hard weight",no
+i19,v05,i19/v05.cpp,0487bfdadf15b46d3d87e5893d3d86671f44d0c1,2026-10-22 03:22:44,"hwmax param",no
+i19,v06,i19/v06.cpp,fca7322109ec77c896ca0c3660657e292e3c46ba,2026-10-22 03:23:52,"targeted nurse moves, block swap",no
+i19,v07,i19/v07.cpp,f12a1e51f1968a21a781bc519f57826ed37b295c,2026-10-22 03:25:42,"ejection variant",no
+i19,v08,i19/v08.cpp,26aee8bbd692f9c56249c77f34d0e8a3dd24861f,2026-10-22 03:27:02,"WH_MIN 200 (fixes i16 feasibility)",no
+i19,v09,i19/v09.cpp,b2586d4c48d3fe8a16295c7ace452588e4f73058,2026-10-22 03:34:45,"compat matrix, targeted room swap",no
+i19,v10,i19/v10.cpp,a48a6bb40601618aa095fb0996d4c323d7f7d1f6,2026-10-22 03:46:56,"final polish local search",yes
+i20,v01,i20/v01.cpp,5cca37387ec52963e9dafa9b0b4867e536fb0295,2026-10-23 07:54:21,"Initial SA solver",no
+i20,v02,i20/v02.cpp,ea4c37684d1336ae069eb7a59a74ef0f059606d7,2026-10-23 07:59:57,"adaptive weights, ejection",no
+i20,v03,i20/v03.cpp,34f89ec6982aa7fd8065e8dd6b85e28604e55c31,2026-10-23 08:01:20,"ejection with best room",no
+i20,v04,i20/v04.cpp,c7ac46eac18f618060fd9eef81d0014a44401afd,2026-10-23 08:06:51,"thread sync, replace move, fallback",no
+i20,v05,i20/v05.cpp,3817be9cdbb2721b81ce1131f5cd26f1b6481801,2026-10-23 08:14:56,"PA=60",yes
+i21,v01,i21/v01.cpp,8cd400ac0a15fc66b9324ed2e5b2e315d587d638,2026-10-22 03:53:33,"SA solver v1",no
+i21,v02,i21/v02.cpp,4670d21ef74c4fa946991d9aea127231578c4b84,2026-10-22 04:00:28,"soft hard penalties, smart room, params",no
+i21,v03,i21/v03.cpp,ff575cc5f45f3912d8ee7228dc6c42ca740f778d,2026-10-22 04:03:25,"smart day, surgeon replace",no
+i21,v04,i21/v04.cpp,dca327dbe560d3a144772adad15d4da006c469e6,2026-10-22 04:09:51,"sync option (off)",no
+i21,v05,i21/v05.cpp,f45002f1cef9ffc1dcf02d62f42adb36b2b3e710,2026-10-22 04:16:42,"adaptive penalties, mandatory weight, guards",no
+i21,v06,i21/v06.cpp,22fdb45e5fa8f6af52bddc98380e34aa50f55f5c,2026-10-22 04:19:35,"surgeon-theater aware OT choice",yes
+i22,v01,i22/v01.cpp,4a661c4797470c06fe8c84b81f49f0babad2269c,2026-10-23 08:38:09,"SA solver v1",no
+i22,v02,i22/v02.cpp,6b8600a0210b7d2b37246ac82c61c72376ade05f,2026-10-23 08:44:19,"smart place + ejection moves",no
+i22,v03,i22/v03.cpp,4a467011693481785b9e8b9589c265c6d9238920,2026-10-23 08:48:32,"same-surgeon replace, patient-centric nurse move, thread sync",no
+i22,v04,i22/v04.cpp,8d27be68e20265f326d4605d8322724063f8f2a4,2026-10-23 09:04:19,"close-OT move, MVR param",no
+i22,v05,i22/v05.cpp,befbdd5590eb6293690cc8133cb86bbb44925ff8,2026-10-23 09:08:39,"nurse block swap move",yes
+i23,v01,i23/v01.cpp,f5968b568a9a6f562107779ac306804dba962d93,2026-10-23 09:25:09,"SA solver v1",no
+i23,v02,i23/v02.cpp,f0321147d6d2228f8d8dd1f77e74fc720d97482a,2026-10-23 09:26:24,"replace/swapdays moves",no
+i23,v03,i23/v03.cpp,8b95af7be7be642be4e15efee5624b7d12defe50,2026-10-23 09:28:46,"greedy mandatory init",no
+i23,v04,i23/v04.cpp,89929fb9866a0531c67ad5c01303395c18089eb1,2026-10-23 09:40:33,"tuned defaults, swap block nurse move",no
+i23,v05,i23/v05.cpp,1f9801728230639bdb4a0dedf10e58e7721fb550,2026-10-23 10:00:41,"thread sync to global best, biased day choice, guards",yes
+i24,v01,i24/v01.cpp,d986d4a10d9b59561437fc9339e8c3ee0e71f2d1,2026-10-23 10:18:07,"SA solver v1",no
+i24,v02,i24/v02.cpp,c49640490f56bbf523da5b68bbd03fc967483ba2,2026-10-23 10:19:42,"feasible on i24",no
+i24,v03,i24/v03.cpp,44903415deb468ddcfc261d6a0c1c403a0d06310,2026-10-23 10:20:41,"swap move",no
+i24,v04,i24/v04.cpp,0d09c4a62b6de0986a4990b1747b10de3ba88644,2026-10-23 10:24:06,"continuity move",no
+i24,v05,i24/v05.cpp,0df27a7ccc4425ae9deb7e6b39ec5457fe03782a,2026-10-23 10:26:38,"thread sync",no
+i24,v06,i24/v06.cpp,4b8d2aa0ac283dee845f6dc50516ac7370dd1b48,2026-10-23 10:38:09,"pickOT, T0=60",no
+i24,v07,i24/v07.cpp,f73b60b6e5abcdad2a109ac66543588369dfbdb1,2026-10-23 10:48:49,"periodic write, time margin, pickOT for OT change",no
+i24,v08,i24/v08.cpp,72b5555ed082ac168a4c4fa22f3ce5a45afc31a6,2026-10-23 10:51:10,"optional reheating cycles (off by default)",no
+i24,v09,i24/v09.cpp,29ff96b540006db71a4ceaf2f06741c891521fcd,2026-10-23 11:01:34,"gitignore binary",yes
+i25,v01,i25/v01.cpp,09a350ea879c187b5439b094c09b0a5cd8a30a39,2026-10-22 04:34:49,"Initial SA solver",no
+i25,v02,i25/v02.cpp,d60502754c9e0ab5977660cfe54a0dcf59214afd,2026-10-22 04:43:44,"smart OT, ejection, tuned params",no
+i25,v03,i25/v03.cpp,dac9b682fb4f8a1eb88114f5ecbc112e69697009,2026-10-22 04:47:22,"adaptive hard weight, surgeon ejection, slack ordering",no
+i25,v04,i25/v04.cpp,0a102e7fbfc253bf1f7d5b1f5250f6fd90628112,2026-10-22 04:49:38,"focus on violations, pickDay",no
+i25,v05,i25/v05.cpp,d9fa609189d2acef6b9ab971c8ea7f0b0e2a45c2,2026-10-22 04:51:02,"periodic sync to global best",no
+i25,v06,i25/v06.cpp,a8ada3ff970c48fd4b986971fef2896622cceb3a,2026-10-22 04:56:08,"adjacent nurse pick, T tuning",no
+i25,v07,i25/v07.cpp,7fdb9c6c83e36dfd8c1cd44de761b04355481323,2026-10-22 05:01:01,"allow mandatory unschedule when infeasible, insertion with ejection, surgeon swap",yes
+i26,v01,i26/v01.cpp,89b48b890d83fa046ef7b421ab407883fe9dfd44,2026-10-23 14:31:21,"Initial SA solver",no
+i26,v02,i26/v02.cpp,7dc8194093bdf6ada292d05bee12eaf19e25feec,2026-10-23 14:34:24,"moves, params",no
+i26,v03,i26/v03.cpp,405a4fb381e5dce5d6a938798343c80e5345a4f7,2026-10-23 14:40:56,"temp 100->1, NT env",no
+i26,v04,i26/v04.cpp,b3eb5ee93bd0b4230cc9e668d1864d8d430add20,2026-10-23 14:44:28,"sync threads",no
+i26,v05,i26/v05.cpp,878ed451d067a73a8377da6670a45d4b5dbcb266,2026-10-23 14:46:55,"more nurse moves",yes
+i27,v01,i27/v01.cpp,fe87de48272f6dfdfaa3b5ac7df37ac16a7359f4,2026-10-23 15:09:06,"SA solver v1",no
+i27,v02,i27/v02.cpp,b6c1466b36ef72a68c4c34c180732602c147ffa6,2026-10-23 15:13:07,"replace move, params",no
+i27,v03,i27/v03.cpp,1024e88c75975c276141b91d9e35ef2769b943e3,2026-10-23 15:20:04,"bed-based replace, thread sync, PM=75",no
+i27,v04,i27/v04.cpp,30467b95aa6d08ee919fa95ec2153f2d589288bd,2026-10-23 15:24:52,"patient-centric nurse continuity move, T1=0.3",no
+i27,v05,i27/v05.cpp,2797078c71441994bdd0c60b2eb80b13b45b6388,2026-10-23 15:28:24,"OT close move, PM=65",no
+i27,v06,i27/v06.cpp,62b404a0c5e85f0b43951a0fc80696992cfc0167,2026-10-23 15:33:36,"per-thread hard penalty weight (150/1000), feasible-only best",no
+i27,v07,i27/v07.cpp,0ec9a72493881436276d5cde38196c002457df3d,2026-10-23 15:36:32,"gitignore binary",yes
+i28,v01,i28/v01.cpp,0944952bd5e02947c3a05b9af7715a49f64c9556,2026-10-22 20:45:14,"SA solver v1 feasible",no
+i28,v02,i28/v02.cpp,5a62b6c9c729a44bbd5873b7053419328681c9b2,2026-10-22 20:49:13,"phase1 feasibility, multiple moves",no
+i28,v03,i28/v03.cpp,83b3376a17c0973a13fa3f15db9cb13dc17284dd,2026-10-22 20:50:40,"fix incompat in swap",no
+i28,v04,i28/v04.cpp,dd5a93ed96d2fc8df6f237b1ffd671536f368dde,2026-10-22 20:57:51,"tuning, continuity move, phase1 restarts",no
+i28,v05,i28/v05.cpp,925bfc997b4de697e89e572bb738f5bd085d46a6,2026-10-22 20:58:43,"replace move",no
+i28,v06,i28/v06.cpp,6a36a3f70e19fc4f042f4e5c1db58f6a6a69f1cd,2026-10-22 21:00:56,"thread sync checkpoints",no
+i28,v07,i28/v07.cpp,586d28f3ea5178c9d8b9f6e4ef09100976596d89,2026-10-22 21:03:18,"more sync points",no
+i28,v08,i28/v08.cpp,bf55b7f7e9c2e2663ab0775788c12f6b80e03ddd,2026-10-22 21:14:17,"robustness guards",no
+i28,v09,i28/v09.cpp,8c4d89a64c7ed7c7547d63b7401113007746dac8,2026-10-22 21:18:05,"use more of time limit",no
+i28,v10,i28/v10.cpp,fcf3fc94650f4e947ec4b38b3d215ae757782e6f,2026-10-22 21:18:19,"gitignore binary",yes
+i29,v01,i29/v01.cpp,cce6fa7a36fe9f9db3cbcdd0dc06eb2fe6eacfaf,2026-10-23 15:49:30,"SA solver v1",no
+i29,v02,i29/v02.cpp,e6a8a81ac923fa6feb25a8bea2394cf8a14bd0c6,2026-10-23 15:50:33,"more moves",no
+i29,v03,i29/v03.cpp,7a4f4787776603bed2b2278b4694866c881b6a28,2026-10-23 15:56:01,"tune temps",no
+i29,v04,i29/v04.cpp,78f24abaf81a3f48f36b1ac95d2fd40a57f85a5a,2026-10-23 15:58:33,"penalty for mandatory, eject-insert move",no
+i29,v05,i29/v05.cpp,d65a8161cda20df1b249a8c939dcc58ba9a22afe,2026-10-23 16:01:36,"local day shift",no
+i29,v06,i29/v06.cpp,0d2ed970340937471e18798dc3d7135dedf0d589,2026-10-23 16:06:01,"block nurse swap",no
+i29,v07,i29/v07.cpp,bf5f0a533bc0066dcfc9628f3239305078447241,2026-10-23 16:10:26,"infeasible threads adopt best; more ejection when infeasible",no
+i29,v08,i29/v08.cpp,4666ffa950f3af46e42dcb8c51bf1b44d044f3e6,2026-10-23 16:13:09,"per-thread temperature multipliers",no
+i29,v09,i29/v09.cpp,54f5a68915914c1134eb4572f19c33ef4fd86450,2026-10-23 16:24:15,"use more of the time limit (tl - max(2, 1%))",no
+i29,v10,i29/v10.cpp,71d79d5be919ca195ecb994b96fab1cf78ed819a,2026-10-23 16:24:20,"gitignore binary",yes
+i30,v01,i30/v01.cpp,081be30a7345b6205ea25828cdd8fa98c806ceb3,2026-10-21 22:37:37,"Initial SA solver",no
+i30,v02,i30/v02.cpp,6360b9dc9105e6d4fe0d841831e71c690bbc180f,2026-10-21 22:40:55,"replace moves",no
+i30,v03,i30/v03.cpp,43c07338970384c308889c5f98429970c49db494,2026-10-21 22:45:07,"bestOT",no
+i30,v04,i30/v04.cpp,7159bd2420a6c2ab2db72da05f717a29c7e0d7db,2026-10-21 22:48:52,"random replace",no
+i30,v05,i30/v05.cpp,b16ba15f3138a284cb098b614ec359c6aac4c227,2026-10-21 22:51:58,"block swap nurses, temps",no
+i30,v06,i30/v06.cpp,5afa92d30d4cf161e06810e9f866594d2e78a726,2026-10-21 22:57:25,"two-phase: restart all threads from best at 70%",no
+i30,v07,i30/v07.cpp,003db0db40e21cf1fad39da8eedbb3231647ba5d,2026-10-21 23:00:04,"multi-sync segments",no
+i30,v08,i30/v08.cpp,5c634dba1d2744bf73f95a3d32cbb8596dfbb872,2026-10-21 23:07:36,"adaptive OT/surgeon overtime penalty",yes
