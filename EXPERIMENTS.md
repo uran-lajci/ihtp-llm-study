@@ -12,8 +12,11 @@ The paper's contribution is not the solvers. They were written by Claude Code wi
 |---|---|
 | 30 specialist sessions (one per public instance, 1 h each) | done: 212 committed versions in `solver_versions/`, final solvers in `solvers/` |
 | i01 final solver on i01, 10 seeds × 600 s (laptop) | done: `results/final_on_focus/`; to be rerun on the server for consistency |
-| E3 harness (`server_setup.sh`, `build_versions.sh`, `run_e3.sh`) | ready: all 212 versions build; 3-run smoke test passed on the laptop |
-| Everything below | planned |
+| E3 on the server | running since 24 Oct 2026 (restarted after the clone was deleted); about 51 h on 7 slots |
+| E4 runner (`run_e4.sh`) | ready: smoke test passed on the laptop; starts when E3 is complete |
+| METHOD.md | written: setting, the agent's working pattern, worked example i01, version and final-solver definitions |
+| Analysis sessions (`run_analysis.sh`, codebook, prompts) | pilot done 24 Oct 2026: A1 i30 (7.2 min, $0.82) and the paper `multi_neighborhood_sa` (3.9 min, $0.47); both outputs pass the codebook check, and a spot check of 8 claims against code, log and paper found no error. Estimated cost of all 58 sessions: about $35–55. A2 and synthesis prompts are drafts; the G prompt is a draft |
+| Everything else | planned |
 
 ## Overview
 
@@ -23,11 +26,11 @@ The paper's contribution is not the solvers. They were written by Claude Code wi
 | A2 | What kind of solver is built across the 30 instances? | One analysis session over the 30 A1 outputs and the 30 final solvers: compare, group, summarise | – | 1 analysis session |
 | A3 | Which changes worked and which did not? | The A1 sessions label each of the 182 version-to-version changes, and the attempts the agent tried but did not commit or reverted. The effect of each change is computed by script from E3 | – | inside A1 |
 | L | How did published work solve the problem, and did the LLM use the same methods? | One analysis session per paper (21 PDFs) codes its method with the same codebook. A synthesis session then compares the published methods with the LLM's | – | 22 analysis sessions |
-| E3 | In which iteration were the best scores found? | All 212 versions on their own focus instance, 10 seeds each | 2,120 | ~24 h server |
-| E4 | How do the specialists do on the other public instances? | 30 final solvers × 30 public instances × 10 seeds. The diagonal is reused from E3 | 8,700 | ~98 h server |
+| E3 | In which iteration were the best scores found? | All 212 versions on their own focus instance, 10 seeds each | 2,120 | ~51 h server |
+| E4 | How do the specialists do on the other public instances? | 30 final solvers × 30 public instances × 10 seeds. The diagonal is reused from E3 | 8,700 | ~211 h server |
 | G | Can the agent generalise? | 10 Claude Code sessions, 4 h each, identical prompt. Input: the 30 specialist sources and the E4 score table. Goal: one solver at least as good as each specialist on its own instance | 10 sessions | ~40 h laptop |
-| E5 | How good are the generalists? | 10 generalists × 30 public instances × 10 seeds | 3,000 | ~34 h server |
-| F | Final evaluation on unseen instances | 10 generalists plus the best specialist (best mean rank in E4) × 30 hidden instances × 10 seeds, ranked against the 5 IHTC-2024 finalists | 3,300 | ~37 h server |
+| E5 | How good are the generalists? | 10 generalists × 30 public instances × 10 seeds | 3,000 | ~73 h server |
+| F | Final evaluation on unseen instances | 10 generalists plus the best specialist (best mean rank in E4) × 30 hidden instances × 10 seeds, ranked against the 5 IHTC-2024 finalists | 3,300 | ~80 h server |
 
 **Order:**
 1. L, A1 and E3 start right away. A2 follows A1, and the A3 effect table needs E3.
@@ -36,7 +39,7 @@ The paper's contribution is not the solvers. They were written by Claude Code wi
 4. E5 follows G.
 5. F comes last.
 
-The total is about 193 server hours (8 days, with 15 parallel runs), 40 laptop hours for G, and 10–20 laptop hours for the analysis sessions.
+The total is about 414 server hours (17 days, with 7 parallel runs on the server's 32 physical cores), 40 laptop hours for G, and 10–20 laptop hours for the analysis sessions. E4 keeps 10 seeds on every pair (decided 24 Oct 2026), for consistency with E3, E5 and F.
 
 ## Run conditions (E3, E4, E5, F)
 
@@ -57,47 +60,29 @@ The analysis of the solvers, transcripts and papers is done by Claude Code, in s
   - headless Claude Code, `claude-opus-5-5`, effort `high`;
   - the same sandbox, without internet.
 - **Inputs.** Each session gets a fresh workspace holding only its inputs: for A1, the versions of one session with its transcript and logs; for L, one paper.
-- **Record.** The transcript, tokens and cost are recorded under `analysis/<id>/`.
-- **Prompts.** Fixed files: `prompts/analysis_a1.md`, `analysis_a2.md`, `analysis_l_paper.md`, `analysis_l_synthesis.md`.
-- **Output.** CSV rows with fixed columns from the codebook, plus a short Markdown summary. A script checks the columns and the allowed values, then merges the rows into these files:
-  - `results/analysis/version_features.csv`;
-  - `results/analysis/change_labels.csv`;
-  - `literature/methods.csv`.
+- **Runner.** `harness/run_analysis.sh <kind> <id>` with kind `a1` (id `iNN`), `lpaper` (a key from `literature/papers_index.csv`), `a2` or `lsynth` (id `all`); `--rep N` for a repeat.
+- **Record.** The prompt, transcript, Claude Code logs, egress log, tokens and cost (`session.json`) and the agent's `output/` are kept in `analysis/<kind>/<id>/`. For A1 the workspace holds the session prompt, the log rendered as Markdown (`harness/transcript_text.py`) and raw, every version with the diffs between them, the problem description and the codebook; A1 does not see any measured score. For L it holds the paper (PDF and extracted text), the problem description and the codebook.
+- **Prompts.** Fixed files: `prompts/analysis_a1.md`, `analysis_lpaper.md`, `analysis_a2.md`, `analysis_lsynth.md`.
+- **Output.** CSV rows with fixed columns from the codebook, plus a short Markdown summary. `harness/check_analysis.py check` checks the columns, the versions covered and the allowed codes; `check_analysis.py merge` merges the outputs that pass into `results/analysis/version_features.csv`, `changes.csv`, `paper.csv` and `method.csv`.
 - **Reliability.**
   - A1 is repeated for 5 randomly drawn sessions, and the agreement on the change labels is reported (Cohen's κ).
   - A person checks a random 20% of the change labels and paper codings, and the share confirmed as correct is reported.
   - The effects of the changes (A3) are computed by script, not by the LLM.
 - **Limitation.** The same model wrote the solvers and analyses them. The repeated sessions, the human check and the script-computed effects are the safeguards against this.
-- **Limits and cost.** 30 min and a $3 budget cap per session. 58 sessions in total (30 A1, 5 A1 repeats, 1 A2, 21 L, 1 synthesis), estimated at $20–50.
+- **Limits and cost.** 30 min and a $5 budget cap per session (`ANALYSIS_SECONDS`, `ANALYSIS_BUDGET_USD`). 58 sessions in total (30 A1, 5 A1 repeats, 1 A2, 21 L, 1 synthesis); the cost estimate is set after the pilot.
+- **Claude Code version.** The pinned 2.1.306 binary had been removed by the auto-updater of the user's own installation. `harness/pin_claude.sh` reinstalled the same official release (checked against the release's SHA-256) at `~/.local/share/ihtp-study/claude-2.1.306`, outside the auto-updater's folder; `CLAUDE_BIN` points there.
 
 ### Codebook (shared by A1, A2, A3 and L)
 
-**Method features**, recorded for each solver version and each paper:
-- construction heuristic;
-- neighbourhood moves;
-- metaheuristic and acceptance rule;
-- cooling schedule, reheats and restarts;
-- incremental (delta) evaluation;
-- threading model (independent or cooperating threads);
-- decomposition and exact parts (MIP, CP);
-- lines of code (solver versions only).
+The codes, their meanings and the output columns are fixed in `prompts/codebook.json` (rendered for the agent as `prompts/codebook.md`).
+
+**Method features**, recorded for each solver version and each paper: construction; neighbourhood moves; search framework (SA, late acceptance, tabu, ILS, VNS, LNS, evolutionary, hyper-heuristic, MIP, CP, ...); acceptance rule; cooling; restarts and reheats; handling of hard constraints (kept feasible or penalised); evaluation (delta or full); threading (single, independent, cooperative, portfolio); decomposition; exact components; and, for versions, lines of code. Several fields take more than one code.
 
 The codebook covers heuristic and exact methods because the literature has both. The prompt names no algorithm, so the choice of method is the agent's own. A keyword scan of the 30 final solvers finds simulated annealing in all 30 and ruin-and-recreate in one. That scan is only a hint; the A1 sessions do the coding.
 
-**Change labels** for each version-to-version change:
-- new move;
-- move weights;
-- SA parameters;
-- restart or reheat;
-- construction;
-- speed (data structures, delta evaluation);
-- threading;
-- bug fix;
-- refactor.
+**Change labels** for each change (several per change allowed): new move, removed move, move selection, search parameters, acceptance, restart or reheat, construction, penalty weights, objective model, speed, threading, time management, bug fix, robustness, refactor, input/output. Each change also records the agent's reason, its own assessment (improved, no effect, worse, kept untested, unknown) and the test evidence it used. The labels are assigned from the code, the diff, the commit message and the session log.
 
-The labels are assigned from the diff, the commit message and the reason the agent gave in the transcript.
-
-**Uncommitted attempts** are changes the agent tested and then dropped. They are found in the transcript through test runs, `git checkout` and `git restore` commands, and statements such as "worse, revert". They get the same labels, with the outcome the agent reported.
+**Uncommitted attempts** are changes the agent tested and then dropped. They are found in the session log through test runs, `git checkout` and `git restore` commands, and the agent's own statements. They are recorded as changes of kind `attempt`, with the same labels.
 
 ### A3: effect of a change
 
@@ -110,12 +95,9 @@ For each pair of consecutive versions of a session, the effect is the difference
   - method papers: simulated annealing, multi-neighbourhood local search, hyper-heuristic, MIP, matheuristic, CP with SA, memetic algorithm, exact reoptimisation of the nurse layer;
   - side topics: algorithm selection, model-driven specification, a visualiser, digital twins, and two Spanish theses.
 - **Inclusion.** The synthesis session first sorts the papers into *solution method* (coded) and *context* (cited only), and writes down the rule it used. Each method paper is matched to its competition team and final place where possible.
-- **Output.**
-  - `literature/papers.csv`: bibliographic data, team, competition place, whether code and results are available, inclusion decision;
-  - `literature/notes/<key>.md`: one method summary per paper;
-  - `literature/methods.csv`: one codebook row per method paper.
+- **Output.** Per paper, in `analysis/lpaper/<key>/output/`: `paper.csv` (bibliographic data, type, team, competition place, code and results available), `method.csv` (one codebook row with the paper's distinctive features, for method and bounds papers) and `notes.md` (method summary with page references). Merged into `results/analysis/paper.csv` and `method.csv`. The synthesis session writes the inclusion decision, the ingredient table and the comparison.
 
-  The PDFs stay in their folder and are not committed.
+  The PDFs stay in their folder (`PAPERS_DIR`) and are not committed; `literature/papers_index.csv` maps keys to file names.
 - **Comparison.**
   1. A side-by-side table of the published methods and the LLM's methods.
   2. Which published ingredients the LLM used and which it never used (for example MIP or CP parts, decomposition, large neighbourhood search). Also which LLM ingredients do not appear in the literature.
@@ -225,10 +207,12 @@ Each run takes about 610 s: the 600 s limit, the kill margin and validation. All
 | `build_versions.sh` (done for E3): build every version in `solver_versions/` and every G commit with `build_solver` (`harness/common.sh`) | E3, E5 |
 | `evaluate.py --pairs <csv>` (done): (solver, instance) pairs through the existing slot scheduler, records and resume | E3, E4, E5, F |
 | `check_eval_env` and `eval_slots` in `common.sh`, `server_setup.sh`, `run_e3.sh` (done): server checks without Claude Code, slot layout, E3 runner | all server runs |
-| `run_session.sh --analysis <kind> <id>`: analysis prompt, inputs, 30 min, $3 cap | A1, A2, L |
+| `run_analysis.sh <kind> <id>` (done): analysis prompt, inputs, 30 min, $5 cap; `transcript_text.py` (done) renders a session log | A1, A2, L |
 | `run_session.sh --general <gNN>`: general prompt, reference files, 4 h, $40 cap | G |
-| `check_analysis.py`: validate and merge the analysis CSVs | A1–A3, L |
-| `timeline.py`: per session commits, test runs and reverts with timestamps, from `sessions/<f>/claude_logs` and `solver.bundle` (reuses the parser in `harness/progress.py`) | A1, A3, E3 |
+| `check_analysis.py` (done): render the codebook, check and merge the analysis CSVs | A1–A3, L |
+| `timeline.py`: per session commits, test runs and reverts with timestamps, from `sessions/<f>/claude_logs` and `solver.bundle` (reuses the parser in `harness/progress.py`) | A3, E3 |
+| `run_e4.sh` (done): final-solver choice from E3 seed 1, then the 870 off-diagonal pairs | E4 |
+| `pin_claude.sh` (done): install the pinned Claude Code release outside the auto-updater's folder | A1, A2, L, G |
 | `analyze.py`: E3 trajectories, A3 effect table, agreement figures, E4 heatmap, E5 comparisons, F ranking | all |
 
 **Checks before the full runs:**
