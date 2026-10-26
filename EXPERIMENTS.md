@@ -12,8 +12,8 @@ The paper's contribution is not the solvers. They were written by Claude Code wi
 |---|---|
 | 30 specialist sessions (one per public instance, 1 h each) | done: 212 committed versions in `solver_versions/`, final solvers in `solvers/` |
 | i01 final solver on i01, 10 seeds × 600 s (laptop) | done: `results/final_on_focus/`; to be rerun on the server for consistency |
-| E3 on the server | running since 24 Oct 2026 (restarted after the clone was deleted); about 51 h on 7 slots |
-| E4 runner (`run_e4.sh`) | ready: smoke test passed on the laptop; starts when E3 is complete |
+| E3 | done 26 Oct 2026 on the server (Xeon Gold 6130, g++ 11.4, 7 slots): 2,120 runs, all within 600 s and 4 threads, 2,103 feasible; all 30 last commits confirmed as final solvers. Analysis: `harness/analyze_e3.py`, `harness/plot_e3.py` → `results/summary/e3_*.csv`, `a3_*.csv`, `e3_summary.md`, `fig_e3_trajectories.svg/.png`. The final version is the session's best in 12 of 30 sessions; 46 of 182 committed changes measurably improved the cost, 7 made it worse. On 16 instances the best of the 10 runs of the final solver is below the published upper bound (re-validated with the official validator) |
+| E4 | to start on the server (`git pull`, then `run_e4.sh`); about 8.8 days |
 | METHOD.md | written: setting, the agent's working pattern, worked example i01, version and final-solver definitions |
 | Analysis sessions (A1, L, A1 repeats, A2, synthesis) | done 24 Oct 2026: 58 sessions, $36.79 in total. Codings merged in `results/analysis/` (212 versions, 289 changes, 21 papers, 15 method codings). Repeat agreement (`results/analysis/agreement.csv`): change labels pooled κ = 0.90, agent assessment κ = 1.0, method features identical in 58–100% of versions (construction lowest). A2: `analysis/a2/all/output/` (3 families + 1 singleton); synthesis: `analysis/lsynth/all/output/` (no evidence of recall of a specific paper). Human check of 20% still to do; the G prompt is a draft |
 | Everything else | planned |
