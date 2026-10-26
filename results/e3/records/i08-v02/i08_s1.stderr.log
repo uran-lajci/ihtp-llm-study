@@ -1,0 +1,5 @@
+thread 2: iters 320934912 best 6663 final 6675 (hard 0)
+thread 0: iters 318962688 best 6480 final 6499 (hard 0)
+thread 1: iters 320190464 best 6558 final 6574 (hard 0)
+thread 3: iters 318142464 best 6650 final 6675 (hard 0)
+best cost 6480

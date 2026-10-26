@@ -1,0 +1,14 @@
+iters iters 427795456 cur 38448 best 38290
+449925120 cur 38571 best 38403
+iters 396102656 cur 38590 best 38541
+iters 399136768 cur 38589 best 38469
+phase1 best 38290
+iters iters 180675584 cur 37478 best 37473
+172464128 cur 37558 best 37546
+iters 153209856 cur 37597 best 37587
+iters 154323968 cur 37530 best 37522
+thread 0 best 37546
+thread 1 best 37587
+thread 2 best 37473
+thread 3 best 37522
+final cost 37473 time 587.505

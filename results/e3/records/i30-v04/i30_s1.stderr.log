@@ -1,0 +1,9 @@
+iters 714731520 cur 37702 best 37697
+iters 700139520 cur 37444 best 37442
+iters 710786048 cur 37376 best 37373
+iters 718778368 cur 37462 best 37456
+thread 0 best 37373
+thread 1 best 37697
+thread 2 best 37442
+thread 3 best 37456
+final cost 37373 time 587.505

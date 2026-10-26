@@ -1,0 +1,5 @@
+[t1] iters=1157007616 cur=10780 (full 10780 h=0/0) best=10767
+[t3] iters=1153914368 cur=10768 (full 10768 h=0/0) best=10729
+[t2] iters=1146067968 cur=10761 (full 10761 h=0/0) best=10744
+[t0] iters=1147369472 cur=10773 (full 10773 h=0/0) best=10767
+best cost 10729

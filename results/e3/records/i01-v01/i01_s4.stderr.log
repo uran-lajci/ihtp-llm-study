@@ -1,0 +1,5 @@
+worker 0 cost 4030 iters 1035383808
+worker 1 cost 4128 iters 1022102528
+worker 2 cost 4054 iters 1012133888
+worker 3 cost 4041 iters 1038105600
+best 4030

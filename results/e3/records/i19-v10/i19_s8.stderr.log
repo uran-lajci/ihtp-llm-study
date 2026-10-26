@@ -1,0 +1,5 @@
+thread 0 iters 404073984 best 43092 cur 43097 full 43097 hard 0/0
+thread 1 iters 397674752 best 43097 cur 43102 full 43102 hard 0/0
+thread 2 iters 401480448 best 43092 cur 43092 full 43092 hard 0/0
+thread 3 iters 405868032 best 43092 cur 43102 full 43102 hard 0/0
+final 43092
