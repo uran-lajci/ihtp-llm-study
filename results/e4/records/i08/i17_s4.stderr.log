@@ -1,0 +1,5 @@
+thread 3: iters 305743872 best 40870 final 40870 (hard 0)
+thread 2: iters 297924608 best 40870 final 40875 (hard 0)
+thread 1: iters 288899072 best 40870 final 40870 (hard 0)
+thread 0: iters 297498624 best 40870 final 40870 (hard 0)
+best cost 40870

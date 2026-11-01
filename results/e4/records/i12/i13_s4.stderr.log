@@ -1,0 +1,17 @@
+[t1] run 0 best 18309 at 158.6
+[t0] run 0 best 17926 at 158.6
+[t3] run 0 best 18311 at 158.6
+[t2] run 0 best 18060 at 158.6
+[t1] run 1 best 18160 at 317.2
+[t0] run 1 best 18558 at 317.2
+[t3] run 1 best 18200 at 317.2
+[t2] run 1 best 18263 at 317.2
+[t1] run 2 best 18112 at 475.8
+[t0] run 2 best 18412 at 475.8
+[t2] run 2 best 18430 at 475.8
+[t3] run 2 best 18058 at 475.8
+[t3] refine best 17905
+[t1] refine best 17886
+[t0] refine best 17918
+[t2] refine best 17900
+best 17886 time 594.7

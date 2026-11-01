@@ -1,0 +1,5 @@
+thread 1: iters 433282048 best 1922 final 1928 (hard 0)
+thread 0: iters 379192320 best 1922 final 1934 (hard 0)
+thread 2: iters 424130560 best 1898 final 1908 (hard 0)
+thread 3: iters 332441600 best 1925 final 1932 (hard 0)
+best cost 1898

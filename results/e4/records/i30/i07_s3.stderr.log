@@ -1,0 +1,19 @@
+iters iters 518068224 cur 5276 best 5182
+456007680 cur 5278 best 5186
+iters 530159616 cur 5215 best 5120
+iters 440709120 cur 5214 best 5137
+seg 1 best 5120
+iters 139608064 cur 5047 best 5038
+iters 159310848 cur 5030 best 5016
+iters 156331008 cur 5050 best 5023
+iters 132601856 cur 5038 best 5034
+seg 2 best 5016
+iters 80165888 cur 5016 best 5014
+iters 65247232 cur 5016 best 5014
+iters 68408320 cur 5017 best 5014
+iters 75485184 cur 5014 best 5014
+thread 0 best 5014
+thread 1 best 5014
+thread 2 best 5014
+thread 3 best 5014
+final cost 5014 time 587.502

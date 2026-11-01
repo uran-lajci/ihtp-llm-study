@@ -1,0 +1,4 @@
+thread 0 iters 921352192 best 12338 cur 12345
+thread 1 iters 923553792 best 12333 cur 12338
+thread 2 iters 915800064 best 12333 cur 12335
+thread 3 iters 912274432 best 12333 cur 12338

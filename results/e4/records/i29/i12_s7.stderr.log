@@ -1,0 +1,5 @@
+thread 1 iters 967705600 best 12345
+thread 3 iters 998356992 best 12392
+thread 2 iters 919220224 best 12474
+thread 0 iters 967478272 best 12446
+best 12345 comps: 65 115 591 136 28 4 69 28 0

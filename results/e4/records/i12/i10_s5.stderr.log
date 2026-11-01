@@ -1,0 +1,17 @@
+[t0] run 0 best 21090 at 158.6
+[t2] run 0 best 21190 at 158.6
+[t1] run 0 best 21265 at 158.6
+[t3] run 0 best 21210 at 158.6
+[t0] run 1 best 21105 at 317.2
+[t1] run 1 best 21220 at 317.2
+[t2] run 1 best 21110 at 317.2
+[t3] run 1 best 21175 at 317.2
+[t3] run 2 best 21250 at 475.8
+[t0] run 2 best 21085 at 475.8
+[t1] run 2 best 21200 at 475.8
+[t2] run 2 best 21225 at 475.8
+[t1] refine best 21045
+[t2] refine best 21040
+[t3] refine best 21050
+[t0] refine best 21085
+best 21040 time 594.7

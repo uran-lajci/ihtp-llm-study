@@ -1,0 +1,5 @@
+thread 0 iters 534387968 best 10760 cur 10766 full 10766 hard 0/0
+thread 1 iters 534185216 best 10763 cur 10772 full 10772 hard 0/0
+thread 2 iters 464390144 best 10763 cur 10774 full 10774 hard 0/0
+thread 3 iters 479679744 best 10760 cur 10760 full 10760 hard 0/0
+final 10760

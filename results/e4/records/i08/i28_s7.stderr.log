@@ -1,0 +1,6 @@
+thread 1: iters 294711296 best 9223372036854775807 final 3077437 (hard 30)
+thread 2: iters 225990656 best 9223372036854775807 final 3077523 (hard 30)
+thread 3: iters 292882432 best 9223372036854775807 final 3077762 (hard 30)
+thread 0: iters 215854080 best 9223372036854775807 final 3077826 (hard 30)
+WARNING: no feasible solution found
+best cost 9223372036854775806

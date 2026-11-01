@@ -1,0 +1,21 @@
+greedy mand hard 1
+greedy mand hard 1
+greedy mand hard 0
+phase1 hard 0 at 0.2s
+greedy mand hard 0
+phase1 hard 0 at 0.2s
+greedy hard 0 soft 80003
+greedy hard 0 soft 78716
+phase1 hard 0 at 4.6s
+phase1 hard 0 at 4.7s
+greedy hard 0 soft 70102
+greedy hard 0 soft 69288
+final hard 0 soft 37218
+final hard 0 soft 37209
+final hard 0 soft 37213
+final hard 0 soft 37199
+thread 0 cost 37202 iters 596065792
+thread 1 cost 37190 iters 601897728
+thread 2 cost 37183 iters 597047552
+thread 3 cost 37191 iters 596231424
+best 37183
