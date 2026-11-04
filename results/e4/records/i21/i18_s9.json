@@ -1,0 +1,17 @@
+{
+  "instance": "i18",
+  "seed": 9,
+  "time_limit_s": 600,
+  "cpus": "17,19,21,23",
+  "exit_code": 0,
+  "killed_at_hard_limit": false,
+  "wall_s": 594.03,
+  "over_time_limit": false,
+  "peak_tasks": 9,
+  "peak_solver_tasks": 5,
+  "peak_memory_bytes": 3977216,
+  "has_solution": true,
+  "violations": 0,
+  "cost": 39576,
+  "feasible": true
+}

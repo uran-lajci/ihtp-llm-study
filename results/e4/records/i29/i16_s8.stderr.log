@@ -1,0 +1,5 @@
+thread 2 iters 1001520128 best 11004
+thread 1 iters 980432896 best 10745
+thread 3 iters 1001721856 best 10820
+thread 0 iters 990588928 best 11141
+best 10745 comps: 86 30 868 636 34 8 167 11 0
