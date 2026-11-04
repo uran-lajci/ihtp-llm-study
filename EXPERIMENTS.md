@@ -15,7 +15,8 @@ The paper's contribution is not the solvers. They were written by Claude Code wi
 | E3 | done 26 Oct 2026 on the server (Xeon Gold 6130, g++ 11.4, 7 slots): 2,120 runs, all within 600 s and 4 threads, 2,103 feasible; all 30 last commits confirmed as final solvers. Analysis: `harness/analyze_e3.py`, `harness/plot_e3.py` → `results/summary/e3_*.csv`, `a3_*.csv`, `e3_summary.md`, `fig_e3_trajectories.svg/.png`. The final version is the session's best in 12 of 30 sessions; 46 of 182 committed changes measurably improved the cost, 7 made it worse. On 16 instances the best of the 10 runs of the final solver is below the published upper bound (re-validated with the official validator) |
 | E4 | to start on the server (`git pull`, then `run_e4.sh`); about 8.8 days |
 | METHOD.md | written: setting, the agent's working pattern, worked example i01, version and final-solver definitions |
-| Analysis sessions (A1, L, A1 repeats, A2, synthesis) | done 24 Oct 2026: 58 sessions, $36.79 in total. Codings merged in `results/analysis/` (212 versions, 289 changes, 21 papers, 15 method codings). Repeat agreement (`results/analysis/agreement.csv`): change labels pooled κ = 0.90, agent assessment κ = 1.0, method features identical in 58–100% of versions (construction lowest). A2: `analysis/a2/all/output/` (3 families + 1 singleton); synthesis: `analysis/lsynth/all/output/` (no evidence of recall of a specific paper). Human check of 20% still to do; the G prompt is a draft |
+| Analysis sessions (A1, L, A1 repeats, A2, synthesis) | done 24 Oct 2026: 58 sessions, $36.79 in total. Codings merged in `results/analysis/` (212 versions, 289 changes, 21 papers, 15 method codings). Repeat agreement (`results/analysis/agreement.csv`): change labels pooled κ = 0.90, agent assessment κ = 1.0, method features identical in 58–100% of versions (construction lowest). A2: `analysis/a2/all/output/` (3 families + 1 singleton); synthesis: `analysis/lsynth/all/output/` (no evidence of recall of a specific paper). Human check of 20% still to do |
+| G inputs | ready 4 Nov 2026: `general_reference/` (30 final solvers, `scores.csv` with the 9,000 runs of E3 diagonal + E4), prompt `prompts/general_prompt.md` final |
 | Everything else | planned |
 
 ## Overview
@@ -28,7 +29,7 @@ The paper's contribution is not the solvers. They were written by Claude Code wi
 | L | How did published work solve the problem, and did the LLM use the same methods? | One analysis session per paper (21 PDFs) codes its method with the same codebook. A synthesis session then compares the published methods with the LLM's | – | 22 analysis sessions |
 | E3 | In which iteration were the best scores found? | All 212 versions on their own focus instance, 10 seeds each | 2,120 | ~51 h server |
 | E4 | How do the specialists do on the other public instances? | 30 final solvers × 30 public instances × 10 seeds. The diagonal is reused from E3 | 8,700 | ~211 h server |
-| G | Can the agent generalise? | 10 Claude Code sessions, 4 h each, identical prompt. Input: the 30 specialist sources and the E4 score table. Goal: one solver at least as good as each specialist on its own instance | 10 sessions | ~40 h laptop |
+| G | Can the agent generalise? | 10 Claude Code sessions, 4 h each, identical prompt. Input: the 30 specialist sources and the E4 score table. Task: combine the specialists' ideas and code into one solver with the lowest possible cost on all 30 public instances that also generalises to unseen instances | 10 sessions | ~40 h laptop |
 | E5 | How good are the generalists? | 10 generalists × 30 public instances × 10 seeds | 3,000 | ~73 h server |
 | F | Final evaluation on unseen instances | 10 generalists plus the best specialist (best mean rank in E4) × 30 hidden instances × 10 seeds, ranked against the 5 IHTC-2024 finalists | 3,300 | ~80 h server |
 
@@ -144,7 +145,8 @@ The 30 specialist sessions *intensified*: each tuned a solver on one instance. G
 
 - **Sessions.** 10 sessions (g01–g10) with the identical prompt, 4 hours each. Otherwise the settings match the specialist sessions: same model, effort, sandbox and 4 cores.
 - **Prompt.** `prompts/general_prompt.md` states:
-  - the task: one solver that is at least as good as each specialist on that specialist's own instance;
+  - the task: build one solver by combining the ideas and code of the 30 specialists, studying where each does well;
+  - the goal: the lowest possible cost on all 30 public instances, with a design and settings that generalise to unseen instances, not fitted to particular public instances;
   - where the reference solvers and the score table are;
   - the same build, run and commit rules as the specialist prompt;
   - the 4 h budget.
@@ -152,7 +154,7 @@ The 30 specialist sessions *intensified*: each tuned a solver on one instance. G
   It names no algorithm and gives no best known scores, as in the specialist sessions.
 - **Workspace.** `workspace_template/` plus:
   - `reference/solvers/i01.cpp … i30.cpp`;
-  - `reference/scores.csv`: E4, and the target per instance, which is the specialist's E3 median on its focus instance.
+  - `reference/scores.csv`: one row per run, the E4 runs plus each specialist's E3 runs on its own instance (9,000 runs).
 - **Final generalist.** The last commit that builds and is feasible on all 30 public instances in its E5 seed-1 runs. Otherwise the harness walks back through the history.
 - **Replicates.** The 10 sessions also show how much the outcome varies when the same session is repeated.
 - **Before G.**
@@ -208,7 +210,7 @@ Each run takes about 610 s: the 600 s limit, the kill margin and validation. All
 | `evaluate.py --pairs <csv>` (done): (solver, instance) pairs through the existing slot scheduler, records and resume | E3, E4, E5, F |
 | `check_eval_env` and `eval_slots` in `common.sh`, `server_setup.sh`, `run_e3.sh` (done): server checks without Claude Code, slot layout, E3 runner | all server runs |
 | `run_analysis.sh <kind> <id>` (done): analysis prompt, inputs, 30 min, $5 cap; `transcript_text.py` (done) renders a session log | A1, A2, L |
-| `run_session.sh --general <gNN>`: general prompt, reference files, 4 h, $40 cap | G |
+| `run_session.sh --general <gNN>` (done): general prompt, reference files from `general_reference/` (built by `make_general_reference.py`), 4 h, $40 cap; `--general --smoke` for the check; `run_queue.sh` accepts g01–g10 and gives each the full cap | G |
 | `check_analysis.py` (done): render the codebook, check and merge the analysis CSVs | A1–A3, L |
 | `timeline.py`: per session commits, test runs and reverts with timestamps, from `sessions/<f>/claude_logs` and `solver.bundle` (reuses the parser in `harness/progress.py`) | A3, E3 |
 | `run_e4.sh` (done): final-solver choice from E3 seed 1, then the 870 off-diagonal pairs | E4 |
