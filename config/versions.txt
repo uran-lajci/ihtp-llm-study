@@ -20,6 +20,10 @@ MAX_BUDGET_USD=14                 # safety cap passed to --max-budget-usd; set b
                                   # running out of credit ends a session cleanly instead of stalling it
 API_ALLOWED_HOSTS="api.anthropic.com:443"   # the only egress the session has, via the harness proxy
 
+# Generalisation sessions (G): same agent and sandbox as the development sessions
+GENERAL_SECONDS=14400             # wall-clock budget per session (4 h)
+GENERAL_BUDGET_USD=40             # --max-budget-usd per session; run_queue.sh starts a session only if all of it is available
+
 # Analysis sessions (A1, A2, L): same agent and sandbox as the development sessions
 ANALYSIS_SECONDS=1800             # wall-clock budget per analysis session
 ANALYSIS_BUDGET_USD=5             # --max-budget-usd per analysis session

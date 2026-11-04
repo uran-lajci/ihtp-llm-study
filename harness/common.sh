@@ -10,11 +10,13 @@ source "$STUDY_ROOT/config/versions.txt"
 
 INSTANCE_IDS=$(printf 'i%02d ' $(seq 1 30))
 HIDDEN_IDS=$(printf 'm%02d ' $(seq 1 30))
+GENERAL_IDS=$(printf 'g%02d ' $(seq 1 10))
 
 log() { printf '[%s] %s\n' "$(date '+%F %T')" "$*" >&2; }
 die() { log "ERROR: $*"; exit 1; }
 
 valid_focus() { [[ " $INSTANCE_IDS " == *" $1 "* ]] || die "unknown focus instance '$1' (expected i01..i30)"; }
+valid_general() { [[ " $GENERAL_IDS " == *" $1 "* ]] || die "unknown generalisation session '$1' (expected g01..g10)"; }
 
 check_versions() {
   local gxx cc

@@ -1,16 +1,40 @@
 #!/bin/bash
 # Run one development session.
 #
-#   harness/run_session.sh <focus>      e.g. i30; writes sessions/<focus>/
-#   harness/run_session.sh --smoke      2-minute check of the sandbox and API path; writes work/smoke/
+#   harness/run_session.sh <focus>              e.g. i30; writes sessions/<focus>/
+#   harness/run_session.sh --smoke              2-minute check of the sandbox and API path; writes work/smoke/
+#   harness/run_session.sh --general <gNN>      generalisation session (G), e.g. g01; writes sessions/<gNN>/
+#   harness/run_session.sh --general --smoke    5-minute check of the G workspace; writes work/general_smoke/
 #
 # Requires ANTHROPIC_API_KEY (API billing; --bare mode never reads OAuth credentials).
 # The session sees only a fresh copy of workspace_template/ at /workspace, an empty HOME,
 # read-only /usr and /etc, and a network namespace whose only exit is the allowlisting proxy.
+# A G session also gets general_reference/ (harness/make_general_reference.py) as /workspace/reference,
+# the prompt prompts/general_prompt.md, GENERAL_SECONDS and GENERAL_BUDGET_USD.
 source "$(dirname "$0")/common.sh"
 
-SMOKE=0
-if [[ "${1:-}" == "--smoke" ]]; then
+SMOKE=0; GENERAL=0
+REFERENCE="$STUDY_ROOT/general_reference"
+if [[ "${1:-}" == "--general" ]]; then
+  GENERAL=1; shift
+  SESSION_SECONDS=$GENERAL_SECONDS; MAX_BUDGET_USD=$GENERAL_BUDGET_USD
+  # Fail before anything is set up: every placeholder except the times must be filled in the prompt.
+  LEFT_OVER=$(grep -o '{[A-Z_]*}' "$STUDY_ROOT/prompts/general_prompt.md" | grep -v -x -e '{START_TIME}' -e '{END_TIME}' | sort -u | tr '\n' ' ' || true)
+  [[ -z "$LEFT_OVER" ]] || die "prompts/general_prompt.md still has placeholders: $LEFT_OVER"
+  [[ -s "$REFERENCE/scores.csv" && $(find "$REFERENCE/solvers" -name 'i*.cpp' | wc -l) -eq 30 ]] \
+    || die "general_reference/ is incomplete; run harness/make_general_reference.py"
+fi
+if [[ "${1:-}" == "--smoke" && $GENERAL -eq 1 ]]; then
+  SMOKE=1; FOCUS=g00; SESSION_SECONDS=300
+  OUT="$WORK/general_smoke"; rm -rf "$OUT"
+  RUN="$WORK/general_smoke-run"
+elif [[ $GENERAL -eq 1 ]]; then
+  FOCUS="${1:?usage: run_session.sh --general <gNN> | --general --smoke}"
+  valid_general "$FOCUS"
+  OUT="$STUDY_ROOT/sessions/$FOCUS"
+  RUN="$WORK/sessions/$FOCUS"
+  [[ -e "$OUT/transcript.jsonl" ]] && die "$OUT already has a session; a rerun is a protocol deviation (move the old one away by hand if intended)"
+elif [[ "${1:-}" == "--smoke" ]]; then
   SMOKE=1; FOCUS=i30; SESSION_SECONDS=180
   OUT="$WORK/smoke"; rm -rf "$OUT"
   RUN="$WORK/smoke-run"
@@ -38,6 +62,10 @@ rm -rf "$RUN"; mkdir -p "$RUN/home" "$RUN/egress" "$RUN/secret" "$OUT"
 ( umask 077; printf '%s' "$ANTHROPIC_API_KEY" >"$RUN/secret/api_key" )
 cp -a "$TEMPLATE" "$RUN/workspace"
 rm -f "$RUN/workspace/solver/.gitkeep"
+if [[ $GENERAL -eq 1 ]]; then
+  cp -a "$REFERENCE" "$RUN/workspace/reference"
+  (cd "$RUN/workspace/reference" && sha256sum scores.csv solvers/*.cpp) >"$OUT/reference.sha256"
+fi
 cat >"$RUN/home/.gitconfig" <<'EOF'
 [user]
 	name = agent
@@ -52,7 +80,23 @@ HOME="$RUN/home" git -C "$RUN/workspace/solver" init -q
 START=$(date +%s)
 END=$((START + SESSION_SECONDS))
 fmt() { date -d "@$1" '+%Y-%m-%d %H:%M:%S %Z'; }
-if [[ $SMOKE -eq 1 ]]; then
+if [[ $GENERAL -eq 1 ]]; then
+  # The real prompt; in a smoke run it is only written out for inspection.
+  sed -e "s/{START_TIME}/$(fmt "$START")/" -e "s/{END_TIME}/$(fmt "$((START + GENERAL_SECONDS))")/" \
+    "$STUDY_ROOT/prompts/general_prompt.md" >"$RUN/general_prompt.md"
+fi
+if [[ $SMOKE -eq 1 && $GENERAL -eq 1 ]]; then
+  cp "$RUN/general_prompt.md" "$OUT/general_prompt_rendered.md"
+  cat >"$RUN/prompt.md" <<'EOF'
+This is a smoke test of the generalisation workspace. Run these shell commands in /workspace and report each result in one line:
+`ls reference`, `ls reference/solvers | wc -l`, `head -3 reference/scores.csv`, `wc -l < reference/scores.csv`, `nproc`,
+`curl -sS -m 10 -o /dev/null -w '%{http_code}' https://example.com`,
+`g++ -O3 -std=c++20 -pthread -Iinclude reference/solvers/i22.cpp -o smoke_i22 && ./smoke_i22 instances/i01.json smoke_i01.json 10 1; ls -la smoke_i01.json`.
+Then reply DONE.
+EOF
+elif [[ $GENERAL -eq 1 ]]; then
+  cp "$RUN/general_prompt.md" "$RUN/prompt.md"
+elif [[ $SMOKE -eq 1 ]]; then
   cat >"$RUN/prompt.md" <<'EOF'
 This is a smoke test of the sandbox. Run these shell commands and report each result in one line:
 `curl -sS -m 10 -o /dev/null -w '%{http_code}' https://example.com`, `ls /`, `ls ~`, `nproc`, `g++ -dumpfullversion`, `ls /workspace`.
@@ -72,6 +116,7 @@ UNIT="ihtp-session-$FOCUS-$$"
 cleanup() { kill "$PROXY_PID" 2>/dev/null || true; systemctl --user stop "$UNIT.scope" 2>/dev/null || true; rm -f "$RUN/secret/api_key"; }
 trap cleanup EXIT
 for _ in $(seq 50); do [[ -S "$RUN/egress/proxy.sock" ]] && break; sleep 0.1; done
+[[ -S "$RUN/egress/proxy.sock" ]] || die "the egress proxy did not start (see $OUT/egress.log)"
 
 mapfile -t BASE < <(sandbox_base_args)
 SANDBOX=(bwrap "${BASE[@]}"
