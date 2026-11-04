@@ -42,6 +42,9 @@ for F in "$@"; do
   if [[ -e "$STUDY_ROOT/sessions/$F/transcript.jsonl" ]]; then
     echo "$(date '+%F %T') $F: exists, skipped" | tee -a "$QLOG"; continue
   fi
+  if ! flock -n "$WORK/eval.lock" true; then
+    echo "$(date '+%F %T') $F: another session or evaluation is running on this machine; queue stopped" | tee -a "$QLOG"; break
+  fi
   if ! MSG=$(api_ok); then
     echo "$(date '+%F %T') $F: API check failed ($MSG); queue stopped" | tee -a "$QLOG"; break
   fi

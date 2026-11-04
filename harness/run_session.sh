@@ -45,6 +45,9 @@ else
   RUN="$WORK/sessions/$FOCUS"
   [[ -e "$OUT/transcript.jsonl" ]] && die "$OUT already has a session; a rerun is a protocol deviation (move the old one away by hand if intended)"
 fi
+# One session or evaluation at a time on this machine: they use the same cores. Separate queues
+# (e.g. g01 g02 now, g03 later) can therefore never overlap.
+lock_eval_slots
 # The key comes from the environment or, failing that, from .env in the study root.
 # .env is parsed, not sourced, and only this one variable is taken from it.
 if [[ -z "${ANTHROPIC_API_KEY:-}" && -f "$STUDY_ROOT/.env" ]]; then
@@ -110,7 +113,7 @@ cp "$RUN/prompt.md" "$OUT/prompt.md"
 
 # Host side of the egress path.
 read -r -a ALLOW <<<"$API_ALLOWED_HOSTS"
-python3 "$HARNESS/api_proxy.py" serve --socket "$RUN/egress/proxy.sock" --allow "${ALLOW[@]}" --log "$OUT/egress.log" &
+python3 "$HARNESS/api_proxy.py" serve --socket "$RUN/egress/proxy.sock" --allow "${ALLOW[@]}" --log "$OUT/egress.log" 9>&- &
 PROXY_PID=$!
 UNIT="ihtp-session-$FOCUS-$$"
 cleanup() { kill "$PROXY_PID" 2>/dev/null || true; systemctl --user stop "$UNIT.scope" 2>/dev/null || true; rm -f "$RUN/secret/api_key"; }
@@ -142,7 +145,7 @@ set +e
 timeout --signal=TERM --kill-after=30 "$SESSION_SECONDS" \
   systemd-run --user --scope -q --unit="$UNIT" --description="ihtp session $FOCUS" -p MemoryMax="$SESSION_MEMORY" -p MemorySwapMax=0 \
   taskset -c "$SESSION_CPUS" "${SANDBOX[@]}" \
-  >"$OUT/transcript.jsonl" 2>"$OUT/claude_stderr.log"
+  >"$OUT/transcript.jsonl" 2>"$OUT/claude_stderr.log" 9>&-
 RC=$?
 set -e
 STOP=$(date +%s)

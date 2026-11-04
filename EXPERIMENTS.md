@@ -210,7 +210,7 @@ Each run takes about 610 s: the 600 s limit, the kill margin and validation. All
 | `evaluate.py --pairs <csv>` (done): (solver, instance) pairs through the existing slot scheduler, records and resume | E3, E4, E5, F |
 | `check_eval_env` and `eval_slots` in `common.sh`, `server_setup.sh`, `run_e3.sh` (done): server checks without Claude Code, slot layout, E3 runner | all server runs |
 | `run_analysis.sh <kind> <id>` (done): analysis prompt, inputs, 30 min, $5 cap; `transcript_text.py` (done) renders a session log | A1, A2, L |
-| `run_session.sh --general <gNN>` (done): general prompt, reference files from `general_reference/` (built by `make_general_reference.py`), 4 h, $40 cap; `--general --smoke` for the check; `run_queue.sh` accepts g01–g10 and gives each the full cap | G |
+| `run_session.sh --general <gNN>` (done): general prompt, reference files from `general_reference/` (built by `make_general_reference.py`), 4 h, $40 cap; `--general --smoke` for the check; `run_queue.sh` accepts any list of g01–g10 (e.g. `g01 g02` now, `g03` later) and gives each the full cap; one session or evaluation at a time per machine (`work/eval.lock`) | G |
 | `check_analysis.py` (done): render the codebook, check and merge the analysis CSVs | A1–A3, L |
 | `timeline.py`: per session commits, test runs and reverts with timestamps, from `sessions/<f>/claude_logs` and `solver.bundle` (reuses the parser in `harness/progress.py`) | A3, E3 |
 | `run_e4.sh` (done): final-solver choice from E3 seed 1, then the 870 off-diagonal pairs | E4 |
