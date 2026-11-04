@@ -1,0 +1,19 @@
+iters 334739456 cur 42215 best 42000
+iters 325201920 cur 41985 best 41840
+iters 337724416 cur 42280 best 42240
+iters 368655360 cur 41725 best 41645
+seg 1 best 41645
+iters 99608576 cur 41260 best 41250
+iters 95945728 cur 41285 best 41280
+iters 98280448 cur 41290 best 41285
+iters 109143040 cur 41260 best 41260
+seg 2 best 41250
+iters 54814720 cur 41250 best 41250
+iters iters 49837056 cur 41250 best 41250
+49197056 cur 41250 best 41250
+iters 48174080 cur 41250 best 41250
+thread 0 best 41250
+thread 1 best 41250
+thread 2 best 41250
+thread 3 best 41250
+final cost 41250 time 587.505
