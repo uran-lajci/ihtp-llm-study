@@ -159,3 +159,60 @@ Terminated
 [2026-10-23 17:06:51] session i06: ended after 2522 s, exit code 0
 [2026-10-23 17:06:51] session i06: 8 commits; record in /home/uran/Documents/research/ihtp-llm-study/sessions/i06
 2026-10-23 17:06:51 i06: done, cost $1.5410661999999997, queue total $1.5411
+2026-11-04 21:57:11 g01: start, cap $40
+[2026-11-04 21:57:11] session g01: start 2026-11-04 21:57:11 CET, hard stop 2026-11-05 01:57:11 CET, cpus 0,2,4,6, memory 10G
+[2026-11-05 01:27:55] session g01: ended after 12644 s, exit code 0
+[2026-11-05 01:27:55] session g01: 16 commits; record in /home/uran/Documents/research/ihtp-llm-study/sessions/g01
+2026-11-05 01:27:55 g01: done, cost $11.825541000000001, queue total $11.8255
+2026-11-05 01:27:57 g02: start, cap $40
+[2026-11-05 01:27:57] session g02: start 2026-11-05 01:27:57 CET, hard stop 2026-11-05 05:27:57 CET, cpus 0,2,4,6, memory 10G
+[2026-11-05 04:19:20] session g02: ended after 10283 s, exit code 0
+[2026-11-05 04:19:20] session g02: 7 commits; record in /home/uran/Documents/research/ihtp-llm-study/sessions/g02
+2026-11-05 04:19:20 g02: done, cost $7.610540800000001, queue total $19.436
+2026-11-05 20:40:51 g03: start, cap $40
+[2026-11-05 20:40:51] session g03: start 2026-11-05 20:40:51 CET, hard stop 2026-11-06 00:40:51 CET, cpus 0,2,4,6, memory 10G
+[2026-11-05 23:47:13] session g03: ended after 11182 s, exit code 0
+[2026-11-05 23:47:13] session g03: 7 commits; record in /home/uran/Documents/research/ihtp-llm-study/sessions/g03
+2026-11-05 23:47:13 g03: done, cost $6.744604600000003, queue total $6.7446
+2026-11-05 23:47:14 g04: start, cap $40
+[2026-11-05 23:47:14] session g04: start 2026-11-05 23:47:14 CET, hard stop 2026-11-06 03:47:14 CET, cpus 0,2,4,6, memory 10G
+[2026-11-06 03:05:24] session g04: ended after 11890 s, exit code 0
+[2026-11-06 03:05:24] session g04: 8 commits; record in /home/uran/Documents/research/ihtp-llm-study/sessions/g04
+2026-11-06 03:05:24 g04: done, cost $6.047536599999998, queue total $12.7921
+2026-11-06 03:05:33 g05: start, cap $40
+[2026-11-06 03:05:34] session g05: start 2026-11-06 03:05:34 CET, hard stop 2026-11-06 07:05:34 CET, cpus 0,2,4,6, memory 10G
+[2026-11-06 06:20:46] session g05: ended after 11712 s, exit code 0
+[2026-11-06 06:20:46] session g05: 11 commits; record in /home/uran/Documents/research/ihtp-llm-study/sessions/g05
+2026-11-06 06:20:46 g05: done, cost $7.233185599999999, queue total $20.0253
+2026-11-06 06:20:47 g06: start, cap $40
+[2026-11-06 06:20:47] session g06: start 2026-11-06 06:20:47 CET, hard stop 2026-11-06 10:20:47 CET, cpus 0,2,4,6, memory 10G
+Terminated
+[2026-11-06 06:57:44] session g06: ended after 2216 s, exit code 143
+[2026-11-06 06:57:44] session g06: 2 commits; record in /home/uran/Documents/research/ihtp-llm-study/sessions/g06
+2026-11-06 06:57:44 g06: done, cost $2.1246, queue total $22.1499
+2026-11-06 06:57:46 g07: start, cap $40
+[2026-11-06 06:57:46] session g07: start 2026-11-06 06:57:46 CET, hard stop 2026-11-06 10:57:46 CET, cpus 0,2,4,6, memory 10G
+[2026-11-06 10:02:50] session g07: ended after 11104 s, exit code 0
+[2026-11-06 10:02:50] session g07: 5 commits; record in /home/uran/Documents/research/ihtp-llm-study/sessions/g07
+2026-11-06 10:02:50 g07: done, cost $5.195629799999999, queue total $27.3455
+2026-11-06 10:02:51 g08: start, cap $40
+[2026-11-06 10:02:51] session g08: start 2026-11-06 10:02:51 CET, hard stop 2026-11-06 14:02:51 CET, cpus 0,2,4,6, memory 10G
+[2026-11-06 12:59:28] session g08: ended after 10597 s, exit code 0
+[2026-11-06 12:59:28] session g08: 8 commits; record in /home/uran/Documents/research/ihtp-llm-study/sessions/g08
+2026-11-06 12:59:28 g08: done, cost $14.200554599999995, queue total $41.5461
+2026-11-06 12:59:30 g09: start, cap $40
+[2026-11-06 12:59:30] session g09: start 2026-11-06 12:59:30 CET, hard stop 2026-11-06 16:59:30 CET, cpus 0,2,4,6, memory 10G
+[2026-11-06 16:22:07] session g09: ended after 12157 s, exit code 0
+[2026-11-06 16:22:07] session g09: 11 commits; record in /home/uran/Documents/research/ihtp-llm-study/sessions/g09
+2026-11-06 16:22:07 g09: done, cost $12.301393000000001, queue total $53.8475
+2026-11-06 16:22:09 g10: start, cap $40
+[2026-11-06 16:22:09] session g10: start 2026-11-06 16:22:09 CET, hard stop 2026-11-06 20:22:09 CET, cpus 0,2,4,6, memory 10G
+[2026-11-06 19:48:59] session g10: ended after 12410 s, exit code 0
+[2026-11-06 19:48:59] session g10: 11 commits; record in /home/uran/Documents/research/ihtp-llm-study/sessions/g10
+2026-11-06 19:48:59 g10: done, cost $8.070765999999995, queue total $61.9183
+2026-11-06 19:51:02 g06: start, cap $40
+[2026-11-06 19:51:02] session g06: start 2026-11-06 19:51:02 CET, hard stop 2026-11-06 23:51:02 CET, cpus 0,2,4,6, memory 10G
+Terminated
+[2026-11-06 19:54:38] session g06: ended after 215 s, exit code 143
+[2026-11-06 19:54:38] session g06: 1 commits; record in /home/uran/Documents/research/ihtp-llm-study/sessions/g06
+2026-11-06 19:54:38 g06: done, cost $0.4233, queue total $0.4233
