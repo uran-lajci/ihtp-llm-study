@@ -146,6 +146,8 @@ Interrupted or failed attempts are kept in `sessions/_aborted/`, each with a `NO
 | i28 | 22 Oct 18:15 | stopped by the experimenter after 32 min | rerun (third attempt is the study session) |
 | i26 | 23 Oct 11:01 | stopped by the experimenter after 5 min | rerun |
 | i06 | 23 Oct 00:26 | stopped after 26 min when the agent's own test runs exceeded the 10 GB session memory cap; the out-of-memory killer ended the solver processes and Claude Code | rerun, by decision of the experimenter |
+| g06 | 6 Nov 06:20 | stopped after 37 min when one of the agent's own test programs (10.3 GB) exceeded the 10 GB session memory cap; the out-of-memory killer ended it and systemd stopped the whole session | rerun, by decision of the experimenter |
+| g06 | 6 Nov 19:51 | started automatically after g10 without the experimenter's go-ahead; stopped by the experimenter after 3.5 min | rerun when the experimenter starts it |
 
 Other changes after the first session: effort set to `high` and refusal fallback turned off before i30 (the first study session); per-session spend cap lowered to the account balance for the first queue; from the i26 rerun on, the API key reaches the sandbox as a read-only file instead of an environment variable on the sandbox command line, because systemd recorded that command line, including the key, in the system journal. That key is to be revoked once the remaining sessions are done.
 

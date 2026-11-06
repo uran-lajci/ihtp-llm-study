@@ -246,6 +246,11 @@ This plan replaces the version of 23 October 2026. The changes:
 - **No calibration.** The SDU-IMADA calibration run was dropped.
 - **Selection runs.** These now come from E3 on the server, not from runs on the development machine. The extra 600 s runs of the i30 and i01 solvers on the laptop are kept for reference and not used in the results.
 
+### During the generalisation sessions (4–6 Nov 2026)
+
+- **Kernel update between g02 and g03.** The laptop was rebooted on 5 Nov at 18:14 and came back on Linux 7.0.0-42 (g01 and g02 ran on 7.0.0-38). g++ 13.3.0, Claude Code 2.1.306, the sandbox and all settings are unchanged.
+- **g06 was run twice.** The first attempt (6 Nov 06:20) was stopped after 37 minutes when one of the agent's own test programs grew to 10.3 GB and exceeded the 10 GB session memory cap: the out-of-memory killer ended the program and systemd then stopped the whole session, as happened to the first i06 specialist attempt. The attempt is kept in `sessions/_aborted/g06-20261106-0620/`, and g06 is rerun from scratch with the same prompt and settings. A second attempt that started automatically after g10 (6 Nov 19:51) was stopped by the experimenter after 3.5 minutes and is kept in `sessions/_aborted/g06-20261106-1951/`.
+
 ### During the analysis sessions (24 Oct 2026)
 
 - **Threading may take several codes.** The A1 session for i27 coded two versions as `portfolio;cooperative`: their threads run different settings and also share solutions. The codebook allowed one code, so the output failed the check. The codebook was changed to allow several threading codes after all sessions had run, and i27's output was kept unchanged. All sessions were told to pick a single threading code, so a second threading feature may be missing in other codings; A2 checks the final solvers' code.

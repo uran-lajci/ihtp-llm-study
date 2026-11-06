@@ -1,0 +1,1 @@
+Started automatically at 19:51 by a waiter set up by Claude Code after g10; the user had not asked for an automatic rerun and asked for it to be stopped. Stopped by the experimenter at 19:54 after about 3.5 minutes (systemctl stop of the session scope, exit 143); not part of the study. g06 will be rerun from scratch when the user starts it.
