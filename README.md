@@ -1,8 +1,18 @@
 # LLM-designed solvers for the Integrated Healthcare Timetabling Problem
 
-## Objective
+## Study definition
 
-This study tests whether an LLM coding agent without internet access can design C++ solvers for the Integrated Healthcare Timetabling Problem (IHTP) that beat the IHTC-2024 finalists and set new best scores under the competition rules.
+This study examines whether a coding agent can design competitive solvers for a complex scheduling problem from scratch, and how it does so. The agent is Claude Code 2.1.306 running Claude Opus 5.5 (effort high). It works in a sandbox without internet, starting from an empty repository, with the problem description, the official validator and the 30 public instances of the Integrated Healthcare Timetabling Problem (IHTP) from the IHTC-2024 competition. The prompts name no algorithm.
+
+The study has two phases. In the specialisation phase, 30 one-hour sessions each develop a solver for one public focus instance. In the consolidation phase, 10 four-hour sessions each build one general solver from the 30 specialists and their measured scores; 10 control sessions get the same task without them. Further sessions without tools probe what the model remembers about the problem and its published solvers.
+
+All solvers run under the competition rules on one server: 600 seconds, 4 threads, 10 seeds, with every solution checked by the official validator. Every committed specialist version is measured on its focus instance. The 30 hidden instances are used once, in the final evaluation, together with 9 small instances with known optima and 24 instances with longer horizons.
+
+Quality is measured in two ways: the gap to the best known scores published by the organisers (snapshot of 29 October 2026, before this study's submissions), and comparison under the same rules with the five IHTC-2024 finalists and the organisers' later MNSA method.
+
+The contribution is evidence on from-scratch algorithm design by a coding agent: what it builds, how it improves, whether it specialises and consolidates, and how close it gets to the state of the art.
+
+The research questions and the experiments are in [EXPERIMENTS.md](EXPERIMENTS.md).
 
 ## Agent and environment
 
@@ -30,6 +40,9 @@ All competition files come from the organizers' site repository (github.com/ihtc
 | `baselines/finalists_results.csv` | `ihtc2024_fin_results.csv`: 5 finalists × 30 hidden instances × 10 runs | 46cb01846959 |
 | `baselines/best_under_rules.csv` | site table "best results … adhering to the IHTC-2024 competition rules (10-minute timeout and maximum 4-threads parallelism)" | |
 | `baselines/upper_bounds.csv` | site table "upper bounds", from any method and time limit | |
+| `baselines/upper_bounds_20261029.csv` | the same table on 29 October 2026, before this study's own submissions: the "best known by others" used in the comparison | |
+| small instances `small01–09.json` | `assets/files/ihtp_small.zip` (site commit 7056e1d) | 9568a5f51570 (zip) |
+| long-horizon instances `l35_1–l56_6.json` | `assets/files/ihtp_longer_horizon.zip` (site commit 7056e1d) | 57b9221a8d0f (zip) |
 
 For the hidden instances, the best result under the rules equals the best finalist run in the final round.
 
@@ -54,10 +67,9 @@ ihtp-llm-study/
 │   ├── run_session.sh            # builds the sandbox, runs Claude Code, stops it at 1 h
 │   ├── select_final.sh           # builds commits, runs the 600 s check, picks the final solver
 │   ├── evaluate.sh               # runs all final solvers on the hidden instances
-│   ├── calibrate.sh              # reruns SDU-IMADA on the same machine and conditions
 │   ├── analyze.py                # rankings, portfolio, spread, development cost
 │   ├── run_one.sh                # one sandboxed, timed, validated solver run
-│   ├── evaluate.py               # run scheduler over CPU slots (used by evaluate/calibrate)
+│   ├── evaluate.py               # run scheduler over CPU slots (used by all evaluation parts)
 │   ├── check_code.py             # automated part of the code check
 │   ├── session_stats.py          # transcript → session.json
 │   ├── api_proxy.py              # allowlisting egress proxy
@@ -78,7 +90,6 @@ ihtp-llm-study/
 │   ├── solutions/<solver>/       # one solution file per solver × instance × seed
 │   ├── records/<solver>/         # run record, validator output, solver logs per run
 │   ├── scores.csv                # validator cost and feasibility for every run
-│   ├── calibration/              # SDU-IMADA rerun
 │   ├── pilot/                    # pilot runs, kept apart from the main results
 │   └── summary/                  # output of analyze.py
 └── work/                         # scratch space (sandboxes, builds); not part of the record
@@ -105,36 +116,34 @@ The selected code is then checked for solutions or instance-specific data. `chec
 
 ## Solver runs
 
-Every solver run, whether for selection, evaluation or calibration, uses the same wrapper. The solver runs in a sandbox with no network. It sees its own directory and the instance (both read-only) and an empty output directory. It is pinned to 4 physical cores with an 8 GB memory cap. It gets the time limit of 600 s as an argument and is killed at 605 s. Each run record holds the wall time, a flag for runs longer than 600 s, the peak number of solver tasks (threads, including the main thread) and the peak memory. The official validator checks the solution file.
+Every solver run, whether for selection or evaluation, uses the same wrapper. The solver runs in a sandbox with no network. It sees its own directory and the instance (both read-only) and an empty output directory. It is pinned to 4 physical cores with an 8 GB memory cap. It gets the time limit of 600 s as an argument and is killed at 605 s. Each run record holds the wall time, a flag for runs longer than 600 s, the peak number of solver tasks (threads, including the main thread) and the peak memory. The official validator checks the solution file.
 
 The validator's cost is only meaningful for feasible solutions. When a room has no nurse assigned, it reads out of bounds, so the cost of such infeasible solutions is undefined. The analysis uses feasibility and the cost of feasible solutions only.
 
 ## Evaluation
 
-Evaluation starts only after all 30 final solvers have been selected and reviewed. Each solver then runs on each of the 30 hidden instances (m01–m30) with seeds 1–10, a 600-second limit and at most 4 threads. Runs never share CPU cores. The official validator checks every solution.
+All evaluation runs (E3, E4, E5, F, OOD in [EXPERIMENTS.md](EXPERIMENTS.md)) take place on one server, ARGYRA (Dell PowerEdge R740, 2 × Intel Xeon Gold 6130, 32 physical cores, 128 GB, Ubuntu 22.04.3, g++ 11.4), with 7 runs in parallel. Each run has a 600-second limit and at most 4 threads, uses seeds 1–10 and never shares CPU cores with another run. The official validator checks every solution. The slots are configured in `EVAL_SLOTS`.
 
-On this machine one run fits at a time. The main evaluation is 30 × 30 × 10 = 9,000 runs, about 1,500 hours on one slot. It therefore needs a larger machine, for example a server with 32+ physical cores running 8 slots, which takes about 8 days. Calibration (below) has to run on that same machine. The slots are configured in `EVAL_SLOTS`.
+The hidden instances are used once, in the final evaluation F. The small and long-horizon instances are used once, in OOD.
 
 `evaluate.sh --pilot <focus>` runs selected solvers before all sessions are done and writes to `results/pilot/`. A pilot is a deviation from the protocol and is reported as such; its results never enter `results/scores.csv`.
 
-## Comparison with the finalists
+## Comparison with published results
 
-The ranking follows the IHTC-2024 final, as described in the problem description (Sec. 4.2) and in the published results file. For each instance, all runs of all methods are ranked together by cost, with average ranks for ties. An infeasible or missing run gets the last rank. A method's score is its mean rank over all its runs on all instances. Applied to `finalists_results.csv`, `analyze.py` reproduces the published ranks of all 1,500 runs exactly: V777V 19.16, SDU 19.89, Twente 27.15, Ortec 28.56, UGent 32.74.
+There are two main measures.
 
-- **Individual solvers (main result).** Each LLM solver joins the finalists' pool with its 10 runs per instance (60 runs per instance). Its mean rank and its place among the six methods are reported. "Beats the finalists" means place 1.
-- **Best per hidden instance (secondary).** The best feasible run per hidden instance over all LLM solvers is compared with the best result under the competition rules. A new best score is a feasible solution whose cost is lower than that result. This measure takes the best of 300 runs (30 solvers × 10 seeds), whereas each finalist had 10, so it favours the LLM side and is reported as such. Results below the upper bounds from any method are reported separately.
+- **Gap to the best known score.** For each instance, the cost of each run is compared with the best known score published by the organisers, from any method and time limit. The reference is the snapshot of 29 October 2026 (`baselines/upper_bounds_20261029.csv`), taken before this study's own solutions were submitted, so the gap is measured against the best known by others.
+- **Comparison under the same rules.** The ranking follows the IHTC-2024 final, as described in the problem description (Sec. 4.2) and in the published results file. For each instance, all runs of all methods are ranked together by cost, with average ranks for ties. An infeasible or missing run gets the last rank. A method's score is its mean rank over all its runs on all instances. Applied to `finalists_results.csv`, `analyze.py` reproduces the published ranks of all 1,500 runs exactly: V777V 19.16, SDU 19.89, Twente 27.15, Ortec 28.56, UGent 32.74. Each LLM solver joins the finalists' pool as a sixth entrant with its 10 runs per instance; its mean rank and its place among the six methods are reported. The organisers' later MNSA method (Zanazzo et al.) is compared through its published per-instance results under the same rules.
+
+The best feasible run per hidden instance over all LLM solvers is a secondary result. It takes the best of 210 runs (21 solvers × 10 seeds), whereas each finalist had 10, so it favours the LLM side and is reported as such.
 
 ## Reported measures
 
-For each solver and instance: feasibility rate, cost (min, median, mean, standard deviation, max) and the gap to the best result under the rules. Across solvers: the spread of mean ranks and feasibility rates, and the ranking against the finalists. For each session: wall-clock time, commits, tokens (input, output, cache reads and writes), cost reported by Claude Code and cost estimated from token counts, tool calls, and the audit of egress and commands.
-
-## Calibration
-
-Our hardware differs from the organizers' (AMD Ryzen Threadripper PRO 3975WX), which affects how much search fits into 10 minutes. `calibrate.sh` builds the open-source SDU-IMADA solver (2nd in the final) at a pinned commit and runs it on the hidden instances with the same seeds, limit, CPU slots and wrapper as the evaluation. Its results here are compared with its published final-round results.
+For each solver and instance: feasibility rate, cost (min, median, mean, standard deviation, max), the gap to the best result under the rules and the gap to the best known score. Across solvers: the spread of mean ranks and feasibility rates, and the ranking against the finalists. For each session: wall-clock time, commits, tokens (input, output, cache reads and writes), cost reported by Claude Code and cost estimated from token counts, tool calls, and the audit of egress and commands.
 
 ## Limitations
 
-The calibration covers one solver and does not remove hardware effects. Published IHTC work may be in the model's training data, and blocking the network does not rule that out. Each instance gets a single development session, so the results include the agent's run-to-run variation, and the design cannot show whether the choice of focus instance matters; the 30 sessions are best read as replicates. The sandbox is a bubblewrap sandbox rather than a container, and its integrity rests on the namespace setup and the egress proxy described above. API latency and errors vary between sessions and shorten the effective working time; they are recorded in `session.json`.
+Published IHTC work may be in the model's training data, and blocking the network does not rule that out; experiments R and Sim measure what the model recalls. Each instance gets a single development session, so the results include the agent's run-to-run variation; the specialisation test on E4 measures how much the choice of focus instance matters. The sandbox is a bubblewrap sandbox rather than a container, and its integrity rests on the namespace setup and the egress proxy described above. API latency and errors vary between sessions and shorten the effective working time; they are recorded in `session.json`.
 
 ## Deviations during the development sessions
 
@@ -160,7 +169,6 @@ harness/run_session.sh i30              # one development session (1 h)
 harness/select_final.sh i30             # final solver (up to 10 min per commit tried)
 # review sessions/i30/final/code_review.md and set the verdict
 # ... repeat for all 30 sessions ...
-harness/calibrate.sh                    # on the evaluation machine
 harness/evaluate.sh                     # main evaluation, resumable
 python3 harness/analyze.py              # writes results/summary/
 ```

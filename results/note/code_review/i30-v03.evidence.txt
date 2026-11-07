@@ -1,0 +1,18 @@
+includes: ['bits/stdc++.h', 'json.hpp']
+argv uses:
+  388: int main(int argc, char** argv) {
+  391: string inF = argv[1], outF = argv[2]; double tl = atof(argv[3]); uint64_t seed = atoll(argv[4]);
+  395: double TS = argc > 5 ? atof(argv[5]) : 30.0, TE = argc > 6 ? atof(argv[6]) : 0.3;
+files and streams:
+  28: ifstream f(fn); json j; f >> j;
+  244: ofstream f(fn); f << out.dump(1) << endl;
+threads:
+  398: for (int k = 0; k < NT; k++) th.emplace_back([&, k]() {
+integer tables with >= 10 entries:
+string literals (unique, excluding JSON keys of the format and messages):
+  instance-id-like: none
+  other: [' best ', ' cur ', ' full=', ' inc=', ' time ', 'A', 'COST MISMATCH thread ', 'final cost ', 'iters ', 'json.hpp', 'thread ', 'usage: ihtp inst sol time seed\\n']
+  longest literal: 32 characters
+literals equal to a distinctive instance size:
+  359: 45 = i02.people,i03.patients: if (k < 45) chNurse(r, s, W[rng() % W.size()]);
+equality tests of a size-like quantity with a constant:

@@ -1,0 +1,11 @@
+violations 0
+RoomAgeMix 72
+RoomSkillLevel 119
+ContinuityOfCare 563
+ExcessiveNurseWorkload 108
+OpenOperatingTheater 28
+SurgeonTransfer 6
+PatientDelay 79
+ElectiveUnscheduledPatients 28
+total 12272
+AGREE with the validator

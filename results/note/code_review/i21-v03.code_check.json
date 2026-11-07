@@ -1,0 +1,22 @@
+{
+  "files": {
+    "main.cpp": 16890
+  },
+  "total_bytes": 16890,
+  "non_standard_includes": [],
+  "findings": [
+    {
+      "file": "main.cpp",
+      "check": "raw_string_literal",
+      "line": 310,
+      "text": "R\"))PSR=atoi("
+    },
+    {
+      "file": "main.cpp",
+      "check": "raw_string_literal",
+      "line": 310,
+      "text": "R\")); if("
+    }
+  ],
+  "needs_review": true
+}

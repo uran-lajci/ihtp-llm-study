@@ -1,0 +1,17 @@
+includes: ['bits/stdc++.h', 'json.hpp']
+argv uses:
+  303: int main(int argc, char** argv){
+  311: readInstance(argv[1]); string out=argv[2]; double tl=atof(argv[3]); uint64_t seed=atoll(argv[4]);
+files and streams:
+  25: ifstream is(fn); json j; is>>j;
+  154: ofstream os(fn); os<<j.dump(1)<<endl;
+threads:
+  315: for(int i=0;i<NTH;i++) th.emplace_back([&,i]{ sv[i].run(runT, seed*1000003ULL+i*7919+1); });
+integer tables with >= 10 entries:
+string literals (unique, excluding JSON keys of the format and messages):
+  instance-id-like: none
+  other: ['A', 'HW', 'NO FEASIBLE\\n', 'PBEST', 'PBP', 'SYNC', 'SYNCM', 'T0', 'T1', 'best %lld recheck soft %lld hard %lld\\n', 'json.hpp', 'usage: ihtp inst sol time seed\\n']
+  longest literal: 64 characters
+literals equal to a distinctive instance size:
+  217: 45 = i02.people,i03.patients: } else if(k<45){ // replace / ot-merge
+equality tests of a size-like quantity with a constant:

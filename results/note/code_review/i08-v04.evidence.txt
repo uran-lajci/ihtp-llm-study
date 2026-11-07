@@ -1,0 +1,32 @@
+includes: ['bits/stdc++.h', 'json.hpp']
+argv uses:
+  391: int main(int argc, char** argv) {
+  393: if (argc < 5) { fprintf(stderr, "usage: %s inst sol time seed\n", argv[0]); return 1; }
+  394: string inF = argv[1], outF = argv[2]; double tl = atof(argv[3]); uint64_t seed = atoll(argv[4]);
+files and streams:
+  26: ifstream is(fn); json j; is >> j;
+  150: void remove(int e) {
+  209: st.add(p,d,r,t); ll c = st.total(); st.remove(p);
+  255: if (BESTOT) { ll bc=LLONG_MAX; int bt=t; for (int tt=0;tt<I.T;tt++){ st.add(p,d,r,tt); ll c=st.total(); st.remove(p); if (c<bc){bc=c;bt=tt;} } t=bt; }
+  258: if (delta > 0 && rng.dbl() >= exp(-delta/temp)) st.remove(p);
+  263: st.remove(p);
+  277: st.remove(p);
+  278: if (k < 75 && BESTOT) { ll bc=LLONG_MAX; int bt=t; for (int tt=0;tt<I.T;tt++){ st.add(p,d,r,tt); ll c=st.total(); st.remove(p); if (c<bc){bc=c;bt=tt;}
+  281: if (delta > 0 && rng.dbl() >= exp(-delta/temp)) { st.remove(p); st.add(p,od,orr,ot); }
+  293: st.remove(p); st.remove(q); st.add(p,dq,rq,tq); st.add(q,dp,rp,tp);
+  295: if (delta > 0 && rng.dbl() >= exp(-delta/temp)) { st.remove(p); st.remove(q); st.add(p,dp,rp,tp); st.add(q,dq,rq,tq); }
+  299: st.remove(p); st.add(q,dp,rp,tp);
+  301: if (delta > 0 && rng.dbl() >= exp(-delta/temp)) { st.remove(q); st.add(p,dp,rp,tp); }
+  309: st.remove(p); st.remove(q); st.add(p,dp,rq,tp); st.add(q,dq,rp,tq);
+  311: if (delta > 0 && rng.dbl() >= exp(-delta/temp)) { st.remove(p); st.remove(q); st.add(p,dp,rp,tp); st.add(q,dq,rq,tq); }
+  388: ofstream os(fn); os << j.dump(1) << endl;
+threads:
+  401: for (int i=0;i<NT;i++) th.emplace_back(runSA, i, seed*1000+i*7919+1, limit, t0, ref(res[i]));
+integer tables with >= 10 entries:
+string literals (unique, excluding JSON keys of the format and messages):
+  instance-id-like: none
+  other: ['A', 'BESTOT', 'NSYNC', 'T0', 'TE', 'WARNING: no feasible solution found\\n', 'best cost %lld\\n', 'json.hpp', 'usage: %s inst sol time seed\\n']
+  longest literal: 56 characters
+literals equal to a distinctive instance size:
+  303: 55 = i23.nurses,i27.nurses: } else if (mv < 55) {
+equality tests of a size-like quantity with a constant:

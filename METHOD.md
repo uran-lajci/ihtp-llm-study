@@ -126,11 +126,11 @@ The agent's own test results inside a session are short runs on the laptop and s
 
 ## 5. Generalisation sessions
 
-The 30 specialist sessions are intensification: one hour, one instance. In a second design the agent is asked to generalise. It gets the 30 final specialist solvers and their measured scores and has 4 hours to write one solver that does at least as well as each specialist on that specialist's own instance. There are 10 such sessions, with the same model, sandbox and rules (prompt in `prompts/general_prompt.md`, design in [EXPERIMENTS.md](EXPERIMENTS.md#g-generalisation-sessions)). The 10 generalists and the best specialist are then the only solvers run on the hidden instances.
+Each of the 30 specialist sessions focuses on one instance for one hour. In the consolidation phase the agent is asked to generalise. It gets the 30 final specialist solvers and their measured scores and has 4 hours to write one solver that does at least as well as each specialist on that specialist's own instance. There are 10 such sessions, with the same model, sandbox and rules (prompt in `prompts/general_prompt.md`, design in [EXPERIMENTS.md](EXPERIMENTS.md#g-generalisation-sessions)). Ten control sessions get the same task and time without the specialists and their scores. The 10 generalists, the 10 controls and the best specialist (i22) are the only solvers run on the hidden instances.
 
 ## 6. Deviations and limitations
 
 - **Deviations.** Interrupted or rerun sessions (i28 twice, i26, i06) and the changes made after the first session are listed in [README.md](README.md#deviations-during-the-development-sessions). The evaluation server uses g++ 11.4 instead of 13.3; the version is recorded with every run.
 - **Training data.** The agent had no internet, but Opus 5.5's training data (cutoff June 2026) probably includes the IHTC-2024 papers and open-source finalist code. Experiment L checks whether the solvers reproduce designs that are specific to one published paper.
-- **One model, one prompt.** All sessions use one model, effort level and prompt. The 10 generalisation sessions are the study's only repeated runs of the same task, and give an estimate of how much outcomes vary between sessions.
+- **One model, one prompt.** All sessions use one model, effort level and prompt. The 10 generalisation sessions and the 10 control sessions are the study's repeated runs of the same task, and give an estimate of how much outcomes vary between sessions.
 - **The agent's reasoning is not visible.** Its reasons for a change are taken from what it wrote and did (commit messages, comments, the closing summary), not from hidden thinking.

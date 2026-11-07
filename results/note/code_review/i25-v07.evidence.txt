@@ -1,0 +1,36 @@
+includes: ['bits/stdc++.h', 'json.hpp']
+argv uses:
+  588: int main(int argc, char** argv) {
+  590: if (argc < 4) { fprintf(stderr, "usage: %s inst sol time seed\n", argv[0]); return 1; }
+  591: string inst = argv[1], sol = argv[2];
+  592: double tl = atof(argv[3]);
+  593: uint64_t seed = argc > 4 ? atoll(argv[4]) : 1;
+files and streams:
+  30: ifstream is(fn); json j; is >> j;
+  201: void remove(int i) {
+  291: ofstream os(fn); os << out.dump(1) << endl;
+  353: st.remove(i);
+  439: if (delta <= 0 || rng.unif() < exp(-delta / T)) {} else st.remove(i);
+  444: st.remove(i);
+  458: if (od >= 0) st.remove(i);
+  472: st.remove(j); st.add(j, dj, r2, tj);
+  486: st.remove(sj);
+  499: if (sj >= 0) { if (st.adm[sj] >= 0) st.remove(sj); st.add(sj, sjd, sjr, sjt); }
+  500: if (ej >= 0) { int dj = st.adm[ej], tj = st.ot[ej]; st.remove(ej); st.add(ej, dj, ejr, tj); }
+  501: st.remove(i); if (od >= 0) st.add(i, od, orr, oot);
+  520: st.remove(i); st.remove(j); st.add(i, di, rj, ti); st.add(j, dj, ri, tj);
+  523: st.remove(i); st.remove(j); st.add(i, dj, ri, tj); st.add(j, di, rj, ti);
+  526: if (delta <= 0 || rng.unif() < exp(-delta / T)) {} else { st.remove(i); st.remove(j); st.add(i, di, ri, ti); st.add(j, dj, rj, tj); }
+  536: st.remove(i); st.add(j, d, r, ti);
+  538: if (delta <= 0 || rng.unif() < exp(-delta / T)) {} else { st.remove(j); st.add(i, di, ri, ti); }
+threads:
+  602: for (int t = 0; t < nth; t++) th.emplace_back(worker, t, seed * 1000 + t, tlimit);
+integer tables with >= 10 entries:
+string literals (unique, excluding JSON keys of the format and messages):
+  instance-id-like: none
+  other: ['A', 'HW', 'NTH', 'T0', 'T1', 'best cost %lld\\n', 'construct: cost %lld hard %lld t=%.1f\\n', 'json.hpp', 'no feasible solution found\\n', 'usage: %s inst sol time seed\\n']
+  longest literal: 44 characters
+literals equal to a distinctive instance size:
+  411: 45 = i02.people,i03.patients: if (mv < 45) {
+  504: 55 = i23.nurses,i27.nurses: } else if (mv < 55) {
+equality tests of a size-like quantity with a constant:

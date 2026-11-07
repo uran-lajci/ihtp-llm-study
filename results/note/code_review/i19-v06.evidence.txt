@@ -1,0 +1,37 @@
+includes: ['bits/stdc++.h', 'json.hpp']
+argv uses:
+  475: int main(int argc, char** argv) {
+  478: readInst(argv[1]);
+  479: TLIM = atof(argv[3]); uint64_t seed = strtoull(argv[4], 0, 10);
+  522: writeSol(sv[bi].best, argv[2]);
+files and streams:
+  27: ifstream is(fn);
+  176: double remove(int p) {
+  299: double dl = st.insert(p, d, r, tb); st.remove(p);
+  385: if (dl > 0 && st.rnd01() >= exp(-dl / T)) { if (rep) unrepair(p, r); st.remove(p); }
+  390: double dl = st.remove(p);
+  394: double dl = st.remove(p) + st.insert(p, od, r, ot);
+  396: if (dl > 0 && st.rnd01() >= exp(-dl / T)) { if (rep) unrepair(p, r); st.remove(p); st.insert(p, od, orr, ot); }
+  399: double dl = st.remove(p) + st.insert(p, od, orr, t);
+  400: if (dl > 0 && st.rnd01() >= exp(-dl / T)) { st.remove(p); st.insert(p, od, orr, ot); }
+  404: double dl = st.remove(p) + st.insert(p, d, orr, t);
+  406: if (dl > 0 && st.rnd01() >= exp(-dl / T)) { if (rep) unrepair(p, orr); st.remove(p); st.insert(p, od, orr, ot); }
+  412: double dl = st.remove(p) + st.insert(p, d, r, t);
+  414: if (dl > 0 && st.rnd01() >= exp(-dl / T)) { if (rep) unrepair(p, r); st.remove(p); st.insert(p, od, orr, ot); }
+  422: double dl = st.remove(p) + st.remove(q) + st.insert(p, od, qr, ot) + st.insert(q, qd, orr, qt);
+  423: if (dl > 0 && st.rnd01() >= exp(-dl / T)) { st.remove(p); st.remove(q); st.insert(p, od, orr, ot); st.insert(q, qd, qr, qt); }
+  433: double dl = st.remove(p); dl += st.insert(q, od, orr, pickOT(q, od));
+  434: if (dl > 0 && st.rnd01() >= exp(-dl / T)) { st.remove(q); st.insert(p, od, orr, ot); }
+  442: double dl = st.remove(p) + st.remove(q) + st.insert(p, qd, npr, qt) + st.insert(q, od, nqr, ot);
+  443: if (dl > 0 && st.rnd01() >= exp(-dl / T)) { st.remove(p); st.remove(q); st.insert(p, od, orr, ot); st.insert(q, qd, qr, qt); }
+  472: ofstream os(fn); os << out.dump(1) << endl;
+threads:
+  493: for (int i = 0; i < NT; i++) th.emplace_back([&, i]() {
+  504: for (int i = 0; i < NT; i++) th.emplace_back([&, i]() { sv[i].run(pe, gs, gd, ts, te); });
+integer tables with >= 10 entries:
+string literals (unique, excluding JSON keys of the format and messages):
+  instance-id-like: none
+  other: [' best ', ' cur ', ' full ', ' hard ', ' iters ', ' t=', '/', 'A', 'HWMAX', 'HWMIN', 'NR', 'NT', 'PH', 'REP', 'REPALL', 'SK', 'TE', 'TS', 'VERB', '\\n', 'final ', 'json.hpp', 'phase ', 'thread ', 'usage: ihtp inst sol time seed\\n']
+  longest literal: 32 characters
+literals equal to a distinctive instance size:
+equality tests of a size-like quantity with a constant:

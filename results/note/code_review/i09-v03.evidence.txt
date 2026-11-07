@@ -1,0 +1,31 @@
+includes: ['bits/stdc++.h', 'json.hpp']
+argv uses:
+  442: int main(int argc,char** argv){
+  443: if (argc<5){ fprintf(stderr,"usage: %s inst sol time seed\n",argv[0]); return 1; }
+  445: Instance I; I.load(argv[1]);
+  446: double tl=atof(argv[3]); uint64_t seed=atoll(argv[4]);
+  456: auto& s=solvers[bi]->st; Sol b; b.adm=s.adm; b.room=s.room; b.ot=s.ot; b.rsNurse=s.rsNurse; writeSol(I,b,argv[2]);
+  457: } else writeSol(I, solvers[bi]->best, argv[2]);
+files and streams:
+  23: ifstream is(fn); json j; is >> j;
+  162: void remove(int p) {
+  191: if (o.type==0){ int p=o.a; if (adm[p]>=0) remove(p); if (o.b>=0) insert(p,o.b,o.c,o.d); }
+  228: ofstream os(fn); os << j.dump(1) << endl;
+  248: ll c0=st.cost; st.insert(p,a,r,t); ll dc=st.cost-c0; st.remove(p);
+  265: if (m==0 && !I.mand[p]) { st.remove(p); return true; }
+  266: st.remove(p);
+  287: int a=st.adm[p], r=st.room[p], t=st.ot[p]; st.remove(p);
+  294: st.remove(p); st.remove(q);
+  329: bool lg=st.logging; st.logging=false; ll c0=st.cost; st.insert(q,a,r,t); ll dc=st.cost-c0; st.remove(q); st.logging=lg; if(dc<bc){bc=dc;ba=a;br=r;bt=t
+  347: if (a0>=0) st.remove(p);
+  356: for (int q: vector<int>(ej)) if (st.adm[q]>=0) st.remove(q);
+  360: int q=c[rnd(c.size())]; ej.push_back(q); st.remove(q);
+threads:
+  451: vector<thread> th; for(int i=0;i<NT;i++) th.emplace_back([&,i]{ { double a=getenv("T0")?atof(getenv("T0")):20, b=getenv("T1")?atof(getenv("T1")):0.5; 
+integer tables with >= 10 entries:
+string literals (unique, excluding JSON keys of the format and messages):
+  instance-id-like: none
+  other: ['A', 'NT', 'P1T0', 'P1T1', 'P2N', 'P2T0', 'P3T0', 'PH1', 'T0', 'T1', 'WDELAY', 'after nurse-only %lld\\n', 'best %lld\\n', 'json.hpp', 'phase1 surrogate %lld real %lld\\n', 'usage: %s inst sol time seed\\n']
+  longest literal: 54 characters
+literals equal to a distinctive instance size:
+equality tests of a size-like quantity with a constant:
