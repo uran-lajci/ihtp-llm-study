@@ -216,3 +216,8 @@ Terminated
 [2026-11-06 19:54:38] session g06: ended after 215 s, exit code 143
 [2026-11-06 19:54:38] session g06: 1 commits; record in /home/uran/Documents/research/ihtp-llm-study/sessions/g06
 2026-11-06 19:54:38 g06: done, cost $0.4233, queue total $0.4233
+2026-11-07 15:02:07 g06: start, cap $40
+[2026-11-07 15:02:07] session g06: start 2026-11-07 15:02:07 CET, hard stop 2026-11-07 19:02:07 CET, cpus 0,2,4,6, memory 10G
+[2026-11-07 18:20:22] session g06: ended after 11895 s, exit code 0
+[2026-11-07 18:20:23] session g06: 6 commits; record in /home/uran/Documents/research/ihtp-llm-study/sessions/g06
+2026-11-07 18:20:23 g06: done, cost $9.138945600000003, queue total $9.1389

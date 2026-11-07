@@ -13,10 +13,12 @@ The paper's contribution is not the solvers. They were written by Claude Code wi
 | 30 specialist sessions (one per public instance, 1 h each) | done: 212 committed versions in `solver_versions/`, final solvers in `solvers/` |
 | i01 final solver on i01, 10 seeds × 600 s (laptop) | done: `results/final_on_focus/`; to be rerun on the server for consistency |
 | E3 | done 26 Oct 2026 on the server (Xeon Gold 6130, g++ 11.4, 7 slots): 2,120 runs, all within 600 s and 4 threads, 2,103 feasible; all 30 last commits confirmed as final solvers. Analysis: `harness/analyze_e3.py`, `harness/plot_e3.py` → `results/summary/e3_*.csv`, `a3_*.csv`, `e3_summary.md`, `fig_e3_trajectories.svg/.png`. The final version is the session's best in 12 of 30 sessions; 46 of 182 committed changes measurably improved the cost, 7 made it worse. On 16 instances the best of the 10 runs of the final solver is below the published upper bound (re-validated with the official validator) |
-| E4 | to start on the server (`git pull`, then `run_e4.sh`); about 8.8 days |
+| E4 | done 4 Nov 2026 on the server: 8,700 runs (870 off-diagonal pairs + the E3 diagonal), 8,630 feasible. The 70 infeasible runs are on instances with tight surgeon capacity (mandatory patient left unscheduled, or surgeon overtime), where the solver never found a feasible solution |
 | METHOD.md | written: setting, the agent's working pattern, worked example i01, version and final-solver definitions |
 | Analysis sessions (A1, L, A1 repeats, A2, synthesis) | done 24 Oct 2026: 58 sessions, $36.79 in total. Codings merged in `results/analysis/` (212 versions, 289 changes, 21 papers, 15 method codings). Repeat agreement (`results/analysis/agreement.csv`): change labels pooled κ = 0.90, agent assessment κ = 1.0, method features identical in 58–100% of versions (construction lowest). A2: `analysis/a2/all/output/` (3 families + 1 singleton); synthesis: `analysis/lsynth/all/output/` (no evidence of recall of a specific paper). Human check of 20% still to do |
 | G inputs | ready 4 Nov 2026: `general_reference/` (30 final solvers, `scores.csv` with the 9,000 runs of E3 diagonal + E4), prompt `prompts/general_prompt.md` final |
+| G | done 4–7 Nov 2026 on the laptop: 10 sessions (`sessions/g01`–`g10`), 171–211 min each, all ended by the agent before the 4 h limit, 5–16 commits each, $88.37 in total; two interrupted g06 attempts ($2.12 and $0.42) in `sessions/_aborted/` |
+| E5 | to start on the server (`git pull`, then `run_e5.sh`); about 3 days |
 | Everything else | planned |
 
 ## Overview
@@ -246,10 +248,10 @@ This plan replaces the version of 23 October 2026. The changes:
 - **No calibration.** The SDU-IMADA calibration run was dropped.
 - **Selection runs.** These now come from E3 on the server, not from runs on the development machine. The extra 600 s runs of the i30 and i01 solvers on the laptop are kept for reference and not used in the results.
 
-### During the generalisation sessions (4–6 Nov 2026)
+### During the generalisation sessions (4–7 Nov 2026)
 
 - **Kernel update between g02 and g03.** The laptop was rebooted on 5 Nov at 18:14 and came back on Linux 7.0.0-42 (g01 and g02 ran on 7.0.0-38). g++ 13.3.0, Claude Code 2.1.306, the sandbox and all settings are unchanged.
-- **g06 was run twice.** The first attempt (6 Nov 06:20) was stopped after 37 minutes when one of the agent's own test programs grew to 10.3 GB and exceeded the 10 GB session memory cap: the out-of-memory killer ended the program and systemd then stopped the whole session, as happened to the first i06 specialist attempt. The attempt is kept in `sessions/_aborted/g06-20261106-0620/`, and g06 is rerun from scratch with the same prompt and settings. A second attempt that started automatically after g10 (6 Nov 19:51) was stopped by the experimenter after 3.5 minutes and is kept in `sessions/_aborted/g06-20261106-1951/`.
+- **g06 was run twice.** The first attempt (6 Nov 06:20) was stopped after 37 minutes when one of the agent's own test programs grew to 10.3 GB and exceeded the 10 GB session memory cap: the out-of-memory killer ended the program and systemd then stopped the whole session, as happened to the first i06 specialist attempt. The attempt is kept in `sessions/_aborted/g06-20261106-0620/`, and g06 is rerun from scratch with the same prompt and settings. A second attempt that started automatically after g10 (6 Nov 19:51) was stopped by the experimenter after 3.5 minutes and is kept in `sessions/_aborted/g06-20261106-1951/`. The rerun on 7 Nov (15:02–18:20, after a reboot, same kernel 7.0.0-42 as g03–g10) completed: 198 min, 6 commits, $9.14, peak memory 0.7 GB. It is the g06 of the study.
 
 ### During the analysis sessions (24 Oct 2026)
 
