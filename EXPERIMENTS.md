@@ -166,7 +166,15 @@ The 30 specialist sessions *intensified*: each tuned a solver on one instance. G
 
 ## E5: generalists on the public instances
 
-The 10 generalists each run on all 30 public instances with seeds 1–10. Measures:
+The 10 generalists each run on all 30 public instances with seeds 1–10.
+
+`harness/run_e5.sh` (resumable) writes `results/e5/`:
+- `builds.csv`: every commit of the 10 sessions, built as in the session (90 versions, all build on the laptop);
+- the selection rounds: round 1 runs seed 1 of each session's last commit on all 30 instances. A session whose candidate is infeasible on any instance goes back one version, which runs seed 1 on all 30 in the next round. Each step back adds 30 runs to the 3,000;
+- `finals.csv`: the chosen version per session and the versions passed over, with reasons; the final sources in `finals/gNN/`;
+- seeds 2–10 of the final generalists, then `scores.csv` with all runs, including those of rejected candidates, under the solver name gNN-vKK.
+
+Measures:
 - the same statistics as E4;
 - per instance, the generalist vs the specialist built for that instance: wins / ties / losses and a Wilcoxon signed-rank test over the 30 instance medians;
 - the spread over the 10 replicates.
@@ -208,7 +216,7 @@ Each run takes about 610 s: the 600 s limit, the kill margin and validation. All
 
 | Change | For |
 |---|---|
-| `build_versions.sh` (done for E3): build every version in `solver_versions/` and every G commit with `build_solver` (`harness/common.sh`) | E3, E5 |
+| `build_versions.sh` (done for E3): build every version in `solver_versions/` with `build_solver` (`harness/common.sh`); `build_general.sh` (done): the same for every first-parent commit of every G session, cloned from `sessions/gNN/solver.bundle` (versions gNN-v01, v02, …) | E3, E5 |
 | `evaluate.py --pairs <csv>` (done): (solver, instance) pairs through the existing slot scheduler, records and resume | E3, E4, E5, F |
 | `check_eval_env` and `eval_slots` in `common.sh`, `server_setup.sh`, `run_e3.sh` (done): server checks without Claude Code, slot layout, E3 runner | all server runs |
 | `run_analysis.sh <kind> <id>` (done): analysis prompt, inputs, 30 min, $5 cap; `transcript_text.py` (done) renders a session log | A1, A2, L |
@@ -216,6 +224,7 @@ Each run takes about 610 s: the 600 s limit, the kill margin and validation. All
 | `check_analysis.py` (done): render the codebook, check and merge the analysis CSVs | A1–A3, L |
 | `timeline.py`: per session commits, test runs and reverts with timestamps, from `sessions/<f>/claude_logs` and `solver.bundle` (reuses the parser in `harness/progress.py`) | A3, E3 |
 | `run_e4.sh` (done): final-solver choice from E3 seed 1, then the 870 off-diagonal pairs | E4 |
+| `run_e5.sh` (done): build all G commits, choose the final generalists in rounds of seed-1 runs (`select_general.py`), then the remaining seeds; `--smoke` runs the ten last commits on 3 instances for 10 s | E5 |
 | `pin_claude.sh` (done): install the pinned Claude Code release outside the auto-updater's folder | A1, A2, L, G |
 | `analyze.py`: E3 trajectories, A3 effect table, agreement figures, E4 heatmap, E5 comparisons, F ranking | all |
 
@@ -224,6 +233,8 @@ Each run takes about 610 s: the 600 s limit, the kill margin and validation. All
 - `evaluate.py --pairs` dry run with a 10 s limit on 3 pairs;
 - an analysis-session pilot on i30 and on one paper, with the CSV validated and a sample checked;
 - a smoke run of `--general` before the 10 sessions;
+- before E5 (done 7 Nov 2026), a code check of the last commit of every G session. Each is one source file. There is no embedded data and no branch on the instance's name, size or entity names; instance names appear only in comments that credit reference solvers. The settings the agents read from environment variables take their defaults in evaluation runs, which start with an empty environment (`run_one.sh`, `--clearenv`). The manual review of the chosen final generalists follows E5's selection;
+- `run_e5.sh --smoke` and a test of the walk-back in `select_general.py` with made-up seed-1 records;
 - `analyze.py` still reproduces the published finalist ranks.
 
 ## Paper outputs (`results/summary/`)
