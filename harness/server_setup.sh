@@ -1,22 +1,32 @@
 #!/bin/bash
-# One-time setup and checks for a machine that runs the solver experiments (E3, E4, E5, F).
+# One-time setup and checks for a machine that runs the solver experiments.
 # It needs no Claude Code. Safe to rerun.
 #
-#   harness/server_setup.sh [--slots N]
+#   harness/server_setup.sh [--slots N] [--reserve N]
 #
 # 1. checks the tools: g++, python3, bubblewrap, systemd-run, taskset
 # 2. checks that runs can be sandboxed (bwrap) and capped (systemd user scopes with memory limits)
 # 3. checks that the user's systemd instance survives logout (lingering), so long runs keep going
 # 4. picks the evaluation slots: 4 physical cores each, one hardware thread per core, within one
-#    socket; the first 4 physical cores are left for the system. --slots N uses at most N slots.
+#    socket. --reserve N leaves the first N physical cores to the system (default
+#    EVAL_RESERVED_CORES in config/versions.txt); --slots N uses at most N slots.
 #    The slots are written to work/eval_slots.txt.
 # 5. builds the validator
 source "$(dirname "$0")/common.sh"
 
-MAX_SLOTS=999
-[[ "${1:-}" == "--slots" ]] && MAX_SLOTS="$2"
+MAX_SLOTS=999 RESERVE="$EVAL_RESERVED_CORES"
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --slots) MAX_SLOTS="$2"; shift 2 ;;
+    --reserve) RESERVE="$2"; shift 2 ;;
+    *) die "unknown option $1" ;;
+  esac
+done
 FAIL=0
 bad() { log "PROBLEM: $*"; FAIL=1; }
+
+log "server facts"
+server_info >&2
 
 log "1/5 tools"
 for cmd in g++ python3 bwrap systemd-run taskset lscpu git; do
@@ -27,10 +37,8 @@ if [[ $FAIL -eq 1 ]]; then
   exit 1
 fi
 GXX=$(g++ -dumpfullversion)
-if [[ "$GXX" != "$GXX_VERSION" ]]; then
-  log "NOTE: g++ is $GXX; the solvers were developed with $GXX_VERSION."
-  log "      Install g++ $GXX_VERSION if possible (Ubuntu 24.04 ships it). Otherwise run the experiments"
-  log "      with IHTP_ALLOW_GXX=1 in front of the command; the version is recorded in each run.log."
+if [[ "$GXX" != "$EVAL_GXX_VERSION" ]]; then
+  bad "g++ is $GXX; config/versions.txt expects $EVAL_GXX_VERSION on every evaluation server. Report the version (see SETUP.md) before running anything."
 fi
 
 log "2/5 sandbox and resource limits"
@@ -55,14 +63,14 @@ fi
 log "4/5 evaluation slots"
 SLOTS=$(lscpu -p=CPU,CORE,SOCKET | python3 -c '
 import sys
-max_slots = int(sys.argv[1])
+max_slots, reserve = int(sys.argv[1]), int(sys.argv[2])
 first = {}
 for line in sys.stdin:
     if line.startswith("#"):
         continue
     cpu, core, sock = map(int, line.strip().split(","))
     first.setdefault((sock, core), cpu)
-cores = sorted(first)[4:]                     # leave the first 4 physical cores to the system
+cores = sorted(first)[reserve:]               # leave the first `reserve` physical cores to the system
 by_sock = {}
 for sc in cores:
     by_sock.setdefault(sc[0], []).append(first[sc])
@@ -71,7 +79,7 @@ for cpus in by_sock.values():
     for i in range(0, len(cpus) - 3, 4):
         slots.append(",".join(map(str, cpus[i:i + 4])))
 print(";".join(slots[:max_slots]))
-' "$MAX_SLOTS")
+' "$MAX_SLOTS" "$RESERVE")
 NCORES=$(lscpu -p=CORE,SOCKET | grep -v '^#' | sort -u | wc -l)
 NSLOTS=$(tr ';' '\n' <<<"$SLOTS" | grep -c . || true)
 log "$(nproc) hardware threads, $NCORES physical cores -> $NSLOTS slots of 4 cores"
@@ -88,7 +96,8 @@ log "5/5 validator"
 validator_bin >/dev/null && log "validator built: $WORK/bin/validator"
 
 if [[ $FAIL -eq 0 ]]; then
-  log "setup OK. Next: harness/run_e3.sh --smoke"
+  log "kernel $(uname -r): pids.peak $([[ -e /sys/fs/cgroup/user.slice/pids.peak ]] && echo yes || echo "no (threads are sampled)"), memory.peak $([[ -e /sys/fs/cgroup/user.slice/memory.peak ]] && echo yes || echo "no (memory is sampled)")"
+  log "setup OK on $(server_name). Next: harness/run_main.sh speed"
 else
   log "setup found problems (see above); fix them and rerun harness/server_setup.sh"
   exit 1

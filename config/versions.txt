@@ -39,6 +39,14 @@ EVAL_SEEDS="1 2 3 4 5 6 7 8 9 10"
 # This machine (Ryzen 5 5600H, 6 cores) fits one slot; set more slots on the evaluation server.
 EVAL_SLOTS="0,2,4,6"
 
+# Main experiment on the six evaluation servers (EXPERIMENTS.md, SETUP.md)
+EVAL_GXX_VERSION=11.4.0           # g++ on the evaluation servers (stock Ubuntu 22.04); all six must match
+EVAL_RESERVED_CORES=0             # physical cores server_setup.sh leaves to the system (8-core servers: 0 gives two slots)
+ORDER_SEED=20261110               # shuffles the run order within each seed
+# A run is "disturbed" if other processes used more CPU time than this on its 4 cores during
+# the run (48 s = 2% of 4 cores x 600 s). Disturbed runs are kept and redone (run_main.sh --redo-disturbed).
+DISTURBED_CPU_SECONDS=48
+
 # Calibration solver (SDU-IMADA, open source, 2nd in IHTC-2024)
 SDU_REPO=https://github.com/Arthod/ihtc2024-imada-submission
 SDU_COMMIT=7a3ed16d20dc1d07fa52dd70e3dd0d20dc662bba

@@ -37,10 +37,37 @@ check_eval_env() {
     command -v "$cmd" >/dev/null || die "$cmd is required (run harness/server_setup.sh)"
   done
   gxx=$(g++ -dumpfullversion)
-  if [[ "$gxx" != "$GXX_VERSION" ]]; then
-    [[ "${IHTP_ALLOW_GXX:-0}" == 1 ]] || die "g++ is $gxx, config expects $GXX_VERSION (set IHTP_ALLOW_GXX=1 to accept and record it)"
-    log "WARNING: g++ is $gxx, config expects $GXX_VERSION; recorded as a deviation"
+  if [[ "$gxx" != "$EVAL_GXX_VERSION" ]]; then
+    [[ "${IHTP_ALLOW_GXX:-0}" == 1 ]] || die "g++ is $gxx, config expects $EVAL_GXX_VERSION on evaluation machines (set IHTP_ALLOW_GXX=1 to accept and record it)"
+    log "WARNING: g++ is $gxx, config expects $EVAL_GXX_VERSION; recorded as a deviation"
   fi
+}
+
+# Name of this evaluation server as used in config/assignment.csv (upper case). The host name
+# is used unless IHTP_SERVER is set.
+server_name() {
+  local n="${IHTP_SERVER:-$(hostname -s)}"
+  echo "${n^^}"
+}
+
+# Facts about this machine, for the record of an evaluation server.
+server_info() {
+  local field
+  echo "server: $(server_name) (host name $(hostname))"
+  echo "hardware: $(cat /sys/class/dmi/id/sys_vendor 2>/dev/null) $(cat /sys/class/dmi/id/product_name 2>/dev/null)"
+  echo "cpu: $(lscpu | sed -n 's/^Model name: *//p' | head -1)"
+  for field in 'Socket(s)' 'Core(s) per socket' 'Thread(s) per core' 'CPU(s)'; do
+    echo "${field,,}: $(lscpu | awk -F: -v f="$field" '$1 == f { gsub(/^ +/, "", $2); print $2; exit }')"
+  done
+  echo "memory: $(awk '/MemTotal/ { printf "%.1f GiB", $2 / 1048576 }' /proc/meminfo)"
+  echo "system: $(. /etc/os-release 2>/dev/null; echo "${PRETTY_NAME:-unknown}")"
+  echo "kernel: $(uname -r)"
+  echo "g++: $(g++ -dumpfullversion 2>/dev/null || echo missing)"
+  echo "python3: $(python3 -c 'import platform; print(platform.python_version())' 2>/dev/null || echo missing)"
+  echo "bubblewrap: $(bwrap --version 2>/dev/null || echo missing)"
+  echo "systemd: $(systemctl --version 2>/dev/null | head -1 || echo missing)"
+  echo "load (1, 5, 15 min): $(cut -d' ' -f1-3 /proc/loadavg)"
+  echo "accounts logged in: $(who | awk '{ print $1 }' | sort -u | tr '\n' ' ')"
 }
 
 # Evaluation slots of this machine, written by harness/server_setup.sh; falls back to EVAL_SLOTS.

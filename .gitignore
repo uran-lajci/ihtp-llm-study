@@ -4,3 +4,5 @@ __pycache__/
 # Paper analysis sessions: the logs contain the papers' text; only the codings are committed
 analysis/lpaper/*/transcript.jsonl
 analysis/lpaper/*/claude_logs/
+# Packed server results copied to the laptop (unpacked into results/main/<SERVER>/)
+ihtp-main-*.tar.gz
