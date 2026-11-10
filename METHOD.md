@@ -1,8 +1,8 @@
 # How the solvers were created and improved
 
-This document describes how the 30 IHTP solvers in this repository came about: the setting the agent worked in, what it did during a session, what counts as a version and as the final solver, and how the creation process is measured. The experiments built on it are in [EXPERIMENTS.md](EXPERIMENTS.md); the full set-up (sandbox, data sources, deviations) is in [README.md](README.md).
+This document describes how the 40 IHTP solvers in this repository came about: the setting the agent worked in, what it did during a session, what counts as a version and as the final solver, and how the solvers are measured. Sections 1 and 2 are about the 30 specialist sessions, section 4 about the 10 generalist sessions. The experiment built on them is in [EXPERIMENTS.md](EXPERIMENTS.md); the full set-up (sandbox, data sources, deviations) is in [README.md](README.md).
 
-The solvers are not the contribution of this study. They were written entirely by the agent. The study is about how they were written: which methods the agent chose without being told, how it improved them within one hour, which changes helped, and whether it can merge 30 specialised solvers into one general one.
+The solvers are not the contribution of this study. They were written entirely by the agent. The study is about what the agent wrote: which methods it chose without being told, whether a solver built on one instance is specialised to it, and whether a second stage can merge 30 specialised solvers into a better general one.
 
 ## 1. Setting
 
@@ -99,38 +99,77 @@ i01 is the smallest instance (28 patients, all optional, one surgeon, 14 days). 
 | 34.3–38.4 | Lowered the end temperature; started a 600-second run in the background. | v07 "T1=0.15" |
 | 38.5–49.1 | Added a guard for patients without a valid admission window; the 600-second run of v07 finished at 3885, feasible. | v08 "guard for empty windows" (final) |
 
-The agent's closing summary lists what it built, the structure of i01's cost (2,800 of 3,885 is unavoidable unscheduled optional patients) and four changes it tried and dropped. It also notes that the 600-second result was no better than its 60-second tests. In the later 10-seed measurement on the laptop (`results/final_on_focus/`) the final version reached 3847–3883 (median 3859) on i01, against a best known 3842.
+The agent's closing summary lists what it built, the structure of i01's cost (2,800 of 3,885 is unavoidable unscheduled optional patients) and four changes it tried and dropped. It also notes that the 600-second result was no better than its 60-second tests.
 
 ### Which methods the agent chose
 
-The method was the agent's choice in every session. A first keyword scan of the 30 final solvers finds simulated annealing in all 30, a large-neighbourhood (ruin-and-recreate) component in one, and no tabu search, MIP or constraint programming. This is only an indication; the coding of each version with a fixed codebook (experiments A1 and A2) gives the actual classification of construction, moves, acceptance rule, restarts, threading and other features.
+The method was the agent's choice in every session. Every version of every specialist was coded with a fixed codebook (`prompts/codebook.json`): construction, moves, search framework, acceptance rule, cooling, restarts, handling of hard constraints, threading and other features. The coding was done by Claude Code in separate analysis sessions, one per development session, which saw the code and the session log but no measured score (`analysis/a1/`, merged in `results/analysis/`); a further session compared the 30 final solvers (`analysis/a2/`). Five of the 30 codings were repeated to measure agreement, and a person checks a random 20%.
+
+According to these codings, all 30 final specialists are simulated annealing with Metropolis acceptance, a time-based cooling schedule, incremental evaluation of moves and 4 threads. None uses tabu search, MIP, constraint programming or another exact method. They differ mainly in how the 4 threads share solutions and in whether the temperature is restarted. The first committed version is already a complete multi-threaded simulated annealing in every session; later commits add moves, tune parameters and add sharing between threads.
 
 ## 3. Versions and the final solver
 
-- **Version.** Every commit in a session's solver repository is a version. The harness saves the full repository history as a git bundle (`sessions/iNN/solver.bundle`). All 212 commits are extracted to `solver_versions/iNN/vKK.cpp` (each solver is one file, `main.cpp`), with their commit hash, time and message in [solver_versions/versions.csv](solver_versions/versions.csv). Uncommitted attempts exist only in the session log; they are recovered from it in experiment A1.
-- **Final solver.** As the prompt states, the last commit that builds and produces a feasible solution for the focus instance in a 600-second run (seed 1). For all 30 sessions this was the last commit; it is copied to `solvers/iNN.cpp`. The selection is confirmed on the evaluation server in E3, where every version is rebuilt and run; if a last commit fails there, earlier versions are tried in turn (`results/e4/finals.csv` records the choice).
-- **Build and run.** Versions are built exactly as in the session (`g++ -O3 -std=c++20 -pthread -Iinclude solver/*.cpp`) in a network-less sandbox, and run under the competition rules: 600 s, 4 threads, the given seed, one run per 4 dedicated cores, validated with the official validator.
+- **Version.** Every commit in a session's solver repository is a version. The harness saves the full repository history as a git bundle (`sessions/<session>/solver.bundle`). The 212 commits of the specialist sessions are extracted to `solver_versions/iNN/vKK.cpp` (each solver is one file), with their commit hash, time and message in [solver_versions/versions.csv](solver_versions/versions.csv). The versions of a generalist session are the commits of its repository, oldest first (90 in total). All 302 versions are listed in `config/solver_versions.csv`.
+- **Final solver.** As the prompts state, the last commit that builds and produces a feasible solution in a 600-second run with seed 1: on the focus instance for a specialist, on all 30 public instances for a generalist. The candidates are the last commits (`config/solvers.csv`). The rule is decided by the first block of the experiment, the seed-1 runs on the public instances; a candidate that fails is replaced by the commit before it. The confirmed solvers are in `config/solvers_final.csv`.
+- **Build and run.** Solvers are built with the command of the session (`g++ -O3 -std=c++20 -pthread -Iinclude solver/*.cpp`) in a network-less sandbox, and run under the competition rules: 600 s, 4 threads, the given seed, one run per 4 dedicated cores, validated with the official validator.
 
-## 4. How creation and improvement are measured
+## 4. Generalist sessions
 
-| Question | Data | Experiment |
-|---|---|---|
-| What kind of solver is built in a session, and how does it change from v01 to the final version? | Each version's code and the session log, coded with a fixed codebook by a Claude Code analysis session | A1 |
-| What kind of solver is built across the 30 instances? | The 30 A1 codings and final solvers | A2 |
-| Which changes helped and which did not? | Each change between versions labelled from the codebook (A1); its effect measured as the change in median cost over 10 seeds (E3), with a Mann–Whitney test | A3, E3 |
-| In which version and minute of the session was the best result found? | All 212 versions × 10 seeds on their focus instance | E3 |
-| How much does a specialist depend on its instance? | 30 final solvers × 30 public instances × 10 seeds | E4 |
-| Do the agent's methods match published ones? | 21 papers coded with the same codebook | L |
+Each specialist session worked on one instance for one hour. In the second stage the agent is asked to consolidate: to build one general solver from the 30 specialists.
 
-The agent's own test results inside a session are short runs on the laptop and serve only as the agent's evidence for its decisions. All reported scores come from the separate, controlled runs above.
+| Item | Value |
+|---|---|
+| Sessions | 10 (g01–g10), all with the identical prompt ([prompts/general_prompt.md](prompts/general_prompt.md)); only the clock times differ |
+| Agent, model, sandbox, cores, memory cap | as in the specialist sessions |
+| Time | 4 hours of wall-clock time per session, stopped without warning at the end |
+| Budget | a spending cap of $40 per session, never reached |
+| Workspace | the specialist workspace, plus `reference/solvers/i01.cpp … i30.cpp` (the 30 final specialists) and `reference/scores.csv` |
+| Not available | as in the specialist sessions |
 
-## 5. Generalisation sessions
+**The score table.** `reference/scores.csv` holds 9,000 measured runs of the specialists: each of the 30 on each of the 30 public instances with seeds 1–10, 600 seconds and 4 threads, with feasibility and cost. These runs were made in October and November 2026 on an earlier evaluation server (Dell PowerEdge R740, 2 × Intel Xeon Gold 6130). They are part of what the generalist sessions were given. They are not results of this study: all reported runs come from the experiment in [EXPERIMENTS.md](EXPERIMENTS.md). The table and the reference solvers are in `general_reference/`.
 
-Each of the 30 specialist sessions focuses on one instance for one hour. In the consolidation phase the agent is asked to generalise. It gets the 30 final specialist solvers and their measured scores and has 4 hours to write one solver that does at least as well as each specialist on that specialist's own instance. There are 10 such sessions, with the same model, sandbox and rules (prompt in `prompts/general_prompt.md`, design in [EXPERIMENTS.md](EXPERIMENTS.md#g-generalisation-sessions)). Ten control sessions get the same task and time without the specialists and their scores. The 10 generalists, the 10 controls and the best specialist (i22) are the only solvers run on the hidden instances.
+**The prompt.** Its task and goal paragraphs, in full:
+
+> Task: build your solver by combining the ideas and code of the reference solvers. Each of them was tuned on a single instance, and the measured results show that they are strong on some instances and weaker on others. Study how they work and where each one does well, and bring the parts that make them strong together in one solver. You may reuse, combine and change any of their code. Check your solutions with the validator.
+>
+> Goal: the lowest possible cost on feasible solutions on all 30 public instances. The solver will then be evaluated on unseen instances of the same kind, so it must also generalise: it must not depend on which instance it is given, and its design and settings should work across instances of different size and structure, not fit particular public instances.
+
+The build, run and commit requirements are those of the specialist prompt, with two differences: instance-specific settings selected by instance name are also forbidden, and the final solver is the last commit that is feasible on all 30 public instances. Like the specialist prompt, it names no algorithm and gives no best known score.
+
+**The sessions in numbers.**
+
+| Measure | Min | Median | Max | Total |
+|---|---|---|---|---|
+| Session length (min) | 171.4 | 196.7 | 210.7 | 1,931 |
+| Commits (= versions) | 5 | 8 | 16 | 90 |
+| Tool calls | 71 | 164 | 204 | 1,442 |
+| Lines of the final source file | 626 | 739 | 914 | |
+| API cost (USD) | 5.20 | 7.84 | 14.20 | 88.37 |
+
+Every session ended on the agent's own decision before the four-hour limit. Of the 1,442 tool calls, 1,421 were Bash commands and 21 were file reads. Each final generalist is a single C++ source file. The ten sessions used 143.1 M input tokens read from the prompt cache, 9.0 M written to it and 0.73 M output tokens in 1,422 API calls. Two interrupted attempts of g06 are listed in [README.md](README.md#deviations-during-the-development-sessions).
+
+The ten sessions share one prompt and one input, so they are also the study's repeated runs of the same task: their spread shows how much the outcome of a session varies.
+
+## 5. How the solvers are measured
+
+| Question | Data |
+|---|---|
+| What does the agent build when the prompt names no method? | The code and session logs, coded with the fixed codebook (section 2) |
+| Does a specialist do better on its focus instance than its general strength predicts? | 30 specialists × 30 public instances × 10 seeds |
+| Are the generalists better than the specialists they were built from? | 40 solvers × 60 instances × 10 seeds |
+| How much does the outcome vary between identical sessions? | The 10 generalists |
+| Do the solvers hold up on instances the agent never saw? | Each solver on the public against the hidden instances |
+| How close are the solvers to the state of the art? | Hidden instances: the five IHTC-2024 finalists and the best known scores |
+
+All six are answered from one experiment, in which every final solver runs on every public and hidden instance ([EXPERIMENTS.md](EXPERIMENTS.md)).
+
+The agent's own test results inside a session are short runs on the laptop and serve only as the agent's evidence for its decisions. All reported scores come from the separate, controlled runs of the experiment.
 
 ## 6. Deviations and limitations
 
-- **Deviations.** Interrupted or rerun sessions (i28 twice, i26, i06) and the changes made after the first session are listed in [README.md](README.md#deviations-during-the-development-sessions). The evaluation server uses g++ 11.4 instead of 13.3; the version is recorded with every run.
-- **Training data.** The agent had no internet, but Opus 5.5's training data (cutoff June 2026) probably includes the IHTC-2024 papers and open-source finalist code. Experiment L checks whether the solvers reproduce designs that are specific to one published paper.
-- **One model, one prompt.** All sessions use one model, effort level and prompt. The 10 generalisation sessions and the 10 control sessions are the study's repeated runs of the same task, and give an estimate of how much outcomes vary between sessions.
+- **Deviations.** Interrupted or rerun sessions (i28 twice, i26, i06, g06 twice) and the changes made after the first session are listed in [README.md](README.md#deviations-during-the-development-sessions). The evaluation servers use the g++ of their system instead of the g++ 13.3.0 of the sessions; the version is recorded with every build.
+- **Training data.** The agent had no internet, but Opus 5.5's training data (cutoff June 2026) probably includes the IHTC-2024 papers and open-source finalist code. The study describes what the agent produces in this setting and does not claim that it invented its methods.
+- **One model, one prompt per kind of session.** All sessions use one model and effort level. The 30 specialist sessions each ran once. The 10 generalist sessions are repeated runs of one task and give an estimate of how much outcomes vary between sessions.
+- **No control for the second stage.** A generalist had four hours instead of one, the 30 specialists and their scores as input, and a different goal. There are no sessions that separate these three differences.
 - **The agent's reasoning is not visible.** Its reasons for a change are taken from what it wrote and did (commit messages, comments, the closing summary), not from hidden thinking.
+- **The same model coded its own solvers.** The codings of section 2 come from analysis sessions with the same model. The repeated codings and the human check of 20% are the safeguards.
