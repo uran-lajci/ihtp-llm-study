@@ -1,0 +1,14 @@
+init hard=0 soft=86725 t=1.0
+epoch 2 t=74.3 best=80449 T=13.22
+epoch 3 t=148.5 best=77229 T=8.69
+epoch 4 t=222.8 best=73856 T=5.71
+epoch 5 t=297.0 best=69852 T=3.75
+epoch 6 t=371.3 best=66551 T=2.47
+epoch 7 t=445.5 best=65119 T=1.62
+epoch 8 t=519.8 best=64604 T=1.07
+iters=524513280 best=64459
+thread 0 cost 64459
+thread 1 cost 64441
+thread 2 cost 64398
+thread 3 cost 64427
+final cost 64398 time 594.0

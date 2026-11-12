@@ -1,0 +1,5 @@
+thread 1 iters 428121344 best 32573
+thread 2 iters 419064064 best 32534
+thread 3 iters 424825600 best 32111
+thread 0 iters 416138752 best 9223372036854775807
+best 32111 recomputed 32111
