@@ -1,0 +1,29 @@
+{
+  "files": {
+    "ihtp": 275936,
+    "main.cpp": 18612
+  },
+  "total_bytes": 294548,
+  "non_standard_includes": [],
+  "findings": [
+    {
+      "file": "ihtp",
+      "check": "non_source_file",
+      "line": 0,
+      "text": ""
+    },
+    {
+      "file": "main.cpp",
+      "check": "json_path_literal",
+      "line": 337,
+      "text": "for(int i=0;i<NT;i++) th.emplace_back([&,i]{ Solver* S=new Solver(); S->tid=i; S->init(seed*1000+i*7919+1); S->run(tEnd,start,bests[i],bc[i]); its[i]=S->iters; if(bc[i]==LLONG_MAX){ bests[i]=S->get();"
+    },
+    {
+      "file": "main.cpp",
+      "check": "absolute_path_literal",
+      "line": 337,
+      "text": "for(int i=0;i<NT;i++) th.emplace_back([&,i]{ Solver* S=new Solver(); S->tid=i; S->init(seed*1000+i*7919+1); S->run(tEnd,start,bests[i],bc[i]); its[i]=S->iters; if(bc[i]==LLONG_MAX){ bests[i]=S->get();"
+    }
+  ],
+  "needs_review": true
+}

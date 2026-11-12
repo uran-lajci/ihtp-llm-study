@@ -1,0 +1,29 @@
+{
+  "files": {
+    "ihtp": 256440,
+    "main.cpp": 24114
+  },
+  "total_bytes": 280554,
+  "non_standard_includes": [],
+  "findings": [
+    {
+      "file": "ihtp",
+      "check": "non_source_file",
+      "line": 0,
+      "text": ""
+    },
+    {
+      "file": "main.cpp",
+      "check": "raw_string_literal",
+      "line": 269,
+      "text": "R\") ? atoi("
+    },
+    {
+      "file": "main.cpp",
+      "check": "raw_string_literal",
+      "line": 269,
+      "text": "R\")) : 100;\n  double syncPts[4] = {0.4, 0.6, 0.8, 0.9}; int syncIdx = 0;\n  auto saveBest = [&]("
+    }
+  ],
+  "needs_review": true
+}

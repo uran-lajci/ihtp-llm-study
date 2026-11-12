@@ -1,0 +1,55 @@
+{
+  "files": {
+    ".gitignore": 5,
+    "README.md": 1136,
+    "ihtp": 263008,
+    "ihtp.cpp": 34428
+  },
+  "total_bytes": 298577,
+  "non_standard_includes": [],
+  "findings": [
+    {
+      "file": ".gitignore",
+      "check": "non_source_file",
+      "line": 0,
+      "text": ""
+    },
+    {
+      "file": "README.md",
+      "check": "non_source_file",
+      "line": 0,
+      "text": ""
+    },
+    {
+      "file": "ihtp",
+      "check": "non_source_file",
+      "line": 0,
+      "text": ""
+    },
+    {
+      "file": "ihtp.cpp",
+      "check": "raw_string_literal",
+      "line": 30,
+      "text": "R\") ? atoi("
+    },
+    {
+      "file": "ihtp.cpp",
+      "check": "raw_string_literal",
+      "line": 30,
+      "text": "R\")) : 0;\nstatic int BR = getenv("
+    },
+    {
+      "file": "ihtp.cpp",
+      "check": "raw_string_literal",
+      "line": 31,
+      "text": "R\") ? atoi("
+    },
+    {
+      "file": "ihtp.cpp",
+      "check": "raw_string_literal",
+      "line": 31,
+      "text": "R\")) : 0;\n\nvoid readInst("
+    }
+  ],
+  "needs_review": true
+}

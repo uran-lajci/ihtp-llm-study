@@ -1,0 +1,29 @@
+{
+  "files": {
+    "ihtp": 269472,
+    "main.cpp": 26738
+  },
+  "total_bytes": 296210,
+  "non_standard_includes": [],
+  "findings": [
+    {
+      "file": "ihtp",
+      "check": "non_source_file",
+      "line": 0,
+      "text": ""
+    },
+    {
+      "file": "main.cpp",
+      "check": "raw_string_literal",
+      "line": 409,
+      "text": "R\") ? atof("
+    },
+    {
+      "file": "main.cpp",
+      "check": "raw_string_literal",
+      "line": 409,
+      "text": "R\")) : 15.0;\n        syncIdx = 1;\n        { lock_guard<mutex> lk("
+    }
+  ],
+  "needs_review": true
+}

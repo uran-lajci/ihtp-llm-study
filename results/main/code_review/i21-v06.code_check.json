@@ -1,0 +1,29 @@
+{
+  "files": {
+    "ihtp": 277096,
+    "main.cpp": 18163
+  },
+  "total_bytes": 295259,
+  "non_standard_includes": [],
+  "findings": [
+    {
+      "file": "ihtp",
+      "check": "non_source_file",
+      "line": 0,
+      "text": ""
+    },
+    {
+      "file": "main.cpp",
+      "check": "raw_string_literal",
+      "line": 316,
+      "text": "R\"))PSR=atoi("
+    },
+    {
+      "file": "main.cpp",
+      "check": "raw_string_literal",
+      "line": 316,
+      "text": "R\")); if("
+    }
+  ],
+  "needs_review": true
+}

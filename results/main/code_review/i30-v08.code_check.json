@@ -1,0 +1,17 @@
+{
+  "files": {
+    "ihtp": 257784,
+    "main.cpp": 19806
+  },
+  "total_bytes": 277590,
+  "non_standard_includes": [],
+  "findings": [
+    {
+      "file": "ihtp",
+      "check": "non_source_file",
+      "line": 0,
+      "text": ""
+    }
+  ],
+  "needs_review": true
+}

@@ -1,0 +1,72 @@
+{
+  "files": {
+    ".gitignore": 5,
+    "ihtp": 272792,
+    "ihtp.cpp": 35064
+  },
+  "total_bytes": 307861,
+  "non_standard_includes": [],
+  "findings": [
+    {
+      "file": ".gitignore",
+      "check": "non_source_file",
+      "line": 0,
+      "text": ""
+    },
+    {
+      "file": "ihtp",
+      "check": "non_source_file",
+      "line": 0,
+      "text": ""
+    },
+    {
+      "file": "ihtp.cpp",
+      "check": "instance_id",
+      "line": 4,
+      "text": "//    taken from reference solver i22 (best overall), generalised to any number of shift types;"
+    },
+    {
+      "file": "ihtp.cpp",
+      "check": "instance_id",
+      "line": 6,
+      "text": "//    i18/i24/i25 ejection moves), used more often (EJX);"
+    },
+    {
+      "file": "ihtp.cpp",
+      "check": "instance_id",
+      "line": 7,
+      "text": "//  - violation-targeted repair moves and stuck detection (reheat / adopt global best) when infeasible (i25);"
+    },
+    {
+      "file": "ihtp.cpp",
+      "check": "instance_id",
+      "line": 9,
+      "text": "//  - final polishing: nurse descent (i17) + best reinsertion of every patient (i13/i19/i25 best insertion)."
+    },
+    {
+      "file": "ihtp.cpp",
+      "check": "raw_string_literal",
+      "line": 385,
+      "text": "R\") ? atoi("
+    },
+    {
+      "file": "ihtp.cpp",
+      "check": "raw_string_literal",
+      "line": 385,
+      "text": "R\")) : 100;\n  int BPv = getenv("
+    },
+    {
+      "file": "ihtp.cpp",
+      "check": "raw_string_literal",
+      "line": 528,
+      "text": "R\") ? atof("
+    },
+    {
+      "file": "ihtp.cpp",
+      "check": "raw_string_literal",
+      "line": 528,
+      "text": "R\")) : 20.0;\n  double segEnd = start + FMAIN * dur;\n  double cycLen = ("
+    }
+  ],
+  "needs_review": true
+}

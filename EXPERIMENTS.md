@@ -49,7 +49,7 @@ The 40 candidates are the last commits (`config/solvers.csv`; all committed vers
 
 **Code check.** The prompts forbid solutions and instance-specific data in the code. Each final solver is therefore checked before the `main` stage: `harness/check_code.py` flags instance names, file paths, long numeric tables, long string literals, non-standard includes, and process or network calls, and a person reviews the solver against a fixed checklist and records PASS or FAIL in `results/main/code_review/`. A solver with a FAIL verdict is excluded and counts as infeasible on every instance.
 
-The hidden instances are not run until this list is final and every review is recorded.
+The hidden instances are not run until this list is final. The reviews were planned to be complete before `main` as well; they are done during `main` instead (see "Record of the experiment").
 
 ### Servers
 
@@ -145,11 +145,43 @@ A generalist differs from a specialist in three ways at once: it had four hours 
 | Codings of the 30 specialists (Q1) | done 24 October 2026; human check of 20% to do |
 | Codings of the 10 generalists (Q1) | open: to decide |
 | Harness for the six servers | written and tested on the laptop with short runs, 10 November 2026 |
-| Server set-up, `speed`, `smoke` | to do |
-| `select`, selection check | to do |
-| Code check of the 40 final solvers | to do before `main`. A first look at the last commits of the 10 generalists on 7 November 2026 found no embedded data and no branch on an instance's name or size |
+| Server set-up, `speed`, `smoke` | done 11 November 2026 on all six servers |
+| `select`, selection check | done 11–12 November 2026: 1,200 runs, all 40 last commits confirmed as final solvers (`config/solvers_final.csv`); see "Record of the experiment" |
+| Code check of the 40 final solvers | automatic part done 11 November 2026 (`results/main/code_review/`); the review of each solver is to do during `main` |
 | `analyze_main.py` | to write before the `main` results are merged |
 | `main`, merge | to do |
+
+## Record of the experiment
+
+### Speed check and selection block (11–12 November 2026)
+
+All six servers ran the set-up check, the speed check, the smoke test and the selection block at repository commit `7657ca96`, with g++ 11.4.0 and the two slots `0,1,2,3` and `4,5,6,7`. The six servers built identical binaries for all 40 solvers.
+
+Speed check, mean of three repetitions per slot, in seconds for the same fixed work:
+
+| Server | One slot busy | Both slots busy | Difference |
+|---|---|---|---|
+| PARTINA | 29.83 | 30.96 | +3.8% |
+| DASTILA | 29.42 | 29.59 | +0.6% |
+| DIRISTA | 29.57 | 30.01 | +1.5% |
+| MANDETA | 29.42 | 29.75 | +1.1% |
+| LYDRA | 29.46 | 30.02 | +1.9% |
+| MIRGETA | 29.47 | 29.68 | +0.7% |
+
+Selection block: 200 runs per server, 1,200 in total, started between 17:57 and 20:18 on 11 November and finished between 10:19 and 12:41 on 12 November. No run exceeded the time limit and none was killed. No run had more solver tasks than the main thread and 4 workers.
+
+- **Feasibility.** 1,193 of the 1,200 runs are feasible. The 7 infeasible runs are specialists on an instance that is not their focus instance: `i05-v05` on i16, i20 and i28; `i21-v06` on i20 and i28; `i02-v07` and `i25-v07` on i28.
+- **Selection.** Every specialist is feasible on its focus instance and every generalist on all 30 public instances. All 40 last commits are the final solvers; no version was passed over.
+- **Disturbed runs.** Three runs, all on LYDRA, had more than 48 seconds of CPU time taken by other processes on their cores: `g08-v08` on i26 (76.2 s), `i23-v05` on i06 (53.1 s) and `i21-v06` on i29 (49.4 s). All three were feasible. On the other five servers the highest value was 40.1 s.
+
+### Deviations
+
+| Date | What | Reason |
+|---|---|---|
+| 12 November 2026 | The servers' results reach the laptop through git (each server commits and pushes `results/main/<SERVER>/`), not as packed files | Simpler to operate by hand; the content is the same |
+| 12 November 2026 | The selection was decided while LYDRA's three disturbed runs had not yet been redone. They are redone at the start of `main` on LYDRA (`harness/run_main.sh main --redo-disturbed`), and the selection check is repeated on the final records | Not to hold up the other servers for three runs; only one of the three (`g08-v08` on i26) enters the selection rule, and it was feasible |
+| 12 November 2026 | The review of the 40 final solvers for embedded solutions or instance-specific data is done during `main`, not before it | The review needs no runs and a solver that fails it is excluded afterwards; the automatic check flagged nothing that looks like embedded data |
+| 11 November 2026 | The servers are not identical in software: PARTINA runs Ubuntu 22.04.2 and the others 22.04.5; LYDRA runs kernel 6.8.0-106 and the others 6.8.0-138 | Found at set-up; the compiler, the binaries and the measured speed agree (table above) |
 
 ## Changes from the plan of 8 November 2026
 

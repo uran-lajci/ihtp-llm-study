@@ -1,0 +1,55 @@
+{
+  "files": {
+    ".gitignore": 5,
+    "README.md": 2266,
+    "ihtp": 291016,
+    "main.cpp": 41760
+  },
+  "total_bytes": 335047,
+  "non_standard_includes": [],
+  "findings": [
+    {
+      "file": ".gitignore",
+      "check": "non_source_file",
+      "line": 0,
+      "text": ""
+    },
+    {
+      "file": "README.md",
+      "check": "non_source_file",
+      "line": 0,
+      "text": ""
+    },
+    {
+      "file": "ihtp",
+      "check": "non_source_file",
+      "line": 0,
+      "text": ""
+    },
+    {
+      "file": "main.cpp",
+      "check": "raw_string_literal",
+      "line": 381,
+      "text": "R\") ? atoi("
+    },
+    {
+      "file": "main.cpp",
+      "check": "raw_string_literal",
+      "line": 381,
+      "text": "R\")) : 110;  // 100 base moves + 10 extra ejection-chain weight\n  double KEEPR = getenv("
+    },
+    {
+      "file": "main.cpp",
+      "check": "raw_string_literal",
+      "line": 382,
+      "text": "R\") ? atof("
+    },
+    {
+      "file": "main.cpp",
+      "check": "raw_string_literal",
+      "line": 382,
+      "text": "R\")) : 0.5;\n  int CPY = getenv("
+    }
+  ],
+  "needs_review": true
+}

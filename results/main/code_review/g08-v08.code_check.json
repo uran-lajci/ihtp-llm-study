@@ -1,0 +1,90 @@
+{
+  "files": {
+    ".gitignore": 9,
+    "ihtp": 283480,
+    "main.cpp": 38106
+  },
+  "total_bytes": 321595,
+  "non_standard_includes": [],
+  "findings": [
+    {
+      "file": ".gitignore",
+      "check": "non_source_file",
+      "line": 0,
+      "text": ""
+    },
+    {
+      "file": "ihtp",
+      "check": "non_source_file",
+      "line": 0,
+      "text": ""
+    },
+    {
+      "file": "main.cpp",
+      "check": "instance_id",
+      "line": 4,
+      "text": "//  * State / incremental cost and the main move set come from the i22 solver, which was the"
+    },
+    {
+      "file": "main.cpp",
+      "check": "instance_id",
+      "line": 8,
+      "text": "//    i17/i18/i23, plus targeted repair moves on patients involved in hard violations, so that"
+    },
+    {
+      "file": "main.cpp",
+      "check": "instance_id",
+      "line": 10,
+      "text": "//  * Cheap feasibility pre-checks (as in the feasible-space solvers i18/i23) before applying"
+    },
+    {
+      "file": "main.cpp",
+      "check": "instance_id",
+      "line": 13,
+      "text": "//  * Nurse moves: copy the nurse of an adjacent shift (i18/i25). Optional (env, off by default,"
+    },
+    {
+      "file": "main.cpp",
+      "check": "instance_id",
+      "line": 14,
+      "text": "//    neutral in tests): room-block nurse sequence swap (i23), surgeon-day repacking (i18)."
+    },
+    {
+      "file": "main.cpp",
+      "check": "instance_id",
+      "line": 16,
+      "text": "//    the threads to the global best; final greedy nurse descent (i17)."
+    },
+    {
+      "file": "main.cpp",
+      "check": "instance_id",
+      "line": 524,
+      "text": "// surgeon-day repacking (i18): insert unscheduled p on day d ejecting optional patients of the"
+    },
+    {
+      "file": "main.cpp",
+      "check": "raw_string_literal",
+      "line": 317,
+      "text": "R\") ? atoi("
+    },
+    {
+      "file": "main.cpp",
+      "check": "raw_string_literal",
+      "line": 317,
+      "text": "R\")) : 100;\n  double syncPts[4] = {0.4, 0.6, 0.8, 0.9}; int syncIdx = 0;\n  auto saveBest = [&]("
+    },
+    {
+      "file": "main.cpp",
+      "check": "raw_string_literal",
+      "line": 765,
+      "text": "R\")) EJR = atoi("
+    },
+    {
+      "file": "main.cpp",
+      "check": "raw_string_literal",
+      "line": 765,
+      "text": "R\"));\n  if ("
+    }
+  ],
+  "needs_review": true
+}

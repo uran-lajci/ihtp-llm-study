@@ -1,0 +1,29 @@
+{
+  "files": {
+    "ihtp": 277568,
+    "main.cpp": 21277
+  },
+  "total_bytes": 298845,
+  "non_standard_includes": [],
+  "findings": [
+    {
+      "file": "ihtp",
+      "check": "non_source_file",
+      "line": 0,
+      "text": ""
+    },
+    {
+      "file": "main.cpp",
+      "check": "raw_string_literal",
+      "line": 318,
+      "text": "R\")?atof("
+    },
+    {
+      "file": "main.cpp",
+      "check": "raw_string_literal",
+      "line": 318,
+      "text": "R\")):20;\n    int ncyc=getenv("
+    }
+  ],
+  "needs_review": true
+}

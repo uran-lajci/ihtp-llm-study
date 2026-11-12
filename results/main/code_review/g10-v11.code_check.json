@@ -1,0 +1,37 @@
+{
+  "files": {
+    ".gitignore": 5,
+    "README.md": 1506,
+    "ihtp": 283112,
+    "main.cpp": 35816
+  },
+  "total_bytes": 320439,
+  "non_standard_includes": [],
+  "findings": [
+    {
+      "file": ".gitignore",
+      "check": "non_source_file",
+      "line": 0,
+      "text": ""
+    },
+    {
+      "file": "README.md",
+      "check": "non_source_file",
+      "line": 0,
+      "text": ""
+    },
+    {
+      "file": "ihtp",
+      "check": "non_source_file",
+      "line": 0,
+      "text": ""
+    },
+    {
+      "file": "main.cpp",
+      "check": "raw_string_literal",
+      "line": 334,
+      "text": "R\", 300);\n  int cum[6]; { int w[6] = {envi("
+    }
+  ],
+  "needs_review": true
+}

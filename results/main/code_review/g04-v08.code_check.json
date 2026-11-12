@@ -1,0 +1,55 @@
+{
+  "files": {
+    ".gitignore": 5,
+    "README.md": 1745,
+    "ihtp": 269464,
+    "ihtp.cpp": 30012
+  },
+  "total_bytes": 301226,
+  "non_standard_includes": [],
+  "findings": [
+    {
+      "file": ".gitignore",
+      "check": "non_source_file",
+      "line": 0,
+      "text": ""
+    },
+    {
+      "file": "README.md",
+      "check": "non_source_file",
+      "line": 0,
+      "text": ""
+    },
+    {
+      "file": "ihtp",
+      "check": "non_source_file",
+      "line": 0,
+      "text": ""
+    },
+    {
+      "file": "ihtp.cpp",
+      "check": "raw_string_literal",
+      "line": 282,
+      "text": "R\") ? atof("
+    },
+    {
+      "file": "ihtp.cpp",
+      "check": "raw_string_literal",
+      "line": 282,
+      "text": "R\")) : 20;\n  if ("
+    },
+    {
+      "file": "ihtp.cpp",
+      "check": "raw_string_literal",
+      "line": 292,
+      "text": "R\") ? atoi("
+    },
+    {
+      "file": "ihtp.cpp",
+      "check": "raw_string_literal",
+      "line": 292,
+      "text": "R\")) : 100;\n  double syncPts[4] = {0.4, 0.6, 0.8, 0.9}; int syncIdx = 0;\n  auto saveBest = [&]("
+    }
+  ],
+  "needs_review": true
+}

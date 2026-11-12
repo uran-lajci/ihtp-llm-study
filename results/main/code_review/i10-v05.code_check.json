@@ -1,0 +1,41 @@
+{
+  "files": {
+    "ihtp": 262408,
+    "main.cpp": 18698
+  },
+  "total_bytes": 281106,
+  "non_standard_includes": [],
+  "findings": [
+    {
+      "file": "ihtp",
+      "check": "non_source_file",
+      "line": 0,
+      "text": ""
+    },
+    {
+      "file": "main.cpp",
+      "check": "raw_string_literal",
+      "line": 255,
+      "text": "R\")?atoi("
+    },
+    {
+      "file": "main.cpp",
+      "check": "raw_string_literal",
+      "line": 255,
+      "text": "R\")):0; double T0r=getenv("
+    },
+    {
+      "file": "main.cpp",
+      "check": "raw_string_literal",
+      "line": 255,
+      "text": "R\")?atof("
+    },
+    {
+      "file": "main.cpp",
+      "check": "raw_string_literal",
+      "line": 255,
+      "text": "R\")):30;\n  double st0=elapsed("
+    }
+  ],
+  "needs_review": true
+}

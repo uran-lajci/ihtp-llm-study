@@ -1,0 +1,29 @@
+{
+  "files": {
+    "ihtp": 280712,
+    "main.cpp": 27174
+  },
+  "total_bytes": 307886,
+  "non_standard_includes": [],
+  "findings": [
+    {
+      "file": "ihtp",
+      "check": "non_source_file",
+      "line": 0,
+      "text": ""
+    },
+    {
+      "file": "main.cpp",
+      "check": "raw_string_literal",
+      "line": 523,
+      "text": "R\")) NRATIO = atoi("
+    },
+    {
+      "file": "main.cpp",
+      "check": "raw_string_literal",
+      "line": 523,
+      "text": "R\"));\n  if ("
+    }
+  ],
+  "needs_review": true
+}

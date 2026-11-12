@@ -1,0 +1,48 @@
+{
+  "files": {
+    ".gitignore": 5,
+    "ihtp": 268640,
+    "main.cpp": 32734
+  },
+  "total_bytes": 301379,
+  "non_standard_includes": [],
+  "findings": [
+    {
+      "file": ".gitignore",
+      "check": "non_source_file",
+      "line": 0,
+      "text": ""
+    },
+    {
+      "file": "ihtp",
+      "check": "non_source_file",
+      "line": 0,
+      "text": ""
+    },
+    {
+      "file": "main.cpp",
+      "check": "instance_id",
+      "line": 2,
+      "text": "// Base: reference solver i22 (strongest overall). Additions combined from other reference solvers:"
+    },
+    {
+      "file": "main.cpp",
+      "check": "instance_id",
+      "line": 4,
+      "text": "//    current state is feasible (feasible-space idea of i24/i18): infeasible candidates are rejected without"
+    },
+    {
+      "file": "main.cpp",
+      "check": "instance_id",
+      "line": 7,
+      "text": "//  - targeted continuity nurse move: copy nurse from another shift of the patient's stay (i24)"
+    },
+    {
+      "file": "main.cpp",
+      "check": "instance_id",
+      "line": 8,
+      "text": "//  - final exhaustive descent on the best solution: best nurse per room-shift, best relocation per patient (i17)"
+    }
+  ],
+  "needs_review": true
+}

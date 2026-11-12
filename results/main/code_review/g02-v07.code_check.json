@@ -1,0 +1,43 @@
+{
+  "files": {
+    ".gitignore": 5,
+    "README.md": 2569,
+    "ihtp": 278592,
+    "main.cpp": 31358
+  },
+  "total_bytes": 312524,
+  "non_standard_includes": [],
+  "findings": [
+    {
+      "file": ".gitignore",
+      "check": "non_source_file",
+      "line": 0,
+      "text": ""
+    },
+    {
+      "file": "README.md",
+      "check": "non_source_file",
+      "line": 0,
+      "text": ""
+    },
+    {
+      "file": "ihtp",
+      "check": "non_source_file",
+      "line": 0,
+      "text": ""
+    },
+    {
+      "file": "main.cpp",
+      "check": "raw_string_literal",
+      "line": 311,
+      "text": "R\") ? atoi("
+    },
+    {
+      "file": "main.cpp",
+      "check": "raw_string_literal",
+      "line": 311,
+      "text": "R\")) : 100;\n  double NF = getenv("
+    }
+  ],
+  "needs_review": true
+}
