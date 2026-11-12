@@ -1,0 +1,17 @@
+[t0] run 0 best 38958 at 158.6
+[t2] run 0 best 39061 at 158.6
+[t1] run 0 best 39266 at 158.6
+[t3] run 0 best 39212 at 158.6
+[t2] run 1 best 39191 at 317.2
+[t1] run 1 best 39084 at 317.2
+[t0] run 1 best 39200 at 317.2
+[t3] run 1 best 39011 at 317.2
+[t0] run 2 best 39110 at 475.8
+[t1] run 2 best 39014 at 475.8
+[t3] run 2 best 39258 at 475.8
+[t2] run 2 best 39146 at 475.8
+[t1] refine best 38760
+[t2] refine best 38890
+[t3] refine best 38958
+[t0] refine best 38924
+best 38760 time 594.7

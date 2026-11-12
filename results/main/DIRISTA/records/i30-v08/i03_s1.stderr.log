@@ -1,0 +1,19 @@
+iters 371405824 cur 10590 best 10560
+iters 410542080 cur 10705 best 10660
+iters 376361984 cur iters 438537216 cur 10615 best 1056010640 best 10580
+
+seg 1 best 10560
+iters 130564096 cur 10560 best 10560
+iters 105163776 cur 10560 best 10560
+iters 115586048 cur 10570 best 10560
+iters 117066752 cur 10560 best 10560
+seg 2 best 10560
+iters 58824704 cur 10560 best 10560
+iters 55252992 cur 10560 best 10560
+iters 57806848 cur 10560 best 10560
+iters 64239616 cur 10560 best 10560
+thread 0 best 10560
+thread 1 best 10560
+thread 2 best 10560
+thread 3 best 10560
+final cost 10560 time 587.502

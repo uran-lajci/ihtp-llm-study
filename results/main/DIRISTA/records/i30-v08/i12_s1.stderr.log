@@ -1,0 +1,19 @@
+iters 254486528 cur 12627 best 12582
+iters 292932608 cur 12604 best 12523
+iters 253190144 cur 12600 best 12526
+iters 255719424 cur 12607 best 12497
+seg 1 best 12497
+iters 71403520 cur 12412 best 12412
+iters 71300096 cur 12411 best iters 71372800 cur 12448 best 12448
+12411
+iters 82257920 cur 12412 best 12407
+seg 2 best 12407
+iters 35880960 cur 12407 best 12407
+iters 35289088 cur 12407 best 12407
+iters 40946688 cur 12407 best 12407
+iters 36059136 cur 12407 best 12407
+thread 0 best 12407
+thread 1 best 12407
+thread 2 best 12407
+thread 3 best 12407
+final cost 12407 time 587.504
