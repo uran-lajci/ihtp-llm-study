@@ -1,0 +1,9 @@
+prepolish 49747
+prepolish 49448
+prepolish 49421
+prepolish 49289
+worker 0 cost 49421 iters 418166784
+worker 1 cost 49289 iters 416817152
+worker 2 cost 49448 iters 416281600
+worker 3 cost 49747 iters 419516416
+best 49289

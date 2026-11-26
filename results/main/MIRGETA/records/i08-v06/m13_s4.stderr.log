@@ -1,0 +1,5 @@
+thread 2: iters 176378880 best 32010 final 32027 (hard 0)
+thread 0: iters 176222208 best 32003 final 32008 (hard 0)
+thread 3: iters 176360448 best 32020 final 32030 (hard 0)
+thread 1: iters 176282624 best 32020 final 32034 (hard 0)
+best cost 32003

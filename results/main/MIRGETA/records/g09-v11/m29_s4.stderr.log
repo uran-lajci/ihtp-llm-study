@@ -1,0 +1,3 @@
+thread 0 iters 442205440 localBest 48872 cur soft 48920 hard 0
+best 48872
+descent: 3 passes, 48872 -> 48778 (hard 0) t=593.5

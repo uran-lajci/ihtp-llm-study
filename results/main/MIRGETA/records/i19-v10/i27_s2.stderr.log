@@ -1,0 +1,5 @@
+thread 0 iters 276133120 best 51649 cur 51649 full 51649 hard 0/0
+thread 1 iters 279163392 best 51640 cur 51640 full 51640 hard 0/0
+thread 2 iters 279334912 best 51650 cur 51650 full 51650 hard 0/0
+thread 3 iters 281202176 best 51673 cur 51685 full 51685 hard 0/0
+final 51640

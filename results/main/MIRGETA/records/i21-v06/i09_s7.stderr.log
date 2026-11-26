@@ -1,0 +1,5 @@
+thread 0 best 6645 recomputed 6645 hard 0 iters 287767552
+thread 1 best 6645 recomputed 6645 hard 0 iters 290520064
+thread 2 best 6666 recomputed 6666 hard 0 iters 286258176
+thread 3 best 6625 recomputed 6625 hard 0 iters 290408448
+best cost 6625 time 594.004

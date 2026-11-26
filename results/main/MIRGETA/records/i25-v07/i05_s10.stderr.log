@@ -1,0 +1,6 @@
+construct: cost 18229 hard 0 t=0.0
+thread 0: iters 430059520 final 12970 best 12968
+thread 1: iters 431605760 final 12967 best 12967
+thread 3: iters 430201856 final 12969 best 12968
+thread 2: iters 431966208 final 12969 best 12968
+best cost 12967

@@ -1,0 +1,17 @@
+[t0] run 0 best 55339 at 158.6
+[t1] run 0 best 55410 at 158.6
+[t2] run 0 best 55278 at 158.6
+[t3] run 0 best 55750 at 158.6
+[t0] run 1 best 55621 at 317.2
+[t1] run 1 best 55115 at 317.2
+[t3] run 1 best 55168 at 317.2
+[t2] run 1 best 56466 at 317.2
+[t0] run 2 best 55544 at 475.8
+[t2] run 2 best 55096 at 475.8
+[t1] run 2 best 55432 at 475.8
+[t3] run 2 best 54980 at 475.8
+[t0] refine best 54891
+[t2] refine best 54845
+[t1] refine best 54851
+[t3] refine best 54671
+best 54671 time 594.7

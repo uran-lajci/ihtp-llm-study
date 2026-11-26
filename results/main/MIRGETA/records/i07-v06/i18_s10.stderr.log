@@ -1,0 +1,5 @@
+thread 1 seed 17920 iters 587728896 best 43782 cur 43804 hard 0
+thread 0 seed 10001 iters 587054080 best 43781 cur 43799 hard 0
+thread 2 seed 25839 iters 586712064 best 43782 cur 43802 hard 0
+thread 3 seed 33758 iters 587352064 best 43780 cur 43800 hard 0
+best 43780

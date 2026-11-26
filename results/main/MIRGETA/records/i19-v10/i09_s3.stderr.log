@@ -1,0 +1,5 @@
+thread 0 iters 324150016 best 6661 cur 6663 full 6663 hard 0/0
+thread 1 iters 330186240 best 6662 cur 6666 full 6666 hard 0/0
+thread 2 iters 325824512 best 6661 cur 6662 full 6662 hard 0/0
+thread 3 iters 326788608 best 6662 cur 6669 full 6669 hard 0/0
+final 6661
