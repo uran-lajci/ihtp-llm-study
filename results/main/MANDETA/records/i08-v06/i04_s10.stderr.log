@@ -1,0 +1,5 @@
+thread 1: iters 285322240 best 1880 final 1892 (hard 0)
+thread 0: iters 285088768 best 1880 final 1889 (hard 0)
+thread 3: iters 287284224 best 1879 final 1883 (hard 0)
+thread 2: iters 284565504 best 1879 final 1884 (hard 0)
+best cost 1879

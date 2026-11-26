@@ -1,0 +1,17 @@
+[t0] run 0 best 75547 at 158.6
+[t1] run 0 best 75353 at 158.6
+[t3] run 0 best 75316 at 158.6
+[t2] run 0 best 74629 at 158.6
+[t1] run 1 best 75014 at 317.2
+[t0] run 1 best 74119 at 317.2
+[t3] run 1 best 75195 at 317.2
+[t2] run 1 best 73893 at 317.2
+[t0] run 2 best 75112 at 475.8
+[t3] run 2 best 74169 at 475.8
+[t1] run 2 best 74094 at 475.8
+[t2] run 2 best 74642 at 475.8
+[t2] refine best 73756
+[t1] refine best 73643
+[t0] refine best 73774
+[t3] refine best 73821
+best 73643 time 594.7

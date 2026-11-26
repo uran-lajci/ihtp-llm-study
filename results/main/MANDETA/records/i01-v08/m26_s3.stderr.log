@@ -1,0 +1,9 @@
+prepolish 72721
+prepolish 72601
+prepolish 72335
+prepolish 72335
+worker 0 cost 72335 iters 329921536
+worker 1 cost 72601 iters 327326720
+worker 2 cost 72721 iters 325931008
+worker 3 cost 72335 iters 328621056
+best 72335

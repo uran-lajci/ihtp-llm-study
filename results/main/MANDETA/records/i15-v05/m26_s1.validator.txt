@@ -1,0 +1,22 @@
+VIOLATIONS: 
+RoomGenderMix.....................0
+PatientRoomCompatibility..........0
+SurgeonOvertime...................0
+OperatingTheaterOvertime..........0
+MandatoryUnscheduledPatients......0
+AdmissionDay......................0
+RoomCapacity......................0
+NursePresence.....................0
+UncoveredRoom.....................0
+Total violations = 0
+
+COSTS (weight X cost): 
+RoomAgeMix...........................377 (  1 X 377)
+RoomSkillLevel......................8290 ( 10 X 829)
+ContinuityOfCare....................4576 (  1 X 4576)
+ExcessiveNurseWorkload..............1320 ( 10 X 132)
+OpenOperatingTheater................2880 ( 30 X  96)
+SurgeonTransfer.....................1220 ( 10 X 122)
+PatientDelay.......................15450 ( 10 X 1545)
+ElectiveUnscheduledPatients........71100 (450 X 158)
+Total cost = 105213

@@ -1,0 +1,17 @@
+[t0] run 0 best 12084 at 158.6
+[t2] run 0 best 12368 at 158.6
+[t1] run 0 best 12287 at 158.6
+[t3] run 0 best 12244 at 158.6
+[t1] run 1 best 12382 at 317.2
+[t0] run 1 best 12294 at 317.2
+[t2] run 1 best 12168 at 317.2
+[t3] run 1 best 12286 at 317.2
+[t1] run 2 best 12364 at 475.8
+[t2] run 2 best 12368 at 475.8
+[t3] run 2 best 12284 at 475.8
+[t0] run 2 best 12190 at 475.8
+[t3] refine best 12084
+[t0] refine best 12084
+[t1] refine best 12084
+[t2] refine best 12084
+best 12084 time 594.7

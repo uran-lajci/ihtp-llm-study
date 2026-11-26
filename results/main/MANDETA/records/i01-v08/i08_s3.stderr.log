@@ -1,0 +1,9 @@
+prepolish 6309
+prepolish 6302
+prepolish 6302
+prepolish 6302
+worker 0 cost 6302 iters 292180992
+worker 1 cost 6302 iters 290400256
+worker 2 cost 6309 iters 291955712
+worker 3 cost 6302 iters 293484544
+best 6302

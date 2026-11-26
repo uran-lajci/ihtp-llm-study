@@ -1,0 +1,5 @@
+[t0] iters=456871168 best=75551
+[t2] iters=457162240 best=75691
+[t1] iters=457439232 best=75691
+[t3] iters=457248000 best=75582
+best=75551 (thread 0) time=582.00

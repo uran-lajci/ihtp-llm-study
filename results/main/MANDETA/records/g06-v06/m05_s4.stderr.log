@@ -1,0 +1,4 @@
+first feasible t=0.00 cost 24742 temp 200.00
+thread 0 iters 363013888 localBest 11964 cur soft 11967 hard 0
+best 11964
+descent: 11964 -> 11964 (passes 1, t=586.5)

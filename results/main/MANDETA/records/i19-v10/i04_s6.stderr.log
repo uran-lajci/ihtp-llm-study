@@ -1,0 +1,5 @@
+thread 0 iters 348664576 best 1928 cur 1932 full 1932 hard 0/0
+thread 1 iters 345744128 best 1933 cur 1945 full 1945 hard 0/0
+thread 2 iters 347348736 best 1922 cur 1934 full 1934 hard 0/0
+thread 3 iters 345901824 best 1919 cur 1919 full 1919 hard 0/0
+final 1919

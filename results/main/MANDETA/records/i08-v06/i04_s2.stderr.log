@@ -1,0 +1,5 @@
+thread 3: iters 287694848 best 1907 final 1916 (hard 0)
+thread 1: iters 287833088 best 1902 final 1908 (hard 0)
+thread 0: iters 287774720 best 1905 final 1916 (hard 0)
+thread 2: iters 287413248 best 1903 final 1912 (hard 0)
+best cost 1902

@@ -1,0 +1,17 @@
+[t0] run 0 best 26368 at 158.6
+[t1] run 0 best 26699 at 158.6
+[t3] run 0 best 26395 at 158.6
+[t2] run 0 best 26312 at 158.6
+[t2] run 1 best 26386 at 317.2
+[t0] run 1 best 26440 at 317.2
+[t3] run 1 best 26394 at 317.2
+[t1] run 1 best 26524 at 317.2
+[t2] run 2 best 26485 at 475.8
+[t3] run 2 best 26247 at 475.8
+[t1] run 2 best 26328 at 475.8
+[t0] run 2 best 26182 at 475.8
+[t1] refine best 26166
+[t2] refine best 26126
+[t3] refine best 26169
+[t0] refine best 26150
+best 26126 time 594.7

@@ -1,0 +1,9 @@
+prepolish 1964
+prepolish 1919
+prepolish 1919
+prepolish 1904
+worker 0 cost 1919 iters 336619520
+worker 1 cost 1964 iters 333416448
+worker 2 cost 1914 iters 332743680
+worker 3 cost 1904 iters 331720704
+best 1904

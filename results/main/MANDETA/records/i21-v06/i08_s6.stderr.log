@@ -1,0 +1,5 @@
+thread 0 best 6378 recomputed 6378 hard 0 iters 264094720
+thread 1 best 6230 recomputed 6230 hard 0 iters 263996416
+thread 2 best 6567 recomputed 6567 hard 0 iters 264596480
+thread 3 best 6373 recomputed 6373 hard 0 iters 265612288
+best cost 6230 time 594.008

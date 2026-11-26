@@ -1,0 +1,17 @@
+[t0] run 0 best 1955 at 158.6
+[t2] run 0 best 1979 at 158.6
+[t1] run 0 best 1962 at 158.6
+[t3] run 0 best 1988 at 158.6
+[t0] run 1 best 1991 at 317.2
+[t1] run 1 best 1926 at 317.2
+[t3] run 1 best 1940 at 317.2
+[t2] run 1 best 1964 at 317.2
+[t1] run 2 best 1947 at 475.8
+[t2] run 2 best 1974 at 475.8
+[t3] run 2 best 1909 at 475.8
+[t0] run 2 best 1950 at 475.8
+[t1] refine best 1909
+[t0] refine best 1909
+[t2] refine best 1905
+[t3] refine best 1904
+best 1904 time 594.7
