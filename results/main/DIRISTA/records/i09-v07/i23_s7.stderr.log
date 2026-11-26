@@ -1,0 +1,9 @@
+phase1 surrogate 34765 real 60811
+phase1 surrogate 34899 real 61449
+after nurse-only 38793
+after nurse-only 38979
+thread 0 best 38615 iters 296842240 final 38636 check 38636
+thread 1 best 38163 iters 102144000 final 38183 check 38183
+thread 2 best 38474 iters 296992256 final 38504 check 38504
+thread 3 best 38383 iters 102998528 final 38401 check 38401
+best 38163

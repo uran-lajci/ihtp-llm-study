@@ -1,0 +1,9 @@
+room 0 ot 0 surg 0 mand 0
+[t0] iters=363669248 cur=10555 (full 10555 h=0/0) best=10555
+room 0 ot 0 surg 0 mand 0
+[t3] iters=362892800 cur=10555 (full 10555 h=0/0) best=10550
+room 0 ot 0 surg 0 mand 0
+[t2] iters=362434816 cur=10625 (full 10625 h=0/0) best=10550
+room 0 ot 0 surg 0 mand 0
+[t1] iters=362904064 cur=10625 (full 10625 h=0/0) best=10555
+best cost 10550

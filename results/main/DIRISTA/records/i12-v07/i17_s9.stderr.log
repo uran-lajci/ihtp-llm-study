@@ -1,0 +1,17 @@
+[t1] run 0 best 42715 at 158.6
+[t0] run 0 best 42445 at 158.6
+[t2] run 0 best 42645 at 158.6
+[t3] run 0 best 42850 at 158.6
+[t0] run 1 best 42275 at 317.2
+[t2] run 1 best 42285 at 317.2
+[t1] run 1 best 42430 at 317.2
+[t3] run 1 best 42780 at 317.2
+[t0] run 2 best 42650 at 475.8
+[t2] run 2 best 42950 at 475.8
+[t1] run 2 best 42700 at 475.8
+[t3] run 2 best 43155 at 475.8
+[t1] refine best 42275
+[t3] refine best 42180
+[t0] refine best 42255
+[t2] refine best 42110
+best 42110 time 594.7

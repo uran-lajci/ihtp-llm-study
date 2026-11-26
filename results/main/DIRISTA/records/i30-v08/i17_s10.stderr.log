@@ -1,0 +1,19 @@
+iters 225652736 cur 42350 best 42210
+iters 207525888 cur 42235 best 42085
+iters 204995584 cur 42570 best 42500
+iters 204845056 cur 42075 best 42010
+seg 1 best 42010
+iters 60538880iters 59754496 cur 41625 best 41625 cur 41600 best 41600
+
+iters 60682240 cur 41540 best 41540
+iters 66838528 cur 41520 best 41510
+seg 2 best 41510
+iters 30283776 cur 41505 best 41505
+iters 33480704 cur 41505 best 41505
+iters 30129152 cur 41505 best 41505
+iters 29847552 cur 41510 best 41510
+thread 0 best 41505
+thread 1 best 41510
+thread 2 best 41505
+thread 3 best 41505
+final cost 41505 time 587.507

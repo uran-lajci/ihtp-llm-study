@@ -1,0 +1,5 @@
+thread 1: iters 512005888 best 21180 cur soft 21185 hard 0
+thread 3: iters 514435328 best 21175 cur soft 21180 hard 0
+thread 2: iters 514903296 best 21180 cur soft 21185 hard 0
+thread 0: iters 514921728 best 21190 cur soft 21190 hard 0
+best 21175

@@ -1,0 +1,5 @@
+thread 3: iters 186165248 best 41230 final 41230 (hard 0)
+thread 1: iters 187617280 best 41230 final 41230 (hard 0)
+thread 2: iters 187092992 best 41230 final 41230 (hard 0)
+thread 0: iters 187451392 best 41220 final 41220 (hard 0)
+best cost 41220
