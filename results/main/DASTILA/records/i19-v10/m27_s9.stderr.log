@@ -1,0 +1,5 @@
+thread 0 iters 302089728 best 27309 cur 27314 full 27314 hard 0/0
+thread 1 iters 298791168 best 27304 cur 27318 full 27318 hard 0/0
+thread 2 iters 299830528 best 27309 cur 27316 full 27316 hard 0/0
+thread 3 iters 299331072 best 27309 cur 27318 full 27318 hard 0/0
+final 27304

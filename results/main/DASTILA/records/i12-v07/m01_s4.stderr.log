@@ -1,0 +1,17 @@
+[t3] run 0 best 3463 at 158.6
+[t1] run 0 best 3437 at 158.6
+[t0] run 0 best 3443 at 158.6
+[t2] run 0 best 3446 at 158.6
+[t1] run 1 best 3448 at 317.2
+[t3] run 1 best 3462 at 317.2
+[t2] run 1 best 3441 at 317.2
+[t0] run 1 best 3404 at 317.2
+[t3] run 2 best 3618 at 475.8
+[t2] run 2 best 3448 at 475.8
+[t1] run 2 best 3483 at 475.8
+[t0] run 2 best 3441 at 475.8
+[t1] refine best 3404
+[t0] refine best 3389
+[t3] refine best 3384
+[t2] refine best 3401
+best 3384 time 594.7

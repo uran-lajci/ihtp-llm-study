@@ -1,0 +1,4 @@
+construction: soft 22189 hard 172000 t=0.03
+thread 0 iters 277129216 localBest 10446 cur soft 10456 hard 0
+polish: 10446 -> 10446 t=587.03
+best 10446
