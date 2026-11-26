@@ -155,7 +155,8 @@ A generalist differs from a specialist in three ways at once: it had four hours 
 | `select`, selection check | done 11–12 November 2026: 1,200 runs, all 40 last commits confirmed as final solvers (`config/solvers_final.csv`); see "Record of the experiment" |
 | Code check of the 40 final solvers | automatic part done 11 November 2026 (`results/main/code_review/`); the review of each solver is to do during `main` |
 | `analyze_main.py` | written 26 November 2026, before the `main` results were merged; tested on made-up data |
-| `main`, merge | `main` finished on all six servers on 25–26 November 2026; disturbed runs were redone on 26 November and the results are pushed (24,000 records). Merge and analysis to do |
+| `main`, merge | done 12–26 November 2026: 24,000 runs, merge check without problems; see "Record of the experiment" |
+| Analysis of Q2–Q6 | done 26 November 2026: `results/main/summary/summary.md`. Figures to do |
 
 ## Record of the experiment
 
@@ -179,6 +180,17 @@ Selection block: 200 runs per server, 1,200 in total, started between 17:57 and 
 - **Feasibility.** 1,193 of the 1,200 runs are feasible. The 7 infeasible runs are specialists on an instance that is not their focus instance: `i05-v05` on i16, i20 and i28; `i21-v06` on i20 and i28; `i02-v07` and `i25-v07` on i28.
 - **Selection.** Every specialist is feasible on its focus instance and every generalist on all 30 public instances. All 40 last commits are the final solvers; no version was passed over.
 - **Disturbed runs.** Three runs, all on LYDRA, had more than 48 seconds of CPU time taken by other processes on their cores: `g08-v08` on i26 (76.2 s), `i23-v05` on i06 (53.1 s) and `i21-v06` on i29 (49.4 s). All three were feasible. On the other five servers the highest value was 40.1 s.
+
+### Main block and merge (12–26 November 2026)
+
+The main block started on the six servers between 18:17 and 18:28 on 12 November 2026 and its last run ended on 25 November. Disturbed runs were redone on 26 November. The merge check (`harness/merge_main.py`, `results/main/check.md`) found no problem.
+
+- **Runs.** 24,000 of 24,000, each instance on its assigned server only, with g++ 11.4.0 and identical binaries on all six servers. No run exceeded the time limit and none was killed; the wall time was 581.0 to 597.8 seconds.
+- **Feasibility.** 23,918 runs are feasible. The 82 infeasible runs come from 11 specialists and fall on four instances: i28 (43), i20 (26), i16 (10) and m16 (3). No generalist run is infeasible.
+- **Disturbed runs.** 26 runs in total (3 in the selection block, 23 in the main block) had more than 48 seconds of CPU time taken by other processes on their cores. They are kept in `results/main/<SERVER>/disturbed/` and were run again; no run in the final table is disturbed.
+- **Threads.** 23,391 runs peaked at 5 solver tasks (the main thread and 4 workers), 600 at 4 and 9 at 6. The 9 are runs of `i11-v09`, `i19-v10` and `i30-v08`, the solvers that stop their four threads and start four new ones several times in a run. The likely cause is that the old threads had not yet disappeared from the count when the new ones started; this was not examined further.
+
+The analysis (`harness/analyze_main.py`) was committed before the merge (commit `cdbc425d`). Its output is in `results/main/summary/`.
 
 ### Deviations
 
