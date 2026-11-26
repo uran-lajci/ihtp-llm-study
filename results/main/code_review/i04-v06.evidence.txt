@@ -1,0 +1,38 @@
+solver: i04-v06  kind: specialist  commit: c3559a6157c5211e008fea6d9036269ed52976aa
+files in the commit: ['main.cpp']
+source: main.cpp, 527 lines, 24058 bytes, sha256 c0ee3e02af0735b5
+includes: ['bits/stdc++.h', 'json.hpp']
+argv uses:
+  505: int main(int argc, char** argv) {
+  507: if (argc < 5) { fprintf(stderr, "usage: %s inst sol time seed\n", argv[0]); return 1; }
+  508: string inF = argv[1], outF = argv[2];
+  509: double tl = atof(argv[3]); uint64_t seed = strtoull(argv[4], 0, 10);
+files and streams:
+  33: ifstream is(fn); json j; is >> j;
+  261: { ofstream os(tmp); os << j.dump(1) << endl; }
+  262: rename(tmp.c_str(), fn.c_str());
+  282: ifstream is(getenv("INIT")); json j; is >> j;
+threads:
+  515: for (int i = 0; i < NT; i++) th.emplace_back(runSA, i, seed * 1000 + i + 1, elapsed(), DEADLINE);
+integer tables with >= 10 entries:
+string literals (unique, excluding JSON keys of the format and messages):
+  instance-id-like: none
+  other: ['.tmp', 'A', 'CL', 'FRESH', 'HW', 'INIT', 'NC', 'PH2', 'PM', 'SHARE', 'T0', 'T1', 'best %lld recomputed %lld\\n', 'json.hpp', 'no feasible solution found\\n', 'thread %d iters %lld best %lld\\n', 'usage: %s inst sol time seed\\n']
+  longest literal: 32 characters
+literals equal to a distinctive instance size:
+equality tests of a size-like quantity with a constant:
+getenv:
+  281: if (getenv("INIT")) {
+  282: ifstream is(getenv("INIT")); json j; is >> j;
+  329: double T0 = getenv("T0") ? atof(getenv("T0")) : 20, T1 = getenv("T1") ? atof(getenv("T1")) : 0.2;
+  334: int NC = getenv("NC") ? atoi(getenv("NC")) : 1;
+  336: if (getenv("CL")) cycleLen = atof(getenv("CL"));
+  339: static bool PH2 = getenv("PH2");
+  349: if (getenv("FRESH")) { buildInitial(s, rng); }
+  350: else if (getenv("SHARE")) { lock_guard<mutex> lk(gmu); if (gHave) { s = gBest; best = gBest; bestCost = gBestCost; } }
+  357: int mv = rng.nextInt(100); static int PM0 = getenv("PM") ? atoi(getenv("PM")) : 40; int PM = PM0;
+  511: if (getenv("HW")) HW = atoll(getenv("HW"));
+process, network, hardware_concurrency, filesystem:
+comparisons of an identifier with an integer constant >= 20 (lines without rng/rand/%):
+runs: 600, feasible 600, wall max 594.2 s, over limit 0, peak solver tasks {'5': 600}, peak memory max 9.9 MB
+distinct feasible costs per instance over the 10 seeds: min 7, median 10, max 10; instances with 1 distinct cost: []

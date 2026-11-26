@@ -1,0 +1,38 @@
+solver: i15-v05  kind: specialist  commit: 965534e754673499b97c3f382c108d519f01dcc1
+files in the commit: ['main.cpp']
+source: main.cpp, 406 lines, 19547 bytes, sha256 0a5fe085f3586a7c
+includes: ['bits/stdc++.h', 'json.hpp']
+argv uses:
+  385: int main(int argc, char** argv) {
+  390: readInst(argv[1]); outFile = argv[2]; double lim = atof(argv[3]); int seed = atoi(argv[4]);
+files and streams:
+  26: ifstream is(fn); json j; is >> j;
+  156: void remove(int p) {
+  228: { ofstream os(tmp); os << j.dump(1); }
+  229: rename(tmp.c_str(), fn.c_str());
+  257: for (int tt = 0; tt < I.T; tt++) { st.insert(p, d, r, tt); ll c = st.cost(); st.remove(p); if (c < bc) { bc = c; btt = tt; } }
+  308: if (!acceptDelta(st.cost() - before)) st.remove(p);
+  312: st.remove(p);
+  323: st.remove(p); st.insert(p, d, r, t);
+  324: if (!acceptDelta(st.cost() - before)) { st.remove(p); st.insert(p, od, orr, ot); }
+  336: st.remove(p); st.remove(q); st.insert(p, npd, npr, npt); st.insert(q, nqd, nqr, nqt);
+  337: if (!acceptDelta(st.cost() - before)) { st.remove(p); st.remove(q); st.insert(p, pd, pr, pt); st.insert(q, qd, qr, qt); }
+threads:
+  394: for (int i = 0; i < NT; i++) th.emplace_back(runSA, seed, i);
+integer tables with >= 10 entries:
+string literals (unique, excluding JSON keys of the format and messages):
+  instance-id-like: none
+  other: ['%d,%d,%d,%d', '.tmp', 'A', 'NT', 'PM', 'SYNC', 'TE', 'TS', 'ZN', 'best %lld\\n', 'json.hpp', 'no feasible solution found\\n', 'usage: ihtp inst sol time seed\\n']
+  longest literal: 57 characters
+literals equal to a distinctive instance size:
+equality tests of a size-like quantity with a constant:
+getenv:
+  35: if (getenv("ZN")) { I.w[0]=I.w[1]=I.w[2]=I.w[3]=0; }
+  265: double Tstart = getenv("TS")?atof(getenv("TS")):30, Tend = getenv("TE")?atof(getenv("TE")):0.5;
+  388: if (getenv("PM")) sscanf(getenv("PM"), "%d,%d,%d,%d", &PM[0], &PM[1], &PM[2], &PM[3]);
+  389: if (getenv("SYNC")) SYNC = atoi(getenv("SYNC"));
+  392: int NT = getenv("NT")?atoi(getenv("NT")):4;
+process, network, hardware_concurrency, filesystem:
+comparisons of an identifier with an integer constant >= 20 (lines without rng/rand/%):
+runs: 600, feasible 592, wall max 581.5 s, over limit 0, peak solver tasks {'5': 600}, peak memory max 10.8 MB
+distinct feasible costs per instance over the 10 seeds: min 5, median 10, max 10; instances with 1 distinct cost: []

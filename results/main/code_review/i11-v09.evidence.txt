@@ -1,0 +1,46 @@
+solver: i11-v09  kind: specialist  commit: 92101436d6c3fd4ca6cd6089a335daddf26d2524
+files in the commit: ['main.cpp']
+source: main.cpp, 350 lines, 21277 bytes, sha256 c7fdaf249f10193a
+includes: ['bits/stdc++.h', 'json.hpp']
+argv uses:
+  310: int main(int argc, char** argv) {
+  313: string inst=argv[1], solf=argv[2]; double tl=atof(argv[3]); uint64_t seed=strtoull(argv[4],0,10);
+files and streams:
+  21: ifstream f(fn); json j; f >> j;
+  117: void remove(int p) {
+  177: st.add(p,o[0],o[1],o[2]); long long c=st.cost()-base; st.remove(p);
+  212: if (dl<=0 || st.rnd01()<exp(-dl/T)) {} else st.remove(p);
+  220: else { if (P.mand) continue; st.remove(p); long long dl=st.cost()-before;
+  223: st.remove(p); st.add(p,d,r,t);
+  225: if (!(dl<=0 || st.rnd01()<exp(-dl/T))) { st.remove(p); st.add(p,od,orr,ot); }
+  235: st.remove(p); st.add(q,d,r,t);
+  237: if (!(dl<=0 || st.rnd01()<exp(-dl/T))) { st.remove(q); st.add(p,pd,pr,pt); }
+  249: st.remove(p); st.add(q1,d1,r1,t1); st.add(q2,d2,r2,t2);
+  251: if (!(dl<=0 || st.rnd01()<exp(-dl/T))) { st.remove(q2); st.remove(q1); st.add(p,pd,pr,pt); }
+  257: st.remove(p); st.remove(q); st.add(p,pd,qr,pt); st.add(q,qd,pr,qt); }
+  259: st.remove(p); st.remove(q); st.add(p,qd,pr,qt); st.add(q,pd,qr,pt); }
+  261: if (!(dl<=0 || st.rnd01()<exp(-dl/T))) { st.remove(p); st.remove(q); st.add(p,pd,pr,pt); st.add(q,qd,qr,qt); }
+  307: ofstream f(fn); f << out.dump(1) << endl;
+threads:
+  325: for (int i=0;i<nth;i++) th.emplace_back([&,i,c](){
+integer tables with >= 10 entries:
+string literals (unique, excluding JSON keys of the format and messages):
+  instance-id-like: none
+  other: [' ', ' hard ', ' t=', '/', ':', 'A', 'ADAPT', 'F0', 'NCYC', 'RL', 'T0', 'T1', 'TR', 'W8', 'cycle ', 'final soft ', 'json.hpp', 'usage: ihtp inst sol time seed\\n']
+  longest literal: 32 characters
+literals equal to a distinctive instance size:
+  205: 45 = i02.people,i03.patients: if (mv<45 && !movable.empty()) {
+  227: 52 = i19.nurses: } else if (mv<52 && !optUns.empty()) { // swap scheduled <-> unscheduled optional of same surgeon
+equality tests of a size-like quantity with a constant:
+getenv:
+  191: double T1=getenv("T1")?atof(getenv("T1")):0.5; double start=elapsed(t0); double dur=max(0.01, tlimit-start);
+  314: readInstance(inst); if(getenv("W8")) W8=atoi(getenv("W8")); if(getenv("ADAPT")) ADAPT=atoi(getenv("ADAPT"));
+  318: double T0=getenv("T0")?atof(getenv("T0")):200, TR=getenv("TR")?atof(getenv("TR")):20;
+  319: int ncyc=getenv("NCYC")?atoi(getenv("NCYC")):3;
+  322: double F0=getenv("F0")?atof(getenv("F0")):0.85; double frac = ncyc==1?1.0:(F0 + (1-F0)*c/(ncyc-1)); double cend = tstart + (tlimit-tstart)*frac;
+  328: double L = getenv("RL")?atof(getenv("RL")):max(15.0, NPat*(D/14.0)*0.4);
+process, network, hardware_concurrency, filesystem:
+comparisons of an identifier with an integer constant >= 20 (lines without rng/rand/%):
+  176: for (auto& o: opts) { if (++tries>300) break;
+runs: 600, feasible 600, wall max 582.0 s, over limit 0, peak solver tasks {'5': 596, '6': 4}, peak memory max 8.7 MB
+distinct feasible costs per instance over the 10 seeds: min 7, median 10, max 10; instances with 1 distinct cost: []

@@ -1,0 +1,65 @@
+solver: i19-v10  kind: specialist  commit: a48a6bb40601618aa095fb0996d4c323d7f7d1f6
+files in the commit: ['main.cpp']
+source: main.cpp, 571 lines, 27174 bytes, sha256 0819f5c879ba59a6
+includes: ['bits/stdc++.h', 'json.hpp']
+argv uses:
+  514: int main(int argc, char** argv) {
+  517: readInst(argv[1]);
+  518: TLIM = atof(argv[3]); uint64_t seed = strtoull(argv[4], 0, 10);
+  568: writeSol(sv[bi].best, argv[2]);
+files and streams:
+  29: ifstream is(fn);
+  180: double remove(int p) {
+  299: double dl = st.remove(p) + st.insert(p, od, r, ot);
+  300: if (dl < -1e-9 && st.hard == 0) imp = true; else { st.remove(p); st.insert(p, od, cr, ot); }
+  331: double dl = st.insert(p, d, r, tb); st.remove(p);
+  417: if (dl > 0 && st.rnd01() >= exp(-dl / T)) { if (rep) unrepair(p, r); st.remove(p); }
+  422: double dl = st.remove(p);
+  426: double dl = st.remove(p) + st.insert(p, od, r, ot);
+  428: if (dl > 0 && st.rnd01() >= exp(-dl / T)) { if (rep) unrepair(p, r); st.remove(p); st.insert(p, od, orr, ot); }
+  431: double dl = st.remove(p) + st.insert(p, od, orr, t);
+  432: if (dl > 0 && st.rnd01() >= exp(-dl / T)) { st.remove(p); st.insert(p, od, orr, ot); }
+  436: double dl = st.remove(p) + st.insert(p, d, orr, t);
+  438: if (dl > 0 && st.rnd01() >= exp(-dl / T)) { if (rep) unrepair(p, orr); st.remove(p); st.insert(p, od, orr, ot); }
+  444: double dl = st.remove(p) + st.insert(p, d, r, t);
+  446: if (dl > 0 && st.rnd01() >= exp(-dl / T)) { if (rep) unrepair(p, r); st.remove(p); st.insert(p, od, orr, ot); }
+  460: double dl = st.remove(p) + st.remove(q) + st.insert(p, od, qr, ot) + st.insert(q, qd, orr, qt);
+  461: if (dl > 0 && st.rnd01() >= exp(-dl / T)) { st.remove(p); st.remove(q); st.insert(p, od, orr, ot); st.insert(q, qd, qr, qt); }
+  472: double dl = st.remove(p); dl += st.insert(q, nd, orr, st.rnd(2) ? ot : pickOT(q, nd));
+  473: if (dl > 0 && st.rnd01() >= exp(-dl / T)) { st.remove(q); st.insert(p, od, orr, ot); }
+  481: double dl = st.remove(p) + st.remove(q) + st.insert(p, qd, npr, qt) + st.insert(q, od, nqr, ot);
+  482: if (dl > 0 && st.rnd01() >= exp(-dl / T)) { st.remove(p); st.remove(q); st.insert(p, od, orr, ot); st.insert(q, qd, qr, qt); }
+  511: ofstream os(fn); os << out.dump(1) << endl;
+threads:
+  534: for (int i = 0; i < NT; i++) th.emplace_back([&, i]() {
+  545: for (int i = 0; i < NT; i++) th.emplace_back([&, i]() { sv[i].run(pe, gs, gd, ts, te); });
+  557: for (int i = 0; i < NT; i++) th.emplace_back([&, i]() { sv[i].polish(); });
+integer tables with >= 10 entries:
+string literals (unique, excluding JSON keys of the format and messages):
+  instance-id-like: none
+  other: [' best ', ' cur ', ' full ', ' hard ', ' iters ', ' t=', '/', 'A', 'HWMAX', 'HWMIN', 'NR', 'NT', 'PH', 'REP', 'REPALL', 'SK', 'TE', 'TS', 'VERB', 'WCAP', 'WMIN', '\\n', 'final ', 'json.hpp', 'phase ', 'thread ', 'usage: ihtp inst sol time seed\\n']
+  longest literal: 32 characters
+literals equal to a distinctive instance size:
+equality tests of a size-like quantity with a constant:
+getenv:
+  520: int NT = getenv("NT") ? atoi(getenv("NT")) : 4;
+  522: double ts = getenv("TS") ? atof(getenv("TS")) : 30.0, te = getenv("TE") ? atof(getenv("TE")) : 0.5;
+  523: if (getenv("NR")) NRATIO = atoi(getenv("NR"));
+  524: if (getenv("REP")) REP = atoi(getenv("REP"));
+  525: if (getenv("HWMIN")) HWMIN = atof(getenv("HWMIN"));
+  526: if (getenv("WCAP")) WH_CAP = WH_GEN = atoi(getenv("WCAP"));
+  527: if (getenv("WMIN")) WH_MIN = atoi(getenv("WMIN"));
+  528: if (getenv("HWMAX")) HWMAX = atof(getenv("HWMAX"));
+  529: if (getenv("REPALL")) REPALL = atoi(getenv("REPALL"));
+  530: if (getenv("SK")) SKIPE = atoi(getenv("SK"));
+  531: int PH = getenv("PH") ? atoi(getenv("PH")) : 20;
+  551: if (getenv("VERB")) cerr << "phase " << ph << " t=" << elapsed() << " cur " << sv[b].st.cost << " hard " << sv[b].st.hard << "\n";
+process, network, hardware_concurrency, filesystem:
+comparisons of an identifier with an integer constant >= 20 (lines without rng/rand/%):
+  424: } else if (typ < 25) {
+  429: } else if (typ < 40) {
+  433: } else if (typ < 60) {
+  439: } else if (typ < 75) {
+  447: } else if (typ < 90) {
+runs: 600, feasible 600, wall max 581.4 s, over limit 0, peak solver tasks {'5': 597, '6': 3}, peak memory max 7.4 MB
+distinct feasible costs per instance over the 10 seeds: min 8, median 10, max 10; instances with 1 distinct cost: []

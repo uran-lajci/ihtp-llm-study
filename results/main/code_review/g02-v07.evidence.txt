@@ -1,0 +1,51 @@
+solver: g02-v07  kind: generalist  commit: 89e7f9a493af35ee88cb21f041b9105a4761778d
+files in the commit: ['.gitignore', 'README.md', 'main.cpp']
+source: main.cpp, 702 lines, 31358 bytes, sha256 bee22d1910a2ca2a
+includes: ['bits/stdc++.h', 'json.hpp']
+argv uses:
+  688: int main(int argc, char** argv) {
+  691: string inst = argv[1], sol = argv[2]; double tl = atof(argv[3]); uint64_t seed = atoll(argv[4]);
+files and streams:
+  28: ifstream is(fn); json j; is >> j;
+  172: void remove(int p) {
+  226: for (int p = 0; p < I.P; p++) if (adm[p] >= 0) remove(p);
+  258: ofstream os(fn); os << j.dump(1) << endl;
+  288: st.insert(p, d, compRooms[p][0], t); long long c = st.obj(); st.remove(p);
+  292: st.insert(p, d, r, tb); long long c = st.obj() * 4 + rnd(4); st.remove(p);
+  327: if (st.adm[p] >= 0) st.remove(p);
+  359: if (a0 >= 0) st.remove(p);
+  453: st.remove(p);
+  455: for (int t = 0; t < T; t++) { st.insert(p, d, r0, t); long long c = st.obj(); st.remove(p); if (c < tc) { tc = c; tb = t; } }
+  459: st.insert(p, d, r, tb); long long c = st.obj() * 2 + rnd(2); st.remove(p);
+  621: if (st.adm[u.p] >= 0) st.remove(u.p);
+  658: if (a0 >= 0) st.remove(p);
+  667: for (int t = 0; t < T; t++) { st.insert(p, d, rr, t); if (st.hard == 0 || true) { long long c = st.obj(); if (c < tc) { tc = c; tb = t; } } st.remove(
+  672: st.remove(p);
+threads:
+  696: for (int i = 0; i < nth; i++) th.emplace_back(worker, i, seed, tlim);
+integer tables with >= 10 entries:
+string literals (unique, excluding JSON keys of the format and messages):
+  instance-id-like: none
+  other: ['A', 'A0', 'A1', 'ADAPT', 'GAM', 'KG', 'MVR', 'NF', 'NOCONS', 'NOPOLISH', 'NTH', 'PBEST', 'PBN', 'TE', 'TS', 'VERB', 'best %lld\\n', 'json.hpp', 'polish: %lld -> %lld t=%.2f\\n', 'usage: ihtp inst sol time seed\\n']
+  longest literal: 61 characters
+literals equal to a distinctive instance size:
+equality tests of a size-like quantity with a constant:
+getenv:
+  271: if (getenv("TS")) Tstart = atof(getenv("TS"));
+  272: if (getenv("TE")) Tend = atof(getenv("TE"));
+  274: if (!getenv("NOCONS")) {
+  306: bool adapt = getenv("ADAPT") ? atoi(getenv("ADAPT")) : 0;
+  307: double A0 = getenv("A0") ? atof(getenv("A0")) : 0.35, A1 = getenv("A1") ? atof(getenv("A1")) : 0.001;
+  308: double GAM = getenv("GAM") ? atof(getenv("GAM")) : 1.3, KG = getenv("KG") ? atof(getenv("KG")) : 0.02;
+  309: bool verb = getenv("VERB"); double nextPrint = 0;
+  311: int MVR = getenv("MVR") ? atoi(getenv("MVR")) : 100;
+  312: double NF = getenv("NF") ? atof(getenv("NF")) : 1.0;
+  313: double PBEST = getenv("PBEST") ? atof(getenv("PBEST")) : 0.0, PBN = getenv("PBN") ? atof(getenv("PBN")) : 0.0;
+  694: int nth = getenv("NTH")?atoi(getenv("NTH")):4;
+  698: if (!getenv("NOPOLISH")) polish(max(tlim, tl - 0.5 - 0.01 * tl), seed);
+process, network, hardware_concurrency, filesystem:
+comparisons of an identifier with an integer constant >= 20 (lines without rng/rand/%):
+  432: if (emaPos > 50) {
+  642: for (int pass = 0; pass < 20; pass++) {
+runs: 600, feasible 600, wall max 589.6 s, over limit 0, peak solver tasks {'5': 600}, peak memory max 8.6 MB
+distinct feasible costs per instance over the 10 seeds: min 5, median 10, max 10; instances with 1 distinct cost: []

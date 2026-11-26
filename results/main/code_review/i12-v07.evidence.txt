@@ -1,0 +1,37 @@
+solver: i12-v07  kind: specialist  commit: 294d1955e8823bb00534af8a088a9d392f5407ae
+files in the commit: ['main.cpp']
+source: main.cpp, 530 lines, 23282 bytes, sha256 6c5bca61c8c20d30
+includes: ['barrier', 'bits/stdc++.h', 'json.hpp']
+argv uses:
+  514: int main(int argc, char** argv) {
+  516: if (argc < 5) { fprintf(stderr, "usage: %s inst sol time seed\n", argv[0]); return 1; }
+  517: Inst I; I.load(argv[1]);
+  518: double tl = atof(argv[3]); uint64_t seed = atoll(argv[4]);
+  527: writeSol(I, gbest, argv[2]);
+files and streams:
+  28: ifstream is(fn); json j; is >> j;
+  302: ofstream os(fn); os << j.dump(1) << endl;
+threads:
+  525: for (int t = 0; t < NT; t++) th.emplace_back([&, t] { ws[t]->go(t, bar, mtx, gbest); });
+integer tables with >= 10 entries:
+string literals (unique, excluding JSON keys of the format and messages):
+  instance-id-like: none
+  other: ['A', 'COST MISMATCH %lld vs %lld\\n', 'LOCALD', 'NC', 'NT', 'PNF', 'PPF', 'RF', 'RH', 'T0', 'T1', '[t%d] refine best %lld\\n', '[t%d] run %d best %lld at %.1f\\n', 'best %lld time %.1f\\n', 'json.hpp', 'usage: %s inst sol time seed\\n']
+  longest literal: 32 characters
+literals equal to a distinctive instance size:
+  375: 52 = i19.nurses: int mv = rng(100); if (mv >= 11 && mv < 48 && rng.uni() < PNF) mv = 48 + rng(52); if (mv >= 48 && rng.uni() < 
+  375: 37 = i02.patients,i17.nurses: int mv = rng(100); if (mv >= 11 && mv < 48 && rng.uni() < PNF) mv = 48 + rng(52); if (mv >= 48 && rng.uni() < 
+  427: 45 = i02.people,i03.patients: } else if (mv < 45) {
+equality tests of a size-like quantity with a constant:
+getenv:
+  310: double T0 = getenv("T0") ? atof(getenv("T0")) : 60;
+  323: if (st.cost < LLONG_MAX) run(tEnd, &st, getenv("RF") ? atof(getenv("RF")) : 5.0);
+  351: double T1 = getenv("T1") ? atof(getenv("T1")) : 0.3;
+  354: int NC = getenv("NC") ? atoi(getenv("NC")) : 1, curCyc = 0;
+  355: double RH = getenv("RH") ? atof(getenv("RH")) : 0.3;
+  357: double PPF = getenv("PPF") ? atof(getenv("PPF")) : 0.0; vector<int> mlist; int LOCALD = getenv("LOCALD") ? atoi(getenv("LOCALD")) : 1; double PNF = getenv("PNF") ? atof(g
+  520: int NT = getenv("NT") ? atoi(getenv("NT")) : 4;
+process, network, hardware_concurrency, filesystem:
+comparisons of an identifier with an integer constant >= 20 (lines without rng/rand/%):
+runs: 600, feasible 597, wall max 594.8 s, over limit 0, peak solver tasks {'5': 600}, peak memory max 8.2 MB
+distinct feasible costs per instance over the 10 seeds: min 7, median 10, max 10; instances with 1 distinct cost: []

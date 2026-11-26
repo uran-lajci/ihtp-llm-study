@@ -1,0 +1,47 @@
+solver: g10-v11  kind: generalist  commit: 46e483c751bdad9ffd5fdb9e8b3797bb5fdf107e
+files in the commit: ['.gitignore', 'README.md', 'main.cpp']
+source: main.cpp, 804 lines, 35816 bytes, sha256 3f82bf4ebf5d516b
+includes: ['bits/stdc++.h', 'json.hpp']
+argv uses:
+  788: int main(int argc, char** argv) {
+  791: string inst = argv[1], sol = argv[2]; double tl = atof(argv[3]); uint64_t seed = atoll(argv[4]);
+files and streams:
+  27: ifstream is(fn); json j; is >> j;
+  210: void remove(int p) {
+  278: for (int p = 0; p < I.P; p++) if (adm[p] >= 0) remove(p);
+  309: ofstream os(fn); os << j.dump(1) << endl;
+  353: if (st.adm[p] >= 0) st.remove(p);
+  374: if (st.adm[u.p] >= 0) st.remove(u.p);
+  420: if (a0 >= 0) st.remove(p);
+  496: st.remove(q);
+  728: if (st.adm[u.p] >= 0) st.remove(u.p);
+  763: if (a0 >= 0) st.remove(p);
+  773: st.remove(p);
+threads:
+  798: for (int i = 0; i < nth; i++) th.emplace_back(worker, i, seed, tlim);
+integer tables with >= 10 entries:
+string literals (unique, excluding JSON keys of the format and messages):
+  instance-id-like: none
+  other: ['A', 'NOFILT', 'NTH', 'PORT', 'RR', 'RRK', 'STATS', 'SYNCEPS', 'SYNCP', 'TE', 'TS', 'W0', 'W1', 'W2', 'W3', 'W4', 'W5', 'best %lld\\n', 'cls %d eval %lld imp %lld zero %lld\\n', 'descent %lld -> %lld\\n', 'json.hpp', 'usage: ihtp inst sol time seed\\n']
+  longest literal: 61 characters
+literals equal to a distinctive instance size:
+  97: 27 = i15.occupants: void seed(uint64_t v) { for (int i = 0; i < 4; i++) { v += 0x9e3779b97f4a7c15ULL; uint64_t z = v; z = (z ^ (z 
+  97: 31 = i01.people,i21.occupants: void seed(uint64_t v) { for (int i = 0; i < 4; i++) { v += 0x9e3779b97f4a7c15ULL; uint64_t z = v; z = (z ^ (z 
+  100: 45 = i02.people,i03.patients: s[2] ^= s[0]; s[3] ^= s[1]; s[1] ^= s[2]; s[0] ^= s[3]; s[2] ^= t; s[3] = rotl(s[3], 45);
+  335: 28 = i01.patients,i29.rooms: int cum[6]; { int w[6] = {envi("W0", 15), envi("W1", 2), envi("W2", 5), envi("W3", 28), envi("W4", 10), envi("
+  404: 63 = i04.people: int sc = (st.surOt[(u * D + d) * T + t] > 0 ? 4 : 0) + (st.otCnt[key] > 0 ? 2 : 0) + (int)((bits >> (t & 63)) 
+equality tests of a size-like quantity with a constant:
+getenv:
+  322: double Tstart = getenv("TS")?atof(getenv("TS")):200, Tend = getenv("TE")?atof(getenv("TE")):0.5;
+  323: if (getenv("PORT") && atoi(getenv("PORT"))) {
+  331: bool filterMode = false, useFilter = getenv("NOFILT") ? false : true;
+  333: auto envi = [](const char* k, int dflt) { return getenv(k) ? atoi(getenv(k)) : dflt; };
+  338: if (getenv("SYNCP")) { syncPts.clear(); string sp = getenv("SYNCP"); stringstream ss(sp); string x; while (getline(ss, x, ',')) syncPts.push_back(atof(x.c_str())); }
+  340: double syncEps = getenv("SYNCEPS") ? atof(getenv("SYNCEPS")) : 0.0;
+  733: if (tid == 0 && getenv("STATS")) for (int c = 0; c < 7; c++) fprintf(stderr, "cls %d eval %lld imp %lld zero %lld\n", c, statE[c], statI[c], statZ[c]);
+  796: int nth = getenv("NTH")?atoi(getenv("NTH")):4;
+process, network, hardware_concurrency, filesystem:
+comparisons of an identifier with an integer constant >= 20 (lines without rng/rand/%):
+  746: for (int pass = 0; pass < 20; pass++) {
+runs: 600, feasible 600, wall max 588.1 s, over limit 0, peak solver tasks {'5': 600}, peak memory max 8.5 MB
+distinct feasible costs per instance over the 10 seeds: min 4, median 10, max 10; instances with 1 distinct cost: []

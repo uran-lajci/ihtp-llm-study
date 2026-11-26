@@ -1,0 +1,35 @@
+solver: i30-v08  kind: specialist  commit: 5c634dba1d2744bf73f95a3d32cbb8596dfbb872
+files in the commit: ['main.cpp']
+source: main.cpp, 457 lines, 19806 bytes, sha256 d5dd31bf784367ef
+includes: ['bits/stdc++.h', 'json.hpp']
+argv uses:
+  412: int main(int argc, char** argv) {
+  415: string inF = argv[1], outF = argv[2]; double tl = atof(argv[3]); uint64_t seed = atoll(argv[4]);
+  418: int NT = 4; if (argc > 7) PP = atoi(argv[7]); if (argc > 9) ADAPT = atoi(argv[9]);
+  419: double TS = argc > 5 ? atof(argv[5]) : 80.0, TE = argc > 6 ? atof(argv[6]) : 0.4;
+  422: if (argc > 8 && atof(argv[8]) >= 1.0) fr = {0.0, 1.0};
+files and streams:
+  28: ifstream f(fn); json j; f >> j;
+  250: ofstream f(fn); f << out.dump(1) << endl;
+threads:
+  436: for (int k = 0; k < NT; k++) th.emplace_back([&, k, seg]() {
+integer tables with >= 10 entries:
+string literals (unique, excluding JSON keys of the format and messages):
+  instance-id-like: none
+  other: [' best ', ' cur ', ' full=', ' inc=', ' time ', 'A', 'COST MISMATCH thread ', 'final cost ', 'iters ', 'json.hpp', 'seg ', 'thread ', 'usage: ihtp inst sol time seed\\n']
+  longest literal: 32 characters
+literals equal to a distinctive instance size:
+equality tests of a size-like quantity with a constant:
+getenv:
+process, network, hardware_concurrency, filesystem:
+comparisons of an identifier with an integer constant >= 20 (lines without rng/rand/%):
+  339: if (k < 25) movePat(p, st.adm[p], rr(), st.ot[p]);
+  340: else if (k < 50) {
+  345: } else if (k < 60) {
+  349: else if (k < 77) { if (I.mand[p]) continue; movePat(p, -1, -1, -1); }
+  354: if (k < 90) {
+  373: else if (k < 50) {
+  383: } else if (k < 70) {
+  393: if (k >= 85) chNurse(r, s, n);
+runs: 600, feasible 600, wall max 587.6 s, over limit 0, peak solver tasks {'5': 598, '6': 2}, peak memory max 8.3 MB
+distinct feasible costs per instance over the 10 seeds: min 7, median 10, max 10; instances with 1 distinct cost: []

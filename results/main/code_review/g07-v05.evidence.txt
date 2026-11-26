@@ -1,0 +1,44 @@
+solver: g07-v05  kind: generalist  commit: 39467a3fdd77531cd143cda063bdbd278de5c3fb
+files in the commit: ['.gitignore', 'main.cpp']
+source: main.cpp, 664 lines, 30005 bytes, sha256 6feacf3667254fbd
+includes: ['bits/stdc++.h', 'json.hpp']
+argv uses:
+  638: int main(int argc, char** argv) {
+  641: string inst = argv[1], sol = argv[2]; double tl = atof(argv[3]); uint64_t seed = atoll(argv[4]);
+files and streams:
+  38: ifstream is(fn); json j; is >> j;
+  179: void remove(int p) {
+  232: for (int p = 0; p < I.P; p++) if (adm[p] >= 0) remove(p);
+  264: { ofstream os(tmp); os << j.dump(1) << endl; }
+  265: if (rename(tmp.c_str(), fn.c_str()) != 0) { ofstream os(fn); os << j.dump(1) << endl; }
+  311: if (st.adm[p] >= 0) st.remove(p);
+  358: if (a0 >= 0) st.remove(p);
+  587: if (st.adm[u.p] >= 0) st.remove(u.p);
+  614: if (a0 >= 0) st.remove(p);
+  624: st.remove(p);
+threads:
+  646: for (int i = 0; i < nth; i++) th.emplace_back(worker, i, seed, tlim);
+integer tables with >= 10 entries:
+string literals (unique, excluding JSON keys of the format and messages):
+  instance-id-like: none
+  other: ['%lf,%lf,%lf,%lf', '.tmp', 'A', 'FEAS', 'HWA', 'HWMIN', 'MVR', 'NTH', 'PME', 'PMS', 'SOT', 'TE', 'TFEAS', 'TOFF', 'TS', 'best %lld\\n', 'json.hpp', 'polish: %lld -> %lld (%d passes)\\n', 'polish: mismatch %lld %lld\\n', 'usage: ihtp inst sol time seed\\n']
+  longest literal: 61 characters
+literals equal to a distinctive instance size:
+equality tests of a size-like quantity with a constant:
+getenv:
+  278: double Tstart = getenv("TS")?atof(getenv("TS")):200, Tend = getenv("TE")?atof(getenv("TE")):0.5;
+  282: if (getenv("PMS")) sscanf(getenv("PMS"), "%lf,%lf,%lf,%lf", &ms[0], &ms[1], &ms[2], &ms[3]);
+  283: if (getenv("PME")) sscanf(getenv("PME"), "%lf,%lf,%lf,%lf", &me[0], &me[1], &me[2], &me[3]);
+  284: int tk = (tid + (getenv("TOFF") ? atoi(getenv("TOFF")) : 0)) % 4;
+  291: int MVR = getenv("MVR") ? atoi(getenv("MVR")) : 100;
+  292: int FEAS = getenv("FEAS") ? atoi(getenv("FEAS")) : 1;
+  293: double TFEAS = getenv("TFEAS") ? atof(getenv("TFEAS")) : 200, schedStart = start;
+  294: double SOT = getenv("SOT") ? atof(getenv("SOT")) : 0.0;
+  295: int HWA = getenv("HWA") ? atoi(getenv("HWA")) : 0;
+  296: long long HWMIN = getenv("HWMIN") ? atoll(getenv("HWMIN")) : 1000, HWMAX = 100000;
+  644: int nth = getenv("NTH")?atoi(getenv("NTH")):4;
+process, network, hardware_concurrency, filesystem:
+comparisons of an identifier with an integer constant >= 20 (lines without rng/rand/%):
+  602: while (imp && elapsed() < tmax && pass < 20) {
+runs: 600, feasible 600, wall max 594.7 s, over limit 0, peak solver tasks {'5': 600}, peak memory max 8.5 MB
+distinct feasible costs per instance over the 10 seeds: min 4, median 10, max 10; instances with 1 distinct cost: []

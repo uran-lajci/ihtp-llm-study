@@ -1,0 +1,27 @@
+solver: i18-v09  kind: specialist  commit: a839f192c6c7ae197a0a4d1573b12987fbf01462
+files in the commit: ['main.cpp']
+source: main.cpp, 618 lines, 28457 bytes, sha256 4c1d6aa6dbd4c9e7
+includes: ['barrier', 'bits/stdc++.h', 'json.hpp']
+argv uses:
+  600: int main(int argc, char** argv) {
+  603: string inst = argv[1], out = argv[2];
+  604: double tl = atof(argv[3]); uint64_t seed = strtoull(argv[4], 0, 10);
+files and streams:
+  26: ifstream is(f); json j; is >> j;
+  597: ofstream os(f); os << j.dump(1) << endl;
+threads:
+  611: for (int i = 0; i < NT; i++) th.emplace_back(runSA, i, seed * 1000003ULL + i * 7919ULL + 1, tlim, elapsed(), ref(res[i]));
+integer tables with >= 10 entries:
+string literals (unique, excluding JSON keys of the format and messages):
+  instance-id-like: none
+  other: [' cost ', ' iters ', ' time ', 'A', 'PD', 'PE', 'PE2', 'TE', 'TS', '\\n', 'best ', 'json.hpp', 'thread ']
+  longest literal: 47 characters
+literals equal to a distinctive instance size:
+equality tests of a size-like quantity with a constant:
+getenv:
+  301: double Tstart = getenv("TS") ? atof(getenv("TS")) : 500.0, Tend = getenv("TE") ? atof(getenv("TE")) : 0.2;
+  305: const int pDaySwap = getenv("PD")?atoi(getenv("PD")):20, pEject = getenv("PE")?atoi(getenv("PE")):20, pEject2 = getenv("PE2")?atoi(getenv("PE2")):25, pRoomSwap = 8;
+process, network, hardware_concurrency, filesystem:
+comparisons of an identifier with an integer constant >= 20 (lines without rng/rand/%):
+runs: 600, feasible 600, wall max 581.1 s, over limit 0, peak solver tasks {'5': 600}, peak memory max 8.0 MB
+distinct feasible costs per instance over the 10 seeds: min 6, median 10, max 10; instances with 1 distinct cost: []

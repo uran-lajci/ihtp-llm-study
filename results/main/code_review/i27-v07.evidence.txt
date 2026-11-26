@@ -1,0 +1,32 @@
+solver: i27-v07  kind: specialist  commit: 0ec9a72493881436276d5cde38196c002457df3d
+files in the commit: ['main.cpp']
+source: main.cpp, 431 lines, 22851 bytes, sha256 aba4c39b08c3bf62
+includes: ['bits/stdc++.h', 'json.hpp']
+argv uses:
+  404: int main(int argc, char** argv) {
+  406: if (argc < 5) { fprintf(stderr, "usage: %s inst sol time seed\n", argv[0]); return 1; }
+  407: string instF = argv[1], solF = argv[2]; double tl = atof(argv[3]); uint64_t seed = strtoull(argv[4], 0, 10);
+files and streams:
+  25: ifstream f(fn); json j; f >> j;
+  400: { ofstream f(tmp); f << out.dump(1); }
+  401: rename(tmp.c_str(), fn.c_str());
+threads:
+  421: for (int i = 0; i < NT; i++) th.emplace_back([&, i]() { sv[i]->initial(); sv[i]->run(tEnd, T0, T1); });
+integer tables with >= 10 entries:
+string literals (unique, excluding JSON keys of the format and messages):
+  instance-id-like: none
+  other: ['.tmp', 'A', 'HW', 'NT', 'PM', 'SYNC', 'T0', 'T1', 'json.hpp', 'time %.1f best %lld\\n', 'usage: %s inst sol time seed\\n']
+  longest literal: 42 characters
+literals equal to a distinctive instance size:
+  71: 65 = i24.nurses: static int PM = 65;
+equality tests of a size-like quantity with a constant:
+getenv:
+  410: if (getenv("HW")) HW = atoll(getenv("HW"));
+  411: if (getenv("PM")) PM = atoi(getenv("PM"));
+  412: int NT = getenv("NT") ? atoi(getenv("NT")) : 4;
+  413: double T0 = getenv("T0") ? atof(getenv("T0")) : 100.0, T1 = getenv("T1") ? atof(getenv("T1")) : 0.3;
+  417: bool doSync = getenv("SYNC") ? atoi(getenv("SYNC")) : 1;
+process, network, hardware_concurrency, filesystem:
+comparisons of an identifier with an integer constant >= 20 (lines without rng/rand/%):
+runs: 600, feasible 600, wall max 581.0 s, over limit 0, peak solver tasks {'5': 600}, peak memory max 7.7 MB
+distinct feasible costs per instance over the 10 seeds: min 7, median 10, max 10; instances with 1 distinct cost: []

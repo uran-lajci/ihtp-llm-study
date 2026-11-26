@@ -1,0 +1,32 @@
+solver: i10-v05  kind: specialist  commit: 8abdeb33181bd22372bc01ba6a0f94d81f0365ad
+files in the commit: ['main.cpp']
+source: main.cpp, 271 lines, 18698 bytes, sha256 677163a0761a65ba
+includes: ['bits/stdc++.h', 'json.hpp']
+argv uses:
+  247: int main(int argc,char**argv){
+  250: string inst=argv[1], out=argv[2]; tlim=atof(argv[3]); uint64_t seed=atoll(argv[4]);
+files and streams:
+  17: ifstream f(fn); json j; f>>j;
+  146: ofstream f(fn); f<<j.dump(1)<<endl;
+threads:
+  263: for(int k=0;k<nth;k++) th.emplace_back(runSA,k,seed*1000+k+1+round*77,eEnd,ref(res[k]),sp,T0r);
+integer tables with >= 10 entries:
+string literals (unique, excluding JSON keys of the format and messages):
+  instance-id-like: none
+  other: [' ', ' best ', ' hard ', ' iters ', ' recheck soft ', ' t=', ':', 'A', 'HWC', 'HWM', 'NONURSE', 'NR', 'PH1', 'R1', 'T0', 'T0B', 'T0R', 'T1', 'VERB', '\\n', 'best ', 'json.hpp', 'no feasible\\n', 'round ', 'thread ', 'usage: ihtp inst sol time seed\\n']
+  longest literal: 32 characters
+literals equal to a distinctive instance size:
+  182: 45 = i02.people,i03.patients: if(mv<45){ // patient move
+  203: 52 = i19.nurses: } else if(mv<52){ // replace scheduled i with unscheduled j
+equality tests of a size-like quantity with a constant:
+getenv:
+  33: if(getenv("NONURSE")){ wSkill=0; wCont=0; wExc=0; }
+  158: double T0=getenv("T0")?atof(getenv("T0")):200, T1=getenv("T1")?atof(getenv("T1")):0.5;
+  160: double ph1=getenv("PH1")?atof(getenv("PH1")):0.0; double T0b=getenv("T0B")?atof(getenv("T0B")):50;
+  252: if(getenv("HWM")) HWm=atoll(getenv("HWM")); if(getenv("HWC")) HWc=atoll(getenv("HWC"));
+  255: double r1=getenv("R1")?atof(getenv("R1")):0.6; int NR=getenv("NR")?atoi(getenv("NR")):0; double T0r=getenv("T0R")?atof(getenv("T0R")):30;
+  265: if(getenv("VERB")){ cerr<<"round "<<round<<" t="<<elapsed()<<":"; for(int k=0;k<nth;k++) cerr<<" "<<(res[k].feas?res[k].bestObj:-1); cerr<<"\n"; }
+process, network, hardware_concurrency, filesystem:
+comparisons of an identifier with an integer constant >= 20 (lines without rng/rand/%):
+runs: 600, feasible 600, wall max 588.0 s, over limit 0, peak solver tasks {'5': 600}, peak memory max 10.0 MB
+distinct feasible costs per instance over the 10 seeds: min 6, median 10, max 10; instances with 1 distinct cost: []

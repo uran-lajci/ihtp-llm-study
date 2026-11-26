@@ -1,0 +1,32 @@
+solver: i22-v05  kind: specialist  commit: befbdd5590eb6293690cc8133cb86bbb44925ff8
+files in the commit: ['main.cpp']
+source: main.cpp, 557 lines, 24114 bytes, sha256 ae9168f2dae26814
+includes: ['bits/stdc++.h', 'json.hpp']
+argv uses:
+  544: int main(int argc, char** argv) {
+  547: string inst = argv[1], sol = argv[2]; double tl = atof(argv[3]); uint64_t seed = atoll(argv[4]);
+files and streams:
+  27: ifstream is(fn); json j; is >> j;
+  168: void remove(int p) {
+  221: for (int p = 0; p < I.P; p++) if (adm[p] >= 0) remove(p);
+  252: ofstream os(fn); os << j.dump(1) << endl;
+  283: if (st.adm[p] >= 0) st.remove(p);
+  315: if (a0 >= 0) st.remove(p);
+  536: if (st.adm[u.p] >= 0) st.remove(u.p);
+threads:
+  552: for (int i = 0; i < nth; i++) th.emplace_back(worker, i, seed, tlim);
+integer tables with >= 10 entries:
+string literals (unique, excluding JSON keys of the format and messages):
+  instance-id-like: none
+  other: ['A', 'MVR', 'NTH', 'TE', 'TS', 'best %lld\\n', 'json.hpp', 'usage: ihtp inst sol time seed\\n']
+  longest literal: 61 characters
+literals equal to a distinctive instance size:
+equality tests of a size-like quantity with a constant:
+getenv:
+  264: double Tstart = getenv("TS")?atof(getenv("TS")):200, Tend = getenv("TE")?atof(getenv("TE")):0.5;
+  269: int MVR = getenv("MVR") ? atoi(getenv("MVR")) : 100;
+  550: int nth = getenv("NTH")?atoi(getenv("NTH")):4;
+process, network, hardware_concurrency, filesystem:
+comparisons of an identifier with an integer constant >= 20 (lines without rng/rand/%):
+runs: 600, feasible 600, wall max 587.0 s, over limit 0, peak solver tasks {'5': 600}, peak memory max 8.5 MB
+distinct feasible costs per instance over the 10 seeds: min 4, median 10, max 10; instances with 1 distinct cost: []

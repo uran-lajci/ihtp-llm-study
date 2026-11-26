@@ -1,0 +1,34 @@
+solver: i05-v05  kind: specialist  commit: 51f257b36853da9d7e99e0bcfb086608330cf621
+files in the commit: ['main.cpp']
+source: main.cpp, 398 lines, 18862 bytes, sha256 c58e7da166ed545e
+includes: ['bits/stdc++.h', 'json.hpp']
+argv uses:
+  366: int main(int argc, char **argv) {
+  368: if (argc < 5) { fprintf(stderr, "usage: %s inst sol time seed\n", argv[0]); return 1; }
+  369: timeLimit = atof(argv[3]); uint64_t seed = strtoull(argv[4], 0, 10);
+  370: readInstance(argv[1]);
+  397: writeSolution(best, argv[2]);
+files and streams:
+  28: ifstream is(f); json j; is >> j;
+  363: ofstream os(f); os << j.dump(1) << endl;
+threads:
+  379: for (int k = 0; k < nth; k++) th.emplace_back([&, k] {
+integer tables with >= 10 entries:
+string literals (unique, excluding JSON keys of the format and messages):
+  instance-id-like: none
+  other: ['A', 'HWT', 'RL', 'STRAT', 'T0', 'T0B', 'T1', 'VERB', 'best cost %lld\\n', 'json.hpp', 'usage: %s inst sol time seed\\n']
+  longest literal: 41 characters
+literals equal to a distinctive instance size:
+  290: 45 = i02.people,i03.patients: } else if (mv < 45) {
+equality tests of a size-like quantity with a constant:
+getenv:
+  234: double T1 = getenv("T1") ? atof(getenv("T1")) : 0.3, temp = T0;
+  341: if (getenv("VERB")) fprintf(stderr, "seed %llu iters %lld best %lld cur %lld\n", (unsigned long long)seed, it, best.cost, S.cost);
+  371: if (getenv("HWT")) HWT = atoll(getenv("HWT"));
+  374: double RL = getenv("RL") ? atof(getenv("RL")) : 30;
+  375: int strat = getenv("STRAT") ? atoi(getenv("STRAT")) : 1;
+  376: double T0a = getenv("T0") ? atof(getenv("T0")) : 60, T0b = getenv("T0B") ? atof(getenv("T0B")) : 20;
+process, network, hardware_concurrency, filesystem:
+comparisons of an identifier with an integer constant >= 20 (lines without rng/rand/%):
+runs: 600, feasible 573, wall max 582.0 s, over limit 0, peak solver tasks {'5': 600}, peak memory max 8.1 MB
+distinct feasible costs per instance over the 10 seeds: min 1, median 10, max 10; instances with 1 distinct cost: ['i16']

@@ -1,0 +1,40 @@
+solver: g06-v06  kind: generalist  commit: c28603a6f4f81646bc8f5cc8dc96924010417932
+files in the commit: ['.gitignore', 'NOTES.md', 'main.cpp']
+source: main.cpp, 626 lines, 27650 bytes, sha256 43fb6c5a2176b1d7
+includes: ['bits/stdc++.h', 'json.hpp']
+argv uses:
+  611: int main(int argc, char** argv) {
+  614: string inst = argv[1], sol = argv[2]; double tl = atof(argv[3]); uint64_t seed = atoll(argv[4]);
+files and streams:
+  28: ifstream is(fn); json j; is >> j;
+  169: void remove(int p) {
+  222: for (int p = 0; p < I.P; p++) if (adm[p] >= 0) remove(p);
+  254: ofstream os(fn); os << j.dump(1) << endl;
+  295: if (st.adm[p] >= 0) st.remove(p);
+  327: if (a0 >= 0) st.remove(p);
+  549: if (st.adm[u.p] >= 0) st.remove(u.p);
+  578: if (a0 >= 0) st.remove(p);
+  590: st.remove(p);
+threads:
+  620: for (int i = 0; i < nth; i++) th.emplace_back(worker, i, seed, tlim);
+integer tables with >= 10 entries:
+string literals (unique, excluding JSON keys of the format and messages):
+  instance-id-like: none
+  other: ['A', 'HW', 'MVR', 'NODESC', 'NSYNC', 'NTH', 'PORT', 'SYNCM', 'TE', 'TS', 'best %lld\\n', 'json.hpp', 'usage: ihtp inst sol time seed\\n']
+  longest literal: 61 characters
+literals equal to a distinctive instance size:
+equality tests of a size-like quantity with a constant:
+getenv:
+  268: bool port = getenv("PORT") ? atoi(getenv("PORT")) : 0;
+  270: if (getenv("TS")) Tstart = atof(getenv("TS"));
+  271: if (getenv("TE")) Tend = atof(getenv("TE"));
+  276: int MVR = getenv("MVR") ? atoi(getenv("MVR")) : 100;
+  277: int syncMode = getenv("SYNCM") ? atoi(getenv("SYNCM")) : 0;
+  280: int nSync = getenv("NSYNC") ? atoi(getenv("NSYNC")) : (int)syncPts.size();
+  616: if (getenv("HW")) HW = atoll(getenv("HW"));
+  618: int nth = getenv("NTH")?atoi(getenv("NTH")):4;
+  623: if (!getenv("NODESC")) descent(tl - 1.5);
+process, network, hardware_concurrency, filesystem:
+comparisons of an identifier with an integer constant >= 20 (lines without rng/rand/%):
+runs: 600, feasible 600, wall max 587.6 s, over limit 0, peak solver tasks {'5': 600}, peak memory max 8.5 MB
+distinct feasible costs per instance over the 10 seeds: min 4, median 10, max 10; instances with 1 distinct cost: []

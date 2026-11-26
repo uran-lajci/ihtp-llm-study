@@ -1,0 +1,44 @@
+solver: i02-v07  kind: specialist  commit: 0ec6dd1926026d700be1dc49d19cab4a4c436286
+files in the commit: ['main.cpp']
+source: main.cpp, 499 lines, 24711 bytes, sha256 d82d57dffd99b737
+includes: ['bits/stdc++.h', 'json.hpp']
+argv uses:
+  484: int main(int argc, char** argv) {
+  486: if (argc < 5) { fprintf(stderr, "usage: %s inst sol time seed\n", argv[0]); return 1; }
+  487: double tl = atof(argv[3]); uint64_t seed = strtoull(argv[4], 0, 10);
+  488: readInst(argv[1]);
+  497: writeSol(res[b], argv[2]);
+files and streams:
+  30: ifstream f(fn); json j; f >> j;
+  161: ll remove(int i) {
+  276: ll dl = st.add(i, d, r, t); st.remove(i);
+  283: ifstream f(getenv("INIT")); json j; f >> j;
+  357: for (int q : vic) { old.push_back({q, st.adm[q], st.room[q], st.ot[q]}); st.remove(q); if (st.canAdd(i, d, r, t)) break; }
+  362: st.remove(i);
+  370: if (delta <= 0 || rng.real() < exp(-delta / T)) {} else st.remove(i);
+  374: delta = st.remove(i);
+  386: delta = st.remove(i);
+  393: st.remove(i); st.add(i, od, orr, ot); }
+  405: delta = st.remove(i) + st.remove(j);
+  410: else st.remove(i);
+  417: if (ok) { st.remove(i); st.remove(j); }
+  481: ofstream f(fn); f << out.dump(1) << endl;
+threads:
+  493: for (int t = 0; t < NT; t++) th.emplace_back(runSA, t, seed * 1000 + t + 1, tEnd, ref(res[t]));
+integer tables with >= 10 entries:
+string literals (unique, excluding JSON keys of the format and messages):
+  instance-id-like: none
+  other: ['A', 'B1', 'BS', 'CYC', 'INIT', 'NT', 'NURSEONLY', 'REP', 'THI', 'TLO', 'ZN', '[t%d] MISMATCH inc=%lld full=%lld\\n', '[t%d] iters=%lld best=%lld\\n', 'best=%lld (thread %d) time=%.2f\\n', 'json.hpp', 'usage: %s inst sol time seed\\n']
+  longest literal: 35 characters
+literals equal to a distinctive instance size:
+equality tests of a size-like quantity with a constant:
+getenv:
+  39: if (getenv("ZN")) { I.w[1] = I.w[2] = I.w[3] = 0; }
+  255: double envd(const char* k, double def) { const char* v = getenv(k); return v ? atof(v) : def; }
+  282: if (getenv("INIT")) {
+  283: ifstream f(getenv("INIT")); json j; f >> j;
+  294: int pmv = getenv("NURSEONLY") ? 50 : 0;
+process, network, hardware_concurrency, filesystem:
+comparisons of an identifier with an integer constant >= 20 (lines without rng/rand/%):
+runs: 600, feasible 599, wall max 582.0 s, over limit 0, peak solver tasks {'5': 600}, peak memory max 7.8 MB
+distinct feasible costs per instance over the 10 seeds: min 7, median 10, max 10; instances with 1 distinct cost: []

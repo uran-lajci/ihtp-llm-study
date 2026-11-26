@@ -1,0 +1,30 @@
+solver: i28-v10  kind: specialist  commit: fcf3fc94650f4e947ec4b38b3d215ae757782e6f
+files in the commit: ['main.cpp']
+source: main.cpp, 445 lines, 22706 bytes, sha256 b20bc9d6e1c9262f
+includes: ['barrier', 'bits/stdc++.h', 'json.hpp']
+argv uses:
+  428: int main(int argc, char** argv) {
+  430: if (argc < 5) { fprintf(stderr, "usage: %s inst sol time seed\n", argv[0]); return 1; }
+  431: load(argv[1]);
+  432: double tl = atof(argv[3]); uint64_t seed = strtoull(argv[4], 0, 10);
+  442: writeSol(res[bi], argv[2]);
+files and streams:
+  25: ifstream is(fn); json j; is >> j;
+  425: ofstream os(fn); os << out.dump(1) << endl;
+threads:
+  437: for (int i = 0; i < NT; i++) th.emplace_back([&, i]() { res[i] = runSA(seed * 1000 + i * 7919 + 1, tlim, t0, its[i]); });
+integer tables with >= 10 entries:
+  line 190: {0.3, 0.4, 0.5, 0.6, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95}
+string literals (unique, excluding JSON keys of the format and messages):
+  instance-id-like: none
+  other: ['A', 'T0', 'T1', 'best %lld\\n', 'final hard %lld soft %lld\\n', 'greedy hard %lld soft %lld\\n', 'greedy mand hard %lld\\n', 'json.hpp', 'no feasible solution found\\n', 'no nurse in shift %d\\n', 'phase1 hard %lld at %.1fs\\n', 'thread %d cost %lld iters %lld\\n', 'usage: %s inst sol time seed\\n']
+  longest literal: 32 characters
+literals equal to a distinctive instance size:
+equality tests of a size-like quantity with a constant:
+getenv:
+  399: tstart = elapsed(); tend = tlim; T0 = getenv("T0") ? atof(getenv("T0")) : 200; T1 = getenv("T1") ? atof(getenv("T1")) : 0.5;
+process, network, hardware_concurrency, filesystem:
+comparisons of an identifier with an integer constant >= 20 (lines without rng/rand/%):
+  389: for (int rep = 0; rep < 1000 && st.hard > 0; rep++) {
+runs: 600, feasible 600, wall max 591.0 s, over limit 0, peak solver tasks {'5': 600}, peak memory max 8.9 MB
+distinct feasible costs per instance over the 10 seeds: min 5, median 10, max 10; instances with 1 distinct cost: []

@@ -1,0 +1,49 @@
+solver: g05-v11  kind: generalist  commit: a653ce9bab61f35801680ed1397f42b97a745355
+files in the commit: ['.gitignore', 'ihtp.cpp']
+source: ihtp.cpp, 786 lines, 35064 bytes, sha256 801ff64252716db3
+includes: ['bits/stdc++.h', 'json.hpp']
+argv uses:
+  753: int main(int argc, char** argv) {
+  756: string inst = argv[1], sol = argv[2]; double tl = atof(argv[3]); uint64_t seed = atoll(argv[4]);
+files and streams:
+  38: ifstream is(fn); json j; is >> j;
+  206: void remove(int p) {
+  265: for (int p = 0; p < I.P; p++) if (adm[p] >= 0) remove(p);
+  296: ofstream os(fn); os << j.dump(1) << endl;
+  312: if (a0 >= 0) st.remove(p);
+  329: st.remove(p);
+  336: else { st.insert(p, d, r, tb); c = st.obj(); st.remove(p); }
+  343: if (st.adm[p] >= 0) st.remove(p);
+  402: if (st.adm[p] >= 0) st.remove(p);
+  409: if (a0 >= 0) st.remove(p);
+  446: if (a0 >= 0) st.remove(p);
+  741: if (st.adm[u.p] >= 0) st.remove(u.p);
+threads:
+  763: else for (int i = 0; i < nth; i++) th.emplace_back(worker, i, seed, tlim);
+integer tables with >= 10 entries:
+string literals (unique, excluding JSON keys of the format and messages):
+  instance-id-like: none
+  other: ['%lf,%lf,%lf,%lf', '%lf:%lf,%lf:%lf,%lf:%lf,%lf:%lf', 'A', 'BP', 'EJX', 'FMAIN', 'MVR', 'NCYC', 'NOPOL', 'NTH', 'SCANP', 'T0R', 'TE', 'TS', 'TSM', 'TSP', 'best %lld\\n', 'json.hpp', 'polished %lld passes %d t=%.2f\\n', 'usage: ihtp inst sol time seed\\n']
+  longest literal: 61 characters
+literals equal to a distinctive instance size:
+  112: 27 = i15.occupants: z = (z ^ (z >> 30)) * 0xBF58476D1CE4E5B9ULL; z = (z ^ (z >> 27)) * 0x94D049BB133111EBULL;
+  113: 31 = i01.people,i21.occupants: return z ^ (z >> 31);
+equality tests of a size-like quantity with a constant:
+getenv:
+  370: double Tstart = getenv("TS")?atof(getenv("TS")):200, Tend = getenv("TE")?atof(getenv("TE")):0.5;
+  373: if (getenv("TSM")) sscanf(getenv("TSM"), "%lf,%lf,%lf,%lf", &mult[0], &mult[1], &mult[2], &mult[3]);
+  375: if (getenv("TSP")) {
+  377: sscanf(getenv("TSP"), "%lf:%lf,%lf:%lf,%lf:%lf,%lf:%lf", &a[0], &a[1], &a[2], &a[3], &a[4], &a[5], &a[6], &a[7]);
+  385: int MVR = getenv("MVR") ? atoi(getenv("MVR")) : 100;
+  386: int BPv = getenv("BP") ? atoi(getenv("BP")) : 0;
+  387: int EJX = getenv("EJX") ? atoi(getenv("EJX")) : 300;
+  388: int SCANP = getenv("SCANP") ? atoi(getenv("SCANP")) : 100;
+  526: double FMAIN = getenv("FMAIN") ? atof(getenv("FMAIN")) : 1.0;
+  527: int NCYC = getenv("NCYC") ? atoi(getenv("NCYC")) : 3;
+  528: double T0R = getenv("T0R") ? atof(getenv("T0R")) : 20.0;
+  760: int nth = getenv("NTH")?atoi(getenv("NTH")):4;
+  766: if (gbest.cost < LLONG_MAX && !getenv("NOPOL")) {
+process, network, hardware_concurrency, filesystem:
+comparisons of an identifier with an integer constant >= 20 (lines without rng/rand/%):
+runs: 600, feasible 600, wall max 589.9 s, over limit 0, peak solver tasks {'5': 600}, peak memory max 8.5 MB
+distinct feasible costs per instance over the 10 seeds: min 4, median 10, max 10; instances with 1 distinct cost: []

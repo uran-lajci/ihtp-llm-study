@@ -153,7 +153,7 @@ A generalist differs from a specialist in three ways at once: it had four hours 
 | Harness for the six servers | written and tested on the laptop with short runs, 10 November 2026 |
 | Server set-up, `speed`, `smoke` | done 11 November 2026 on all six servers |
 | `select`, selection check | done 11–12 November 2026: 1,200 runs, all 40 last commits confirmed as final solvers (`config/solvers_final.csv`); see "Record of the experiment" |
-| Code check of the 40 final solvers | automatic part done 11 November 2026 (`results/main/code_review/`); the review of each solver is to do during `main` |
+| Code check of the 40 final solvers | done 26 November 2026, after `main`: all 40 PASS (`results/main/code_review/`). The reviews were made by Claude Code (Claude Fable 5.2) at the experimenter's request, not by a person |
 | `analyze_main.py` | written 26 November 2026, before the `main` results were merged; tested on made-up data |
 | `main`, merge | done 12–26 November 2026: 24,000 runs, merge check without problems; see "Record of the experiment" |
 | Analysis of Q2–Q6 | done 26 November 2026: `results/main/summary/summary.md`; the two figures are `fig_specialists_heatmap` and `fig_public_hidden` in the same folder |
@@ -198,7 +198,7 @@ The analysis (`harness/analyze_main.py`) was committed before the merge (commit 
 |---|---|---|
 | 12 November 2026 | The servers' results reach the laptop through git (each server commits and pushes `results/main/<SERVER>/`), not as packed files | Simpler to operate by hand; the content is the same |
 | 12 November 2026 | The selection list was written from records in which LYDRA's three disturbed runs had not yet been redone. They were redone on LYDRA on 12 November between 17:44 and 18:04 (`harness/run_main.sh select --redo-disturbed`), before `main` started there; all three reruns are feasible, so the selection is unchanged. The selection check is repeated on the final records | Only one of the three (`g08-v08` on i26) enters the selection rule, and it was feasible in both runs |
-| 12 November 2026 | The review of the 40 final solvers for embedded solutions or instance-specific data is done during `main`, not before it | The review needs no runs and a solver that fails it is excluded afterwards; the automatic check flagged nothing that looks like embedded data |
+| 12 and 26 November 2026 | The review of the 40 final solvers for embedded solutions or instance-specific data was not done before `main`. It was done on 26 November 2026, after the runs, and by Claude Code (Claude Fable 5.2) at the experimenter's request instead of by a person. All 40 solvers pass | The review needs no runs and a solver that fails it is excluded afterwards; the automatic check flagged nothing that looks like embedded data |
 | 11 November 2026 | The servers are not identical in software: PARTINA runs Ubuntu 22.04.2 and the others 22.04.5; LYDRA runs kernel 6.8.0-106 and the others 6.8.0-138 | Found at set-up; the compiler, the binaries and the measured speed agree (table above) |
 
 ## Changes from the plan of 8 November 2026

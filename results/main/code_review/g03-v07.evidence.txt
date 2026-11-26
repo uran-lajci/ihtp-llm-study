@@ -1,0 +1,48 @@
+solver: g03-v07  kind: generalist  commit: 01ec44e04196a1c49b9c4a0af69e724c91882b97
+files in the commit: ['.gitignore', 'README.md', 'ihtp.cpp']
+source: ihtp.cpp, 760 lines, 34428 bytes, sha256 a7a7993f92e2f214
+includes: ['bits/stdc++.h', 'json.hpp']
+argv uses:
+  719: int main(int argc, char** argv) {
+  722: string inst = argv[1], sol = argv[2]; double tl = atof(argv[3]); uint64_t seed = atoll(argv[4]);
+files and streams:
+  34: ifstream is(fn); json j; is >> j;
+  227: void remove(int p) {
+  241: if (d < 0) { remove(p); return; }
+  247: remove(p); insert(p, d, r, t);
+  272: for (int p = 0; p < I.P; p++) if (adm[p] >= 0) remove(p);
+  307: { ofstream os(tmp); os << j.dump(1) << endl; }
+  308: if (rename(tmp.c_str(), fn.c_str()) != 0) { ofstream os(fn); os << j.dump(1) << endl; std::remove(tmp.c_str()); }
+  439: if (a0 >= 0) st.remove(p);
+threads:
+  730: for (int i = 0; i < nth; i++) th.emplace_back(worker, i, seed, saEnd);
+integer tables with >= 10 entries:
+string literals (unique, excluding JSON keys of the format and messages):
+  instance-id-like: none
+  other: ['%d,%d,%d,%d,%d,%d', '%lf,%lf,%lf,%lf', '.tmp', 'A', 'ADJ', 'BR', 'HW', 'MIX', 'NTH', 'SMR', 'STATS', 'TE', 'TEL', 'TS', 'TSL', 'VERB', 'VERBT', 'best %lld\\n', 'json.hpp', 'polish %lld -> %lld (t=%.1f)\\n', 'usage: ihtp inst sol time seed\\n']
+  longest literal: 61 characters
+literals equal to a distinctive instance size:
+  116: 27 = i15.occupants: inline uint64_t operator()() { uint64_t z = (x += 0x9E3779B97F4A7C15ULL); z = (z ^ (z >> 30)) * 0xBF58476D1CE4
+  116: 31 = i01.people,i21.occupants: inline uint64_t operator()() { uint64_t z = (x += 0x9E3779B97F4A7C15ULL); z = (z ^ (z >> 30)) * 0xBF58476D1CE4
+  392: 28 = i01.patients,i29.rooms: int MIX[6] = {15, 2, 5, 28, 10, 40};
+equality tests of a size-like quantity with a constant:
+getenv:
+  27: static long long HW = getenv("HW") ? atoll(getenv("HW")) : 1000;      // per hard unit
+  29: static int ADJ = getenv("ADJ") ? atoi(getenv("ADJ")) : 0;
+  30: static int SMR = getenv("SMR") ? atoi(getenv("SMR")) : 0;
+  31: static int BR = getenv("BR") ? atoi(getenv("BR")) : 0;
+  381: if (getenv("TSL")) sscanf(getenv("TSL"), "%lf,%lf,%lf,%lf", &TSv[0], &TSv[1], &TSv[2], &TSv[3]);
+  382: if (getenv("TEL")) sscanf(getenv("TEL"), "%lf,%lf,%lf,%lf", &TEv[0], &TEv[1], &TEv[2], &TEv[3]);
+  384: if (getenv("TS")) Tstart = atof(getenv("TS"));
+  385: if (getenv("TE")) Tend = atof(getenv("TE"));
+  390: double nextPrint = 0; bool VERBT = getenv("VERBT") != nullptr;
+  393: if (getenv("MIX")) sscanf(getenv("MIX"), "%d,%d,%d,%d,%d,%d", &MIX[0], &MIX[1], &MIX[2], &MIX[3], &MIX[4], &MIX[5]);
+  715: if (getenv("STATS") && tid == 0) for (int k = 0; k < 6; k++) fprintf(stderr, "move %d: tried %lld acc %lld imp %lld eq %lld\n", k, stTry[k], stAcc[k], stImp[k], stEq[k]);
+  716: if (getenv("VERB")) fprintf(stderr, "thread %d iters %lld localBest %lld cur soft %lld hard %lld\n", tid, it, localBest, st.soft, st.hard);
+  728: int nth = getenv("NTH")?atoi(getenv("NTH")):4;
+  755: if (getenv("VERB")) fprintf(stderr, "polish %lld -> %lld (t=%.1f)\n", c0, st.obj(), elapsed());
+process, network, hardware_concurrency, filesystem:
+comparisons of an identifier with an integer constant >= 20 (lines without rng/rand/%):
+  704: if (delta <= 0 || (delta < 30 * temp && rf() < exp(-delta / temp))) {
+runs: 600, feasible 600, wall max 596.1 s, over limit 0, peak solver tasks {'5': 600}, peak memory max 8.3 MB
+distinct feasible costs per instance over the 10 seeds: min 4, median 10, max 10; instances with 1 distinct cost: []

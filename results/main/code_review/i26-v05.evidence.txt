@@ -1,0 +1,30 @@
+solver: i26-v05  kind: specialist  commit: 878ed451d067a73a8377da6670a45d4b5dbcb266
+files in the commit: ['main.cpp']
+source: main.cpp, 367 lines, 17183 bytes, sha256 841ed8cebd718b54
+includes: ['bits/stdc++.h', 'json.hpp']
+argv uses:
+  345: int main(int argc,char** argv){
+  348: string inst=argv[1], out=argv[2]; double tl=atof(argv[3]); uint64_t seed=atoll(argv[4]);
+files and streams:
+  23: ifstream is(fn); json j; is>>j;
+  170: ofstream os(fn); os<<j.dump(1);
+threads:
+  357: for(int t=0;t<nt;t++) th.emplace_back(solve,t,seed,tlim,&res[t]);
+integer tables with >= 10 entries:
+string literals (unique, excluding JSON keys of the format and messages):
+  instance-id-like: none
+  other: ['%d,%d,%d,%d', 'A', 'HWC', 'HWM', 'MV', 'NT', 'TE', 'TS', 'best obj %lld feas %d soft %lld\\n', 'json.hpp', 'thread %d iters %lld best %lld feas %d\\n', 'usage: ihtp inst sol time seed\\n']
+  longest literal: 40 characters
+literals equal to a distinctive instance size:
+  190: 28 = i01.patients,i29.rooms: double gTs=100, gTe=1; int gM1=25,gM2=28,gM3=35,gM4=60;
+  195: 31 = i01.people,i21.occupants: RNG rng(seed*7919+tid*104729+1); RNG rng2(seed*31+tid*17+5); grng=&rng2;
+equality tests of a size-like quantity with a constant:
+getenv:
+  350: if(getenv("MV")) sscanf(getenv("MV"),"%d,%d,%d,%d",&gM1,&gM2,&gM3,&gM4);
+  351: if(getenv("TS")) gTs=atof(getenv("TS")); if(getenv("TE")) gTe=atof(getenv("TE"));
+  352: if(getenv("HWC")) HWc=atoll(getenv("HWC")); if(getenv("HWM")) HWm=atoll(getenv("HWM"));
+  354: int nt=4; if(getenv("NT")) nt=atoi(getenv("NT"));
+process, network, hardware_concurrency, filesystem:
+comparisons of an identifier with an integer constant >= 20 (lines without rng/rand/%):
+runs: 600, feasible 600, wall max 597.1 s, over limit 0, peak solver tasks {'5': 600}, peak memory max 10.9 MB
+distinct feasible costs per instance over the 10 seeds: min 6, median 10, max 10; instances with 1 distinct cost: []

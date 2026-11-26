@@ -1,0 +1,31 @@
+solver: i21-v06  kind: specialist  commit: 22fdb45e5fa8f6af52bddc98380e34aa50f55f5c
+files in the commit: ['main.cpp']
+source: main.cpp, 333 lines, 18163 bytes, sha256 73d1b474c16b5af4
+includes: ['bits/stdc++.h', 'json.hpp']
+argv uses:
+  311: int main(int argc,char**argv){
+  314: string inF=argv[1], outF=argv[2]; TL=atof(argv[3]); uint64_t seed=atoll(argv[4]);
+files and streams:
+  251: ifstream is(fn); json j; is>>j;
+  308: ofstream os(fn); os<<out.dump(1)<<endl;
+threads:
+  321: for(int k=0;k<NTH;k++) th.emplace_back([&,k](){
+integer tables with >= 10 entries:
+string literals (unique, excluding JSON keys of the format and messages):
+  instance-id-like: none
+  other: [' best ', ' hard ', ' iters ', ' recomputed ', ' time ', 'A', 'ADAPT', 'HMIN', 'HSTART', 'HW', 'NTH', 'PB', 'PM1', 'PM2', 'PM3', 'PSD', 'PSR', 'PSS', 'SYNC', 'TE', 'TS', '\\n', 'best cost ', 'json.hpp', 'thread ', 'usage: ihtp inst sol time seed\\n']
+  longest literal: 32 characters
+literals equal to a distinctive instance size:
+  10: 45 = i02.people,i03.patients: int PSS=50,PSD=90,PSR=90,PB=30,PM1=45,PM2=55,PM3=85;
+  10: 55 = i23.nurses,i27.nurses: int PSS=50,PSD=90,PSR=90,PB=30,PM1=45,PM2=55,PM3=85;
+equality tests of a size-like quantity with a constant:
+getenv:
+  315: readInput(inF); if(getenv("ADAPT"))ADAPT=atoi(getenv("ADAPT")); if(getenv("HMIN"))HMIN=atoll(getenv("HMIN")); if(getenv("HSTART"))HSTART=atoll(getenv("HSTART")); if(geten
+  316: if(getenv("PSS"))PSS=atoi(getenv("PSS")); if(getenv("PSD"))PSD=atoi(getenv("PSD")); if(getenv("PSR"))PSR=atoi(getenv("PSR")); if(getenv("PB"))PB=atoi(getenv("PB")); if(ge
+  317: int NTH=getenv("NTH")?atoi(getenv("NTH")):4; double TS=getenv("TS")?atof(getenv("TS")):20.0, TE=getenv("TE")?atof(getenv("TE")):0.1;
+  322: State&s=st[k]; if(getenv("HW")){ s.Hc=atoll(getenv("HW")); s.Hm=max(1LL,s.Hc/10);} s.init(seed*1000+k*7919+1); s.greedy(); if(ADAPT){ ll soft=s.cost-s.Hc*s.hR-s.Hm*s.hM-s
+process, network, hardware_concurrency, filesystem:
+comparisons of an identifier with an integer constant >= 20 (lines without rng/rand/%):
+  198: if(adm[j]<0 && rint(100)<PSS){ auto&L=surgPats[P[j].surg]; for(int k=0;k<10;k++){ int c=L[rint(L.size())]; if(adm[c]>=0&&!P[c].mand){ i=c; break; } } }
+runs: 600, feasible 581, wall max 594.1 s, over limit 0, peak solver tasks {'5': 600}, peak memory max 8.0 MB
+distinct feasible costs per instance over the 10 seeds: min 4, median 10, max 10; instances with 1 distinct cost: []

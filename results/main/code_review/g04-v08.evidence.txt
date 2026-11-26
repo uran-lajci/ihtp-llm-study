@@ -1,0 +1,47 @@
+solver: g04-v08  kind: generalist  commit: 629635b3e5bb5f466630214b782da260e59439f7
+files in the commit: ['.gitignore', 'README.md', 'ihtp.cpp']
+source: ihtp.cpp, 672 lines, 30012 bytes, sha256 c9de4b912ea0bd4f
+includes: ['bits/stdc++.h', 'json.hpp']
+argv uses:
+  656: int main(int argc, char** argv) {
+  659: string inst = argv[1], sol = argv[2]; double tl = atof(argv[3]); uint64_t seed = atoll(argv[4]);
+files and streams:
+  29: ifstream is(fn); json j; is >> j;
+  174: void remove(int p) {
+  229: for (int p = 0; p < I.P; p++) if (adm[p] >= 0) remove(p);
+  262: ofstream os(fn); os << j.dump(1) << endl;
+  306: if (st.adm[p] >= 0) st.remove(p);
+  338: if (a0 >= 0) st.remove(p);
+  426: st.remove(p);
+  435: st.remove(p);
+  595: if (st.adm[u.p] >= 0) st.remove(u.p);
+  631: if (d0 >= 0) st.remove(p);
+  641: st.remove(p);
+threads:
+  666: for (int i = 0; i < nth; i++) th.emplace_back(worker, i, seed, tlim);
+integer tables with >= 10 entries:
+string literals (unique, excluding JSON keys of the format and messages):
+  instance-id-like: none
+  other: ['A', 'CYC', 'F1', 'HW', 'HWMUL', 'MVR', 'NBEST', 'NTH', 'OTF', 'PBEST', 'SYNCDIV', 'TE', 'TEMUL', 'TR', 'TS', 'TSMUL', 'best %lld\\n', 'json.hpp', 'polish %lld -> %lld\\n', 'usage: ihtp inst sol time seed\\n']
+  longest literal: 61 characters
+literals equal to a distinctive instance size:
+equality tests of a size-like quantity with a constant:
+getenv:
+  267: if (const char* e = getenv("HWMUL")) { vector<double> vs; stringstream ss(e); string tok; while (getline(ss, tok, ',')) vs.push_back(atof(tok.c_str())); if (!vs.empty()) 
+  276: double Tstart = getenv("TS")?atof(getenv("TS")):200, Tend = getenv("TE")?atof(getenv("TE")):0.2;
+  277: auto envList = [&](const char* nm, double def) { double v = def; if (const char* e = getenv(nm)) { string x = e; vector<double> vs; stringstream ss(x); string tok; while 
+  280: if (getenv("TEMUL")) Tend *= envList("TEMUL", 1.0); else if (tid % 2 == 1) Tend *= 2.5;
+  281: int CYC = getenv("CYC") ? atoi(getenv("CYC")) : 1;
+  282: double F1 = getenv("F1") ? atof(getenv("F1")) : 0.6, TR = getenv("TR") ? atof(getenv("TR")) : 20;
+  289: int SYNCDIV = getenv("SYNCDIV") ? atoi(getenv("SYNCDIV")) : 0;
+  290: int PBEST = getenv("PBEST") ? atoi(getenv("PBEST")) : 0;
+  291: int NBEST = getenv("NBEST") ? atoi(getenv("NBEST")) : 30;
+  292: int MVR = getenv("MVR") ? atoi(getenv("MVR")) : 100;
+  661: if (getenv("HW")) HW = atoll(getenv("HW"));
+  662: if (getenv("OTF")) OTF = atof(getenv("OTF"));
+  664: int nth = getenv("NTH")?atoi(getenv("NTH")):4;
+process, network, hardware_concurrency, filesystem:
+comparisons of an identifier with an integer constant >= 20 (lines without rng/rand/%):
+  615: for (int pass = 0; pass < 20 && elapsed() < tEnd; pass++) {
+runs: 600, feasible 600, wall max 590.4 s, over limit 0, peak solver tasks {'5': 600}, peak memory max 8.5 MB
+distinct feasible costs per instance over the 10 seeds: min 5, median 10, max 10; instances with 1 distinct cost: []

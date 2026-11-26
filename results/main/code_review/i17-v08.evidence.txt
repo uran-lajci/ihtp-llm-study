@@ -1,0 +1,53 @@
+solver: i17-v08  kind: specialist  commit: 6f2d44ef6bc7631f7c275d8fb59f005a4f9514e8
+files in the commit: ['main.cpp']
+source: main.cpp, 529 lines, 24401 bytes, sha256 248a761581d0fed5
+includes: ['barrier', 'bits/stdc++.h', 'json.hpp']
+argv uses:
+  510: int main(int argc, char** argv) {
+  512: if (argc < 5) { fprintf(stderr, "usage: %s inst sol time seed\n", argv[0]); return 1; }
+  513: readInst(argv[1]);
+  514: timeLimit = atof(argv[3]);
+  515: uint64_t seed = strtoull(argv[4], 0, 10);
+  527: writeSol(res[bi], argv[2]);
+files and streams:
+  27: ifstream f(fn); json j; f >> j;
+  161: void remove(int p) {
+  267: st.remove(p);
+  335: if (k == 0 && !I.mand[p]) { st.remove(p); }
+  345: st.remove(p); st.add(p, d, r, t);
+  350: if (st.adm[p] >= 0) st.remove(p);
+  363: st.remove(p); st.remove(q); st.add(p, dp, r2, tp); st.add(q, dq, r1, tq);
+  366: st.remove(p); st.remove(q); st.add(p, dp, r1, tp); st.add(q, dq, r2, tq);
+  380: st.remove(p); st.remove(q); st.add(p, dq, np_r, tq); st.add(q, dp, nq_r, tp);
+  383: st.remove(p); st.remove(q); st.add(p, dp, rp, tp); st.add(q, dq, rq, tq);
+  396: if (dp >= 0) st.remove(p);
+  397: st.remove(q);
+  410: st.remove(p); if (st.adm[q] >= 0) st.remove(q);
+  422: st.remove(p); st.add(q, d, rp, tp);
+  425: st.remove(q); st.add(p, dp, rp, tp);
+  507: ofstream f(fn); f << out.dump(1) << "\n";
+threads:
+  523: for (int k = 0; k < NT; k++) th.emplace_back([&, k] { res[k] = runSA(seed * 1000003ULL + k * 7919ULL + 1, endTime, k); });
+integer tables with >= 10 entries:
+string literals (unique, excluding JSON keys of the format and messages):
+  instance-id-like: none
+  other: ['A', 'EJ', 'HW', 'NEPOCH', 'NP', 'NT', 'T0', 'T1', '\\n', 'epoch %d t=%.1f best=%lld T=%.2f\\n', 'final cost %lld time %.1f\\n', 'init hard=%lld soft=%lld t=%.1f\\n', 'iters=%lld best=%lld\\n', 'json.hpp', 'thread %d cost %lld\\n', 'usage: %s inst sol time seed\\n']
+  longest literal: 34 characters
+literals equal to a distinctive instance size:
+  324: 45 = i02.people,i03.patients: if (mv < 45) {
+  353: 55 = i23.nurses,i27.nurses: } else if (mv < 55) {
+  368: 63 = i04.people: } else if (mv < 63) {
+  385: 63 = i04.people: } else if (mv < 63 + EJ) {
+equality tests of a size-like quantity with a constant:
+getenv:
+  296: double T0 = getenv("T0") ? atof(getenv("T0")) : 20, T1 = getenv("T1") ? atof(getenv("T1")) : 0.7, T = T0;
+  298: long long HW = getenv("HW") ? atoll(getenv("HW")) : 300;
+  302: int EJ = getenv("EJ") ? atoi(getenv("EJ")) : 3;
+  303: int nursePct = getenv("NP") ? atoi(getenv("NP")) : 50;
+  517: NT = getenv("NT") ? atoi(getenv("NT")) : 4;
+  518: if (getenv("NEPOCH")) NEPOCH = atoi(getenv("NEPOCH"));
+process, network, hardware_concurrency, filesystem:
+comparisons of an identifier with an integer constant >= 20 (lines without rng/rand/%):
+  392: for (int q : bs) if (st.adm[q] == d && nq < 512) cq[nq++] = q;
+runs: 600, feasible 598, wall max 594.1 s, over limit 0, peak solver tasks {'5': 600}, peak memory max 8.0 MB
+distinct feasible costs per instance over the 10 seeds: min 6, median 10, max 10; instances with 1 distinct cost: []

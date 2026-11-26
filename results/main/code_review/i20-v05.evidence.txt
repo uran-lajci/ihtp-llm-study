@@ -1,0 +1,30 @@
+solver: i20-v05  kind: specialist  commit: 3817be9cdbb2721b81ce1131f5cd26f1b6481801
+files in the commit: ['main.cpp']
+source: main.cpp, 343 lines, 18612 bytes, sha256 7b285b8baef11418
+includes: ['bits/stdc++.h', 'json.hpp']
+argv uses:
+  328: int main(int argc,char**argv){
+  331: string inst=argv[1], out=argv[2]; double tl=atof(argv[3]); uint64_t seed=strtoull(argv[4],0,10);
+files and streams:
+  17: ifstream f(fn); json j; f>>j;
+  325: ofstream f(fn); f<<j.dump(1);
+threads:
+  337: for(int i=0;i<NT;i++) th.emplace_back([&,i]{ Solver* S=new Solver(); S->tid=i; S->init(seed*1000+i*7919+1); S->run(tEnd,start,bests[i],bc[i]); its[i]=
+integer tables with >= 10 entries:
+string literals (unique, excluding JSON keys of the format and messages):
+  instance-id-like: none
+  other: [' cost ', ' iters ', '.json', '/tmp/inf', 'A', 'DBG', 'PA', 'T0', 'T1', '\\n', 'best ', 'greedy hard=%lld hardM=%lld soft=%lld\\n', 'json.hpp', 'no feasible\\n', 'thread ', 'usage: ihtp inst sol time seed\\n']
+  longest literal: 63 characters
+literals equal to a distinctive instance size:
+  283: 93 = i05.patients: } else if(mv<93){ // patient-centric nurse: pick patient, assign one nurse to many shifts of his stay
+equality tests of a size-like quantity with a constant:
+getenv:
+  215: if(getenv("DBG")) fprintf(stderr,"greedy hard=%lld hardM=%lld soft=%lld\n",hard,hardM,soft);
+  217: double T0=getenv("T0")?atof(getenv("T0")):50, T1=getenv("T1")?atof(getenv("T1")):0.5;
+  218: int PA=getenv("PA")?atoi(getenv("PA")):60;
+  232: if(getenv("DBG") && (it&((1<<22)-1))==0) fprintf(stderr,"t=%.1f T=%.2f hard=%lld hm=%lld mult=%.3f soft=%lld best=%lld\n",el,T,hard,hardM,mult,soft,bestCost);
+  337: for(int i=0;i<NT;i++) th.emplace_back([&,i]{ Solver* S=new Solver(); S->tid=i; S->init(seed*1000+i*7919+1); S->run(tEnd,start,bests[i],bc[i]); its[i]=S->iters; if(bc[i]==
+process, network, hardware_concurrency, filesystem:
+comparisons of an identifier with an integer constant >= 20 (lines without rng/rand/%):
+runs: 600, feasible 600, wall max 588.3 s, over limit 0, peak solver tasks {'5': 600}, peak memory max 7.4 MB
+distinct feasible costs per instance over the 10 seeds: min 6, median 10, max 10; instances with 1 distinct cost: []

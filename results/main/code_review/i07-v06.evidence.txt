@@ -1,0 +1,36 @@
+solver: i07-v06  kind: specialist  commit: ab775e68070f89406444ed02c23a9edea2f1d4bd
+files in the commit: ['main.cpp']
+source: main.cpp, 485 lines, 23306 bytes, sha256 dca076e3f785d134
+includes: ['bits/stdc++.h', 'json.hpp']
+argv uses:
+  468: int main(int argc, char** argv) {
+  470: if (argc < 5) { fprintf(stderr, "usage: %s inst sol time seed\n", argv[0]); return 1; }
+  471: string inst = argv[1], out = argv[2]; double tl = atof(argv[3]); uint64_t seed = atoll(argv[4]);
+files and streams:
+  22: ifstream is(f); json j; is >> j;
+  223: ofstream os(f); os << j.dump(1) << endl;
+threads:
+  477: for (int i = 0; i < nth; i++) th.emplace_back(worker, seed * 1000 + i * 7919 + 1, tEnd, i);
+integer tables with >= 10 entries:
+string literals (unique, excluding JSON keys of the format and messages):
+  instance-id-like: none
+  other: [' p%d[%d,%d]dur%d m%d', 'A', 'DBG', 'HW', 'NTH', 'SYNC', 'TMAX', 'TMIN', '\\n', 'best %lld\\n', 'first feasible t=%.2f cost %lld\\n', 'json.hpp', 'no feasible solution found\\n', 'no nurse in shift %d\\n', 'surg %d day %d load %d max %d:', 'usage: %s inst sol time seed\\n']
+  longest literal: 61 characters
+literals equal to a distinctive instance size:
+  262: 45 = i02.people,i03.patients: if (mv < 45) {
+  331: 55 = i23.nurses,i27.nurses: } else if (mv < 55) {
+equality tests of a size-like quantity with a constant:
+getenv:
+  236: double Tmax = getenv("TMAX") ? atof(getenv("TMAX")) : 15, Tmin = getenv("TMIN") ? atof(getenv("TMIN")) : 0.3;
+  239: double syncP = getenv("SYNC") ? atof(getenv("SYNC")) : 20, nextSync = syncP;
+  445: if (best == LLONG_MAX && getenv("DBG")) fprintf(stderr, "first feasible t=%.2f cost %lld\n", elapsed(), cur);
+  451: if (getenv("DBG")) {
+  473: if (getenv("HW")) HW = atoll(getenv("HW"));
+  475: int nth = getenv("NTH") ? atoi(getenv("NTH")) : 4;
+process, network, hardware_concurrency, filesystem:
+comparisons of an identifier with an integer constant >= 20 (lines without rng/rand/%):
+  249: if (best == LLONG_MAX && t - tRestart > 30) {
+  287: for (int t = 0; t < in.OT && nc < 64; t++) if (st.uOt[u][na][t] > 0) cand[nc++] = t;
+  288: if (nc == 0) for (int t = 0; t < in.OT && nc < 64; t++) if (st.otCnt[t][na] > 0) cand[nc++] = t;
+runs: 600, feasible 600, wall max 595.0 s, over limit 0, peak solver tasks {'5': 600}, peak memory max 9.4 MB
+distinct feasible costs per instance over the 10 seeds: min 4, median 10, max 10; instances with 1 distinct cost: []

@@ -1,0 +1,32 @@
+solver: g09-v11  kind: generalist  commit: 438eb72417fd897c67f4b30d2c178a37bb5903e0
+files in the commit: ['.gitignore', 'main.cpp']
+source: main.cpp, 717 lines, 32734 bytes, sha256 8d52bcf9d50f3f80
+includes: ['bits/stdc++.h', 'json.hpp']
+argv uses:
+  703: int main(int argc, char** argv) {
+  706: string inst = argv[1], sol = argv[2]; double tl = atof(argv[3]); uint64_t seed = atoll(argv[4]);
+files and streams:
+  43: ifstream is(fn); json j; is >> j;
+  185: void remove(int p) {
+  238: for (int p = 0; p < I.P; p++) if (adm[p] >= 0) remove(p);
+  270: ofstream os(fn); os << j.dump(1) << endl;
+  306: if (st.adm[p] >= 0) st.remove(p);
+  366: if (a0 >= 0) st.remove(p);
+  642: if (st.adm[u.p] >= 0) st.remove(u.p);
+  681: if (a0 >= 0) st.remove(p);
+  692: st.remove(p);
+threads:
+  711: for (int i = 0; i < nth; i++) th.emplace_back(worker, i, seed, tlim);
+integer tables with >= 10 entries:
+string literals (unique, excluding JSON keys of the format and messages):
+  instance-id-like: none
+  other: ['A', 'best %lld\\n', 'descent: load mismatch %lld %lld\\n', 'json.hpp', 'usage: ihtp inst sol time seed\\n']
+  longest literal: 61 characters
+literals equal to a distinctive instance size:
+  657: 99 = i07.people: State st; st.init(seed + 99);
+equality tests of a size-like quantity with a constant:
+getenv:
+process, network, hardware_concurrency, filesystem:
+comparisons of an identifier with an integer constant >= 20 (lines without rng/rand/%):
+runs: 600, feasible 600, wall max 593.5 s, over limit 0, peak solver tasks {'5': 600}, peak memory max 8.5 MB
+distinct feasible costs per instance over the 10 seeds: min 3, median 10, max 10; instances with 1 distinct cost: []

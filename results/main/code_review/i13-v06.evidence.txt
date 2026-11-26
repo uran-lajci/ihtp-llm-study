@@ -1,0 +1,33 @@
+solver: i13-v06  kind: specialist  commit: a2968617f2ed1df379ddce9bf1395e63403c22ae
+files in the commit: ['main.cpp']
+source: main.cpp, 392 lines, 22461 bytes, sha256 0dd0afbe02407594
+includes: ['bits/stdc++.h', 'json.hpp']
+argv uses:
+  381: int main(int argc, char** argv) {
+  384: I.load(argv[1]); HW=envd("HW",HW); HM=envd("HM",HM); TS=envd("TS",TS); TE=envd("TE",TE); NURSEP=envd("NURSEP",NURSEP); BLK=envd("BLK",BLK); BLW=envd("
+  390: if (res[bi].cost==LLONG_MAX) { fprintf(stderr,"no feasible\n"); int b=0; for(int k=1;k<NT;k++) if(res[k].fh<res[b].fh) b=k; Sol x=res[b]; x.adm=x.fadm
+  391: else { fprintf(stderr,"best %lld\n",res[bi].cost); writeSol(res[bi],argv[2]); }
+files and streams:
+  23: ifstream in(f); json j; in >> j;
+  378: ofstream o(f); o<<j.dump(1);
+threads:
+  387: for (int k=0;k<NT;k++) th.emplace_back([&,k](){ runSA(seed*1000+k+1, lim, res[k]); });
+integer tables with >= 10 entries:
+string literals (unique, excluding JSON keys of the format and messages):
+  instance-id-like: none
+  other: ['A', 'BLK', 'BLW', 'FEAST', 'HM', 'HW', 'NURSEP', 'PWMAX', 'PWMIN', 'RRK', 'RRPM', 'SHIFTP', 'TE', 'TS', 'best %lld\\n', 'json.hpp', 'no feasible\\n', 'usage\\n']
+  longest literal: 67 characters
+literals equal to a distinctive instance size:
+  265: 55 = i23.nurses,i27.nurses: if (mv < 55) { if (st.rnd(100) >= NURSEP) mv = 55 + st.rnd(45); }
+  265: 55 = i23.nurses,i27.nurses: if (mv < 55) { if (st.rnd(100) >= NURSEP) mv = 55 + st.rnd(45); }
+  265: 45 = i02.people,i03.patients: if (mv < 55) { if (st.rnd(100) >= NURSEP) mv = 55 + st.rnd(45); }
+  268: 45 = i02.people,i03.patients: if (mv < 45 - BLK) { // nurse change
+  280: 45 = i02.people,i03.patients: } else if (mv < 45 + BLK) { // block nurse assignment
+  288: 55 = i23.nurses,i27.nurses: } else if (mv < 55) { // nurse swap between two rooms same shift
+equality tests of a size-like quantity with a constant:
+getenv:
+  66: static double envd(const char* n,double d){ const char* v=getenv(n); return v?atof(v):d; }
+process, network, hardware_concurrency, filesystem:
+comparisons of an identifier with an integer constant >= 20 (lines without rng/rand/%):
+runs: 600, feasible 600, wall max 593.6 s, over limit 0, peak solver tasks {'5': 600}, peak memory max 9.6 MB
+distinct feasible costs per instance over the 10 seeds: min 6, median 10, max 10; instances with 1 distinct cost: []

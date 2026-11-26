@@ -1,0 +1,37 @@
+solver: i14-v07  kind: specialist  commit: 815e3ec29e8bb68234a9a5858f6c942920132ed1
+files in the commit: ['main.cpp']
+source: main.cpp, 321 lines, 18227 bytes, sha256 1eeb142716c91621
+includes: ['bits/stdc++.h', 'json.hpp']
+argv uses:
+  303: int main(int argc, char** argv){
+  311: readInstance(argv[1]); string out=argv[2]; double tl=atof(argv[3]); uint64_t seed=atoll(argv[4]);
+files and streams:
+  25: ifstream is(fn); json j; is>>j;
+  154: ofstream os(fn); os<<j.dump(1)<<endl;
+threads:
+  315: for(int i=0;i<NTH;i++) th.emplace_back([&,i]{ sv[i].run(runT, seed*1000003ULL+i*7919+1); });
+integer tables with >= 10 entries:
+string literals (unique, excluding JSON keys of the format and messages):
+  instance-id-like: none
+  other: ['A', 'HW', 'NO FEASIBLE\\n', 'PBEST', 'PBP', 'SYNC', 'SYNCM', 'T0', 'T1', 'best %lld recheck soft %lld hard %lld\\n', 'json.hpp', 'usage: ihtp inst sol time seed\\n']
+  longest literal: 64 characters
+literals equal to a distinctive instance size:
+  217: 45 = i02.people,i03.patients: } else if(k<45){ // replace / ot-merge
+equality tests of a size-like quantity with a constant:
+getenv:
+  279: double T0=getenv("T0")?atof(getenv("T0")):50, T1=getenv("T1")?atof(getenv("T1")):0.1; double T=T0;
+  306: if(getenv("PBEST")) PBEST=atoi(getenv("PBEST"));
+  307: if(getenv("SYNC")) SYNC=atoi(getenv("SYNC"));
+  308: if(getenv("SYNCM")) SYNCM=atof(getenv("SYNCM"));
+  309: if(getenv("PBP")) PBP=atoi(getenv("PBP"));
+  310: if(getenv("HW")) HW=atoll(getenv("HW"));
+process, network, hardware_concurrency, filesystem:
+comparisons of an identifier with an integer constant >= 20 (lines without rng/rand/%):
+  205: } else if(k<40){ // patient move
+  217: } else if(k<45){ // replace / ot-merge
+  229: } else if(k<50){ // swap two patients
+  247: } else if(k<50+PBEST){ // best nurse for room-shift
+  253: } else if(k<75){ // change nurse
+  257: } else if(k<88){ // swap nurses between rooms in same shift
+runs: 600, feasible 595, wall max 581.1 s, over limit 0, peak solver tasks {'5': 600}, peak memory max 8.1 MB
+distinct feasible costs per instance over the 10 seeds: min 5, median 10, max 10; instances with 1 distinct cost: []

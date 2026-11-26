@@ -1,0 +1,53 @@
+solver: i09-v07  kind: specialist  commit: 9a46f702b398a7d3ef1b23f49505d91026280ef8
+files in the commit: ['main.cpp']
+source: main.cpp, 484 lines, 25860 bytes, sha256 7a90c87c61830636
+includes: ['bits/stdc++.h', 'json.hpp']
+argv uses:
+  467: int main(int argc,char** argv){
+  468: if (argc<5){ fprintf(stderr,"usage: %s inst sol time seed\n",argv[0]); return 1; }
+  470: Instance I; I.load(argv[1]);
+  471: double tl=atof(argv[3]); uint64_t seed=atoll(argv[4]);
+  481: auto& s=solvers[bi]->st; Sol b; b.adm=s.adm; b.room=s.room; b.ot=s.ot; b.rsNurse=s.rsNurse; writeSol(I,b,argv[2]);
+  482: } else writeSol(I, solvers[bi]->best, argv[2]);
+files and streams:
+  23: ifstream is(fn); json j; is >> j;
+  162: void remove(int p) {
+  191: if (o.type==0){ int p=o.a; if (adm[p]>=0) remove(p); if (o.b>=0) insert(p,o.b,o.c,o.d); }
+  228: ofstream os(fn); os << j.dump(1) << endl;
+  248: ll c0=st.cost; st.insert(p,a,r,t); ll dc=st.cost-c0; st.remove(p);
+  265: if (m==0 && !I.mand[p]) { st.remove(p); return true; }
+  266: st.remove(p);
+  287: int a=st.adm[p], r=st.room[p], t=st.ot[p]; st.remove(p);
+  294: st.remove(p); st.remove(q);
+  329: bool lg=st.logging; st.logging=false; ll c0=st.cost; st.insert(q,a,r,t); ll dc=st.cost-c0; st.remove(q); st.logging=lg; if(dc<bc){bc=dc;ba=a;br=r;bt=t
+  349: if (a0>=0) st.remove(p);
+  359: for (int q: c) { if (otOk(p,a,t)) break; if (st.ot[q]==t && st.otLoad[t*I.D+a]+I.dur[p]>I.otAvail[t][a]) { ej.push_back(q); st.remove(q); }
+  360: else if (I.surg[q]==u && st.sgLoad[u*I.D+a]+I.dur[p]>I.surgMax[u][a]) { ej.push_back(q); st.remove(q); } }
+  369: for (int q: vector<int>(ej)) if (st.adm[q]>=0) st.remove(q);
+  373: int q=c[rnd(c.size())]; ej.push_back(q); st.remove(q);
+threads:
+  476: vector<thread> th; for(int i=0;i<NT;i++) th.emplace_back([&,i]{ { double a=getenv("T0")?atof(getenv("T0")):20, b=getenv("T1")?atof(getenv("T1")):0.5; 
+integer tables with >= 10 entries:
+string literals (unique, excluding JSON keys of the format and messages):
+  instance-id-like: none
+  other: ['A', 'NT', 'P1T0', 'P1T1', 'P2N', 'P2T0', 'P3T0', 'PH1', 'PX', 'RS', 'T0', 'T1', 'WDELAY', 'after nurse-only %lld\\n', 'best %lld\\n', 'json.hpp', 'phase1 surrogate %lld real %lld\\n', 'usage: %s inst sol time seed\\n']
+  longest literal: 54 characters
+literals equal to a distinctive instance size:
+equality tests of a size-like quantity with a constant:
+getenv:
+  29: W[4]=w["open_operating_theater"]; W[5]=w["surgeon_transfer"]; W[6]=w["patient_delay"]; W[7]=w["unscheduled_optional"]; if(getenv("WDELAY")) W[6]=atoi(getenv("WDELAY"));
+  406: double ph1 = getenv("PH1")?atof(getenv("PH1")):((tid%2==1)?0.3:0.0);
+  409: double rs=getenv("RS")?atof(getenv("RS")):0.0;
+  421: double a=getenv("P1T0")?atof(getenv("P1T0")):50, b=getenv("P1T1")?atof(getenv("P1T1")):1;
+  433: double c=getenv("P2T0")?atof(getenv("P2T0")):30;
+  434: double p2n=getenv("P2N")?atof(getenv("P2N")):0.5;
+  439: double e=getenv("P3T0")?atof(getenv("P3T0")):3;
+  464: ll iters=0; int tid=0; double PX=getenv("PX")?atof(getenv("PX")):0.4;
+  474: int NT=getenv("NT")?atoi(getenv("NT")):4;
+  476: vector<thread> th; for(int i=0;i<NT;i++) th.emplace_back([&,i]{ { double a=getenv("T0")?atof(getenv("T0")):20, b=getenv("T1")?atof(getenv("T1")):0.5; solvers[i]->tid=i; s
+process, network, hardware_concurrency, filesystem:
+comparisons of an identifier with an integer constant >= 20 (lines without rng/rand/%):
+  243: stable_sort(ord.begin(),ord.end(),[&](int a,int b){ if(I.mand[a]!=I.mand[b]) return I.mand[a]>I.mand[b]; int sa=I.due[a]-I.rel[a], sb=I.due[b]-I.rel[b]; if(sa!=sb) return
+  456: if (m<25) ok=movePatient(); else if (m<32) ok=swapPatients(); else if (m<40) ok=ejectMove(); else if (m<70) ok=nurseChange(); else if (m<85) ok=nurseSwap(); else ok=nurse
+runs: 600, feasible 600, wall max 596.7 s, over limit 0, peak solver tasks {'5': 600}, peak memory max 6.7 MB
+distinct feasible costs per instance over the 10 seeds: min 6, median 10, max 10; instances with 1 distinct cost: []

@@ -1,0 +1,42 @@
+solver: i16-v08  kind: specialist  commit: ae8e5ac28724b6430eb44b361d980b3b4c448f0a
+files in the commit: ['main.cpp']
+source: main.cpp, 429 lines, 21474 bytes, sha256 b69d3565cd49d2c0
+includes: ['bits/stdc++.h', 'json.hpp']
+argv uses:
+  393: int main(int argc, char** argv) {
+  395: if (argc < 4) { fprintf(stderr, "usage: %s inst sol time [seed]\n", argv[0]); return 1; }
+  396: string inst = argv[1], solf = argv[2]; double tl = atof(argv[3]); uint64_t seed = argc > 4 ? atoll(argv[4]) : 1;
+files and streams:
+  25: ifstream is(f); json j; is >> j;
+  133: void remove(int p) {
+  182: else if (o.type == 1) remove(o.a);
+  188: int d = day[q], t = ot[q]; remove(q);
+  197: void setPatient(int p, int d, int r, int t) { remove(p); if (d >= 0) add(p, d, r, t); }
+  260: if (st.day[p] >= 0 && !in.mand[p] && rng(10) == 0) st.remove(p);
+  282: st.remove(q); st.add(p, d, r, t);
+  317: st.remove(p1); st.add(p2, d1, r2, t1);
+  321: st.remove(p1); st.remove(p2);
+  331: st.remove(p1); st.remove(p2);
+  390: ofstream os(f); os << j.dump(1) << endl;
+threads:
+  405: for (int k = 0; k < NT; k++) th.emplace_back([&, k]() {
+integer tables with >= 10 entries:
+string literals (unique, excluding JSON keys of the format and messages):
+  instance-id-like: none
+  other: ['A', 'CYC', 'NOSTRICT', 'PEXTRA', 'TF', 'TS', 'json.hpp', 'usage: %s inst sol time [seed]\\n']
+  longest literal: 64 characters
+literals equal to a distinctive instance size:
+  290: 36 = i14.occupants,i16.nurses,i25.occupants: } else if (mv < 36) {
+  308: 39 = i30.occupants: } else if (mv < 39) {
+  325: 45 = i02.people,i03.patients: } else if (mv < 45) {
+equality tests of a size-like quantity with a constant:
+getenv:
+  77: int PEXTRA = getenv("PEXTRA") ? atoi(getenv("PEXTRA")) : 40;
+  78: Input in; bool useStrict = !getenv("NOSTRICT");
+  403: int cycles = getenv("CYC") ? atoi(getenv("CYC")) : (tEnd > 200 ? 4 : 2);
+  409: double Ts = getenv("TS") ? atof(getenv("TS")) : 300.0, Tf = getenv("TF") ? atof(getenv("TF")) : 0.3;
+process, network, hardware_concurrency, filesystem:
+comparisons of an identifier with an integer constant >= 20 (lines without rng/rand/%):
+  403: int cycles = getenv("CYC") ? atoi(getenv("CYC")) : (tEnd > 200 ? 4 : 2);
+runs: 600, feasible 600, wall max 582.0 s, over limit 0, peak solver tasks {'5': 600}, peak memory max 13.2 MB
+distinct feasible costs per instance over the 10 seeds: min 6, median 10, max 10; instances with 1 distinct cost: []

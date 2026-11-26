@@ -1,0 +1,35 @@
+solver: i06-v08  kind: specialist  commit: 631506dd3cb6aa80eb1cfddfb10d42131246ba74
+files in the commit: ['main.cpp']
+source: main.cpp, 508 lines, 24127 bytes, sha256 68d93b6ecfb2ca2c
+includes: ['bits/stdc++.h', 'json.hpp']
+argv uses:
+  490: int main(int argc, char **argv) {
+  492: if (argc < 5) { fprintf(stderr, "usage: %s inst sol time seed\n", argv[0]); return 1; }
+  493: double limit = atof(argv[3]); uint64_t seed = strtoull(argv[4], 0, 10);
+  494: readInstance(argv[1]);
+  506: writeSol(argv[2], res[b].sol);
+files and streams:
+  26: ifstream f(fn); json j; f >> j;
+  487: ofstream f(fn); f << out.dump(1) << endl;
+threads:
+  501: for (int t = 0; t < NT; t++) th.emplace_back(runSA, seed * 1000 + t * 7919 + 1, endTime, ref(res[t]), t);
+integer tables with >= 10 entries:
+string literals (unique, excluding JSON keys of the format and messages):
+  instance-id-like: none
+  other: ['A', 'HM', 'HW', 'NCYC', 'PPAT', 'SHARE', 'TMAX', 'TMIN', 'best cost %lld\\n', 'json.hpp', 'no feasible solution found (hard=%lld)\\n', 'room %lld ot %lld surg %lld mand %lld\\n', 'usage: %s inst sol time seed\\n']
+  longest literal: 61 characters
+literals equal to a distinctive instance size:
+equality tests of a size-like quantity with a constant:
+getenv:
+  271: double Tmax = getenv("TMAX") ? atof(getenv("TMAX")) : 30.0, Tmin = getenv("TMIN") ? atof(getenv("TMIN")) : 0.2;
+  277: double PPAT = getenv("PPAT") ? atof(getenv("PPAT")) : 0.45;
+  278: bool SHARE = getenv("SHARE") ? atoi(getenv("SHARE")) : 1;
+  279: double ncyc = getenv("NCYC") ? atof(getenv("NCYC")) : max(4.0, min(12.0, (endTime - startT) / 10.0));
+  495: if (getenv("HW")) HW = atoll(getenv("HW"));
+  496: if (getenv("HM")) HM = atoll(getenv("HM"));
+process, network, hardware_concurrency, filesystem:
+comparisons of an identifier with an integer constant >= 20 (lines without rng/rand/%):
+  307: for (int tries = 0; tries < 20; tries++) {
+  338: for (int q : I.surgPats[su]) if (st.adm[q] == d && q != cur && nc < 64 && !I.compatRooms[q].empty()) {
+runs: 600, feasible 600, wall max 592.1 s, over limit 0, peak solver tasks {'5': 600}, peak memory max 8.8 MB
+distinct feasible costs per instance over the 10 seeds: min 5, median 10, max 10; instances with 1 distinct cost: []

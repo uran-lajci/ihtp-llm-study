@@ -1,0 +1,34 @@
+solver: i24-v09  kind: specialist  commit: 29ff96b540006db71a4ceaf2f06741c891521fcd
+files in the commit: ['main.cpp']
+source: main.cpp, 601 lines, 26738 bytes, sha256 cbefbdb7ccba9114
+includes: ['bits/stdc++.h', 'json.hpp']
+argv uses:
+  584: int main(int argc, char** argv) {
+  586: if (argc < 5) { fprintf(stderr, "usage: %s inst sol time seed\n", argv[0]); return 1; }
+  587: string inF = argv[1], outF = argv[2];
+  588: double tl = atof(argv[3]); uint64_t seed = strtoull(argv[4], 0, 10);
+files and streams:
+  33: ifstream is(fn); json j; is >> j;
+  365: { ofstream os(tmp); os << j.dump(1); }
+  366: rename(tmp.c_str(), fn.c_str());
+threads:
+  595: for (int k = 0; k < NT; k++) th.emplace_back([&, k]() { res[k] = runSA(seed * 1000 + k * 7919 + 1, tEnd, k == 0); });
+integer tables with >= 10 entries:
+string literals (unique, excluding JSON keys of the format and messages):
+  instance-id-like: none
+  other: ['.tmp', 'A', 'CYC', 'T0', 'T0R', 'T1', 'best cost %lld\\n', 'greedy cost %lld (check %lld) t=%.1f\\n', 'json.hpp', 'thread loaded global best %lld\\n', 'usage: %s inst sol time seed\\n']
+  longest literal: 45 characters
+literals equal to a distinctive instance size:
+  427: 45 = i02.people,i03.patients: if (mv < 45) {
+  490: 52 = i19.nurses: } else if (mv < 52) {
+  506: 57 = i25.nurses: } else if (mv < 57) {
+equality tests of a size-like quantity with a constant:
+getenv:
+  384: int CYC = getenv("CYC") ? atoi(getenv("CYC")) : 1;
+  389: double T0t = getenv("T0") ? atof(getenv("T0")) : 60.0, T1t = getenv("T1") ? atof(getenv("T1")) : 0.3;
+  409: T0t = getenv("T0R") ? atof(getenv("T0R")) : 15.0;
+process, network, hardware_concurrency, filesystem:
+comparisons of an identifier with an integer constant >= 20 (lines without rng/rand/%):
+  476: for (int tr = 0; tr < 40; tr++) {
+runs: 600, feasible 596, wall max 594.2 s, over limit 0, peak solver tasks {'5': 600}, peak memory max 15.8 MB
+distinct feasible costs per instance over the 10 seeds: min 4, median 10, max 10; instances with 1 distinct cost: []

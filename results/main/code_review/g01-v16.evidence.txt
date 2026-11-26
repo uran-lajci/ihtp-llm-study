@@ -1,0 +1,55 @@
+solver: g01-v16  kind: generalist  commit: f31aaeeb62ebaf7792def5b975ab4e466cea378d
+files in the commit: ['.gitignore', 'README.md', 'main.cpp']
+source: main.cpp, 914 lines, 41760 bytes, sha256 b77cc89ffae46897
+includes: ['bits/stdc++.h', 'json.hpp']
+argv uses:
+  898: int main(int argc, char** argv) {
+  901: string inst = argv[1], sol = argv[2]; double tl = atof(argv[3]); uint64_t seed = atoll(argv[4]);
+files and streams:
+  28: ifstream is(fn); json j; is >> j;
+  227: void remove(int p) {
+  296: for (int p = 0; p < I.P; p++) if (adm[p] >= 0) remove(p);
+  355: ofstream os(fn); os << j.dump(1) << endl;
+  414: if (st.adm[p] >= 0) st.remove(p);
+  446: if (a0 >= 0) st.remove(p);
+  466: if (a0 >= 0) st.remove(p);
+  479: st.remove(p);
+  616: if (a0 >= 0) st.remove(p);
+  631: if (a0 >= 0) st.remove(p);
+  686: if (a0 >= 0) st.remove(p);
+  829: if (st.adm[u.p] >= 0) st.remove(u.p);
+  863: if (a0 >= 0) st.remove(p);
+  884: if (st.hard != 0) { st.remove(p); if (a0 >= 0) st.insert(p, a0, r0, t0); }
+threads:
+  907: for (int i = 0; i < nth; i++) th.emplace_back(worker, i, seed, tlim);
+integer tables with >= 10 entries:
+string literals (unique, excluding JSON keys of the format and messages):
+  instance-id-like: none
+  other: ['%lf,%lf,%lf,%lf', 'A', 'BRK', 'BRP', 'CPY', 'DBG', 'EJB', 'EJM', 'HWV', 'KEEPR', 'MVR', 'NSYNC', 'NTH', 'PM', 'SYNC0', 'SYNCHALF', 'TE', 'TS', 'best %lld\\n', 'delta mismatch %lld vs %lld\\n', 'delta mismatch2 %lld vs %lld\\n', 'delta mismatch3 %lld vs %lld\\n', 'json.hpp', 'polish %lld -> %lld (t=%.2f)\\n', 'usage: ihtp inst sol time seed\\n']
+  longest literal: 61 characters
+literals equal to a distinctive instance size:
+equality tests of a size-like quantity with a constant:
+getenv:
+  368: double Tstart = getenv("TS")?atof(getenv("TS")):200, Tend = getenv("TE")?atof(getenv("TE")):0.5;
+  372: const char* pv = getenv("PM");
+  381: int MVR = getenv("MVR") ? atoi(getenv("MVR")) : 110;  // 100 base moves + 10 extra ejection-chain weight
+  382: double KEEPR = getenv("KEEPR") ? atof(getenv("KEEPR")) : 0.5;
+  383: int CPY = getenv("CPY") ? atoi(getenv("CPY")) : 20;
+  384: int BRP = getenv("BRP") ? atoi(getenv("BRP")) : 3;
+  385: bool DBG = getenv("DBG") != nullptr;
+  386: int BRK = getenv("BRK") ? atoi(getenv("BRK")) : 6;
+  387: int EJB = getenv("EJB") ? atoi(getenv("EJB")) : 1;
+  388: int EJM = getenv("EJM") ? atoi(getenv("EJM")) : 15;
+  393: int ns = getenv("NSYNC") ? atoi(getenv("NSYNC")) : 8; double s0 = getenv("SYNC0") ? atof(getenv("SYNC0")) : 0.25;
+  397: bool SYNCHALF = getenv("SYNCHALF") ? atoi(getenv("SYNCHALF")) : 0;
+  903: if (getenv("HWV")) HW = atoll(getenv("HWV"));
+  905: int nth = getenv("NTH")?atoi(getenv("NTH")):4; nth = max(1, min(4, nth));
+process, network, hardware_concurrency, filesystem:
+comparisons of an identifier with an integer constant >= 20 (lines without rng/rand/%):
+  618: if (del <= 0 || (del < 25 * temp && rf() < exp(-del / temp))) {
+  645: if (del <= 0 || (del < 25 * temp && rf() < exp(-del / temp))) {
+  699: if (del <= 0 || (del < 25 * temp && rf() < exp(-del / temp))) {
+  823: if (delta <= 0 || (delta < 25 * temp && rf() < exp(-delta / temp))) {
+  850: for (int pass = 0; pass < 20 && elapsed() < deadline; pass++) {
+runs: 600, feasible 600, wall max 588.6 s, over limit 0, peak solver tasks {'5': 600}, peak memory max 8.5 MB
+distinct feasible costs per instance over the 10 seeds: min 4, median 10, max 10; instances with 1 distinct cost: []

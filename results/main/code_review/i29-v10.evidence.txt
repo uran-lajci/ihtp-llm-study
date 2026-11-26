@@ -1,0 +1,32 @@
+solver: i29-v10  kind: specialist  commit: 71d79d5be919ca195ecb994b96fab1cf78ed819a
+files in the commit: ['main.cpp']
+source: main.cpp, 496 lines, 23051 bytes, sha256 b11ee865d07eadc7
+includes: ['bits/stdc++.h', 'json.hpp']
+argv uses:
+  480: int main(int argc, char** argv) {
+  482: if (argc < 5) { fprintf(stderr, "usage: %s inst sol time seed\n", argv[0]); return 1; }
+  483: double tl = atof(argv[3]); unsigned seed = atoi(argv[4]);
+  484: load(argv[1]);
+  494: writeSol(bestState, argv[2]);
+files and streams:
+  30: ifstream f(fn); json j; f >> j;
+  250: ofstream f(fn); f << out.dump(1);
+threads:
+  488: for (int i = 0; i < nt; i++) th.emplace_back(worker, i, seed);
+integer tables with >= 10 entries:
+string literals (unique, excluding JSON keys of the format and messages):
+  instance-id-like: none
+  other: [' %lld', 'A', 'SYNC', 'TE', 'TS', '\\n', 'best %lld comps:', 'json.hpp', 'no feasible solution found\\n', 'thread %d iters %lld best %lld\\n', 'usage: %s inst sol time seed\\n']
+  longest literal: 32 characters
+literals equal to a distinctive instance size:
+  346: 45 = i02.people,i03.patients: } else if (mv < 45) {
+  383: 55 = i23.nurses,i27.nurses: } else if (mv < 55) {
+equality tests of a size-like quantity with a constant:
+getenv:
+  262: double Tstart = getenv("TS") ? atof(getenv("TS")) : 100.0, Tend = getenv("TE") ? atof(getenv("TE")) : 0.2;
+  271: bool useSync = getenv("SYNC") ? atoi(getenv("SYNC")) : 0; int syncIdx = 0; double syncF[3] = {0.2, 0.5, 0.8};
+process, network, hardware_concurrency, filesystem:
+comparisons of an identifier with an integer constant >= 20 (lines without rng/rand/%):
+  331: for (int tr = 0; tr < 40; tr++) {
+runs: 600, feasible 597, wall max 594.0 s, over limit 0, peak solver tasks {'5': 600}, peak memory max 7.9 MB
+distinct feasible costs per instance over the 10 seeds: min 7, median 10, max 10; instances with 1 distinct cost: []

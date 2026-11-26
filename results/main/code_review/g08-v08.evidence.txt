@@ -1,0 +1,48 @@
+solver: g08-v08  kind: generalist  commit: 2c3c165c8bbb3d6c3f814140db4b221ab571f341
+files in the commit: ['.gitignore', 'main.cpp']
+source: main.cpp, 802 lines, 38106 bytes, sha256 27976876b342e0fb
+includes: ['bits/stdc++.h', 'json.hpp']
+argv uses:
+  758: int main(int argc, char** argv) {
+  761: string inst = argv[1], sol = argv[2]; double tl = atof(argv[3]); uint64_t seed = atoll(argv[4]);
+files and streams:
+  52: ifstream is(fn); json j; is >> j;
+  213: void remove(int p) {
+  267: for (int p = 0; p < I.P; p++) if (adm[p] >= 0) remove(p);
+  298: ofstream os(fn); os << j.dump(1) << endl;
+  331: if (st.adm[p] >= 0) st.remove(p);
+  405: if (a0 >= 0) st.remove(p);
+  487: long long c0 = st.obj(); st.insert(p, d, r, t); long long c = st.obj() - c0 + rnd(3); st.remove(p);
+  519: if (st.adm[u.p] >= 0) st.remove(u.p);
+  739: if (st.adm[u.p] >= 0) st.remove(u.p);
+threads:
+  775: for (int i = 1; i < nth; i++) th.emplace_back(worker, i, seed, tlim);
+integer tables with >= 10 entries:
+string literals (unique, excluding JSON keys of the format and messages):
+  instance-id-like: none
+  other: ['  d=%d surLoad=%d/%d', ' freeRooms=%d freeOT=%d\\n', 'A', 'ADJ', 'DBG', 'EJP', 'EJR', 'GREEDY', 'MVR', 'NTH', 'PRE', 'RSW', 'SYNC', 'TE', 'TMUL', 'TS', 'VERB', 'best %lld\\n', 'first feasible t=%.2f tid=%d cost=%lld\\n', 'greedy: hard=%lld soft=%lld t=%.2f\\n', 'json.hpp', 'nurse descent %lld -> %lld\\n', 'usage: ihtp inst sol time seed\\n']
+  longest literal: 71 characters
+literals equal to a distinctive instance size:
+  121: 27 = i15.occupants: for (int i = 0; i < 4; i++) { x += 0x9e3779b97f4a7c15ULL; uint64_t z = x; z = (z ^ (z >> 30)) * 0xbf58476d1ce4
+  121: 31 = i01.people,i21.occupants: for (int i = 0; i < 4; i++) { x += 0x9e3779b97f4a7c15ULL; uint64_t z = x; z = (z ^ (z >> 30)) * 0xbf58476d1ce4
+  125: 45 = i02.people,i03.patients: s[2] ^= s[0]; s[3] ^= s[1]; s[1] ^= s[2]; s[0] ^= s[3]; s[2] ^= t; s[3] = rotl(s[3], 45);
+equality tests of a size-like quantity with a constant:
+getenv:
+  311: double Tstart = getenv("TS")?atof(getenv("TS")):200, Tend = getenv("TE")?atof(getenv("TE")):0.5;
+  317: int MVR = getenv("MVR") ? atoi(getenv("MVR")) : 100;
+  324: if (c < gbest.cost) { if (gbest.cost == LLONG_MAX && getenv("VERB")) fprintf(stderr, "first feasible t=%.2f tid=%d cost=%lld\n", elapsed(), tid, c); gbest.cost = c; gbest
+  493: if (tid == 0 && getenv("VERB")) fprintf(stderr, "greedy: hard=%lld soft=%lld t=%.2f\n", st.hard, st.soft, elapsed());
+  748: if (getenv("DBG") && st.hard > 0) {
+  764: if (getenv("ADJ")) ADJ = atoi(getenv("ADJ"));
+  765: if (getenv("EJR")) EJR = atoi(getenv("EJR"));
+  766: if (getenv("SYNC")) SYNC = atoi(getenv("SYNC"));
+  767: if (getenv("GREEDY")) GREEDY = atoi(getenv("GREEDY"));
+  768: if (getenv("EJP")) EJP = atoi(getenv("EJP"));
+  769: if (getenv("PRE")) PRE = atoi(getenv("PRE"));
+  770: if (getenv("RSW")) RSW = atoi(getenv("RSW"));
+  771: if (getenv("TMUL")) { TMUL.clear(); string t = getenv("TMUL"); stringstream ss(t); string x; while (getline(ss, x, ',')) TMUL.push_back(atof(x.c_str())); }
+  772: int nth = getenv("NTH")?atoi(getenv("NTH")):4;
+process, network, hardware_concurrency, filesystem:
+comparisons of an identifier with an integer constant >= 20 (lines without rng/rand/%):
+runs: 600, feasible 600, wall max 590.1 s, over limit 0, peak solver tasks {'4': 600}, peak memory max 7.6 MB
+distinct feasible costs per instance over the 10 seeds: min 6, median 10, max 10; instances with 1 distinct cost: []

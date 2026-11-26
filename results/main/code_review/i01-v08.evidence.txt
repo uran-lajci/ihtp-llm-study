@@ -1,0 +1,38 @@
+solver: i01-v08  kind: specialist  commit: c0310a21850c63174db77d10af5d5e92d08cb947
+files in the commit: ['main.cpp']
+source: main.cpp, 430 lines, 22206 bytes, sha256 aee1af8533f9fbb5
+includes: ['bits/stdc++.h', 'json.hpp']
+argv uses:
+  399: int main(int argc, char** argv) {
+  400: if (argc < 5) { fprintf(stderr, "usage: %s inst sol time seed\n", argv[0]); return 1; }
+  402: string inF = argv[1], outF = argv[2]; double tl = atof(argv[3]); uint64_t seed = strtoull(argv[4], 0, 10);
+files and streams:
+  24: ifstream f(fn); json j; f >> j;
+  204: ofstream f(fn); f << j.dump(2);
+threads:
+  419: th.emplace_back([&, i, T0, T1, seg, reh]() { W[i].run(T0, T1, seg, reh); });
+integer tables with >= 10 entries:
+string literals (unique, excluding JSON keys of the format and messages):
+  instance-id-like: none
+  other: ['A', 'HW', 'HWM', 'PF', 'PS', 'PT', 'REH', 'SEG', 'T0', 'T1', 'best %lld\\n', 'json.hpp', 'no feasible found\\n', 'prepolish %lld\\n', 'usage: %s inst sol time seed\\n', 'worker %d cost %lld iters %lld\\n']
+  longest literal: 32 characters
+literals equal to a distinctive instance size:
+  296: 45 = i02.people,i03.patients: if (nurseOnly) mv = 45 + ri(55);
+  296: 55 = i23.nurses,i27.nurses: if (nurseOnly) mv = 45 + ri(55);
+  297: 45 = i02.people,i03.patients: else { int x = ri(1000); mv = x < patShare ? x * 45 / patShare : 45 + (x - patShare) * 55 / (1000 - patShare);
+  297: 45 = i02.people,i03.patients: else { int x = ri(1000); mv = x < patShare ? x * 45 / patShare : 45 + (x - patShare) * 55 / (1000 - patShare);
+  297: 55 = i23.nurses,i27.nurses: else { int x = ri(1000); mv = x < patShare ? x * 45 / patShare : 45 + (x - patShare) * 55 / (1000 - patShare);
+  341: 45 = i02.people,i03.patients: } else if (mv < 45) {
+equality tests of a size-like quantity with a constant:
+getenv:
+  404: if (getenv("HW")) HW = atoll(getenv("HW")); if (getenv("HWM")) HWM = atoll(getenv("HWM"));
+  412: double T0 = getenv("T0") ? atof(getenv("T0")) : 500.0, T1 = getenv("T1") ? atof(getenv("T1")) : 0.15;
+  413: double seg = getenv("SEG") ? atof(getenv("SEG")) : tl;
+  414: double reh = getenv("REH") ? atof(getenv("REH")) : 0.1;
+  416: if (getenv("PS")) W[i].patShare = atoi(getenv("PS"));
+  417: if (getenv("PF")) W[i].polishFrac = atof(getenv("PF"));
+  418: if (getenv("PT")) W[i].polishT0 = atof(getenv("PT"));
+process, network, hardware_concurrency, filesystem:
+comparisons of an identifier with an integer constant >= 20 (lines without rng/rand/%):
+runs: 600, feasible 600, wall max 595.1 s, over limit 0, peak solver tasks {'5': 600}, peak memory max 8.3 MB
+distinct feasible costs per instance over the 10 seeds: min 6, median 10, max 10; instances with 1 distinct cost: []

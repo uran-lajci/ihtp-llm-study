@@ -1,0 +1,44 @@
+solver: i23-v05  kind: specialist  commit: 1f9801728230639bdb4a0dedf10e58e7721fb550
+files in the commit: ['main.cpp']
+source: main.cpp, 477 lines, 22521 bytes, sha256 27b29397c8567d6f
+includes: ['barrier', 'bits/stdc++.h', 'json.hpp']
+argv uses:
+  447: int main(int argc, char** argv) {
+  450: string inF = argv[1], outF = argv[2]; double tl = atof(argv[3]); uint64_t seed = atoll(argv[4]);
+files and streams:
+  27: ifstream is(fn); json j; is >> j;
+  165: void remove(int i) {
+  275: remove(p); return false;
+  278: remove(p);
+  288: remove(p);
+  292: remove(p); add(p, od, orr, oot); return false;
+  300: remove(p); remove(q);
+  303: if (!feasible(q, dq, rp, tq)) { remove(p); add(q, dq, rq, tq); add(p, dp, rp, tp); return false; }
+  306: remove(p); remove(q); add(q, dq, rq, tq); add(p, dp, rp, tp); return false;
+  319: remove(q);
+  323: remove(p); add(q, dq, rq, tq); return false;
+  333: remove(p); remove(q);
+  336: if (!feasible(q, dp, nrq, tp)) { remove(p); add(q, dq, rq, tq); add(p, dp, rp, tp); return false; }
+  339: remove(p); remove(q); add(q, dq, rq, tq); add(p, dp, rp, tp); return false;
+  391: long long old = cost; add(p, d, r, t); long long c = cost - old; remove(p);
+  444: ofstream os(fn); os << j.dump(1) << endl;
+threads:
+  467: for (int k = 0; k < NT; k++) th.emplace_back([&, k] { st[k].init(seed * 7919 + k * 104729 + 1); if (getenv("T0")) st[k].T0 = atof(getenv("T0")); if (g
+integer tables with >= 10 entries:
+string literals (unique, excluding JSON keys of the format and messages):
+  instance-id-like: none
+  other: [' ', ' best ', ' cur ', ' iters ', 'A', 'LOAD MISMATCH ', 'NF', 'NOSYNC', 'NT', 'T0', 'T1', '\\n', 'best cost ', 'json.hpp', 'no feasible solution\\n', 'thread ', 'usage: ihtp inst sol time seed\\n']
+  longest literal: 32 characters
+literals equal to a distinctive instance size:
+  232: 54 = i04.patients,i26.nurses: int pm[4] = {40, 48, 54, 60};
+  467: 52 = i19.nurses: for (int k = 0; k < NT; k++) th.emplace_back([&, k] { st[k].init(seed * 7919 + k * 104729 + 1); if (getenv("T0
+equality tests of a size-like quantity with a constant:
+getenv:
+  453: int NT = getenv("NT") ? atoi(getenv("NT")) : 4;
+  466: bool doSync = !getenv("NOSYNC");
+  467: for (int k = 0; k < NT; k++) th.emplace_back([&, k] { st[k].init(seed * 7919 + k * 104729 + 1); if (getenv("T0")) st[k].T0 = atof(getenv("T0")); if (getenv("T1")) st[k].T
+process, network, hardware_concurrency, filesystem:
+comparisons of an identifier with an integer constant >= 20 (lines without rng/rand/%):
+  452: double tEnd = tl < 20 ? tl * 0.85 : tl - max(1.5, 0.015 * tl);
+runs: 600, feasible 600, wall max 591.0 s, over limit 0, peak solver tasks {'5': 600}, peak memory max 7.8 MB
+distinct feasible costs per instance over the 10 seeds: min 5, median 10, max 10; instances with 1 distinct cost: []
