@@ -128,7 +128,7 @@ The analysis script is `harness/analyze_main.py`. It was written on 26 November 
 - **Exact tests.** The Mann–Whitney and Wilcoxon p-values are exact permutation p-values computed from the observed ranks. The Spearman p-value uses 100,000 random permutations. Only the Python standard library is used.
 - **Seeds against sessions (Q4).** Per instance, the standard deviation of the 10 generalists' median costs is compared with the mean standard deviation of one generalist's 10 runs, both as a percentage of the best known score and averaged over the instances.
 
-The two figures of the paper outline are not produced by the script yet; it writes the tables behind them.
+The two figures of the paper outline are drawn from its tables by `harness/plot_main.py` (written 26 November 2026, after the analysis).
 
 ## Limitation of the comparison in Q3
 
@@ -156,7 +156,7 @@ A generalist differs from a specialist in three ways at once: it had four hours 
 | Code check of the 40 final solvers | automatic part done 11 November 2026 (`results/main/code_review/`); the review of each solver is to do during `main` |
 | `analyze_main.py` | written 26 November 2026, before the `main` results were merged; tested on made-up data |
 | `main`, merge | done 12–26 November 2026: 24,000 runs, merge check without problems; see "Record of the experiment" |
-| Analysis of Q2–Q6 | done 26 November 2026: `results/main/summary/summary.md`. Figures to do |
+| Analysis of Q2–Q6 | done 26 November 2026: `results/main/summary/summary.md`; the two figures are `fig_specialists_heatmap` and `fig_public_hidden` in the same folder |
 
 ## Record of the experiment
 
