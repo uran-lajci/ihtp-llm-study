@@ -122,7 +122,13 @@ All tests are two-sided at the 5% level. This section is fixed before `select` s
 - The main result is the distribution over the solvers of each kind (median and interquartile range over the 10 generalists and over the 30 specialists). The best single solver and the best run per instance are secondary results; the best run per instance is the best of 400 runs against 10 runs of each finalist, and is reported as such.
 - Runs with a cost below the best known score are listed, after validation of the solution file with the official validator.
 
-The analysis script (`harness/analyze_main.py`) is still to be written. It is written and committed before the results of `main` are merged.
+The analysis script is `harness/analyze_main.py`. It was written on 26 November 2026, after `main` had finished on the servers and before any of its results were merged or looked at, and tested on a made-up score table only. Three details that the text above leaves open are fixed in it:
+
+- **Undefined medians.** When 5 or more of a solver's 10 runs on an instance are infeasible, its median cost and its gap on that instance are undefined. The solver then shares the last ranks on that instance. A mean gap is taken over the instances where the gap is defined, and the number left out is reported with it. In the Wilcoxon test such a pair counts as the largest difference; two undefined medians count as a tie.
+- **Exact tests.** The Mann–Whitney and Wilcoxon p-values are exact permutation p-values computed from the observed ranks. The Spearman p-value uses 100,000 random permutations. Only the Python standard library is used.
+- **Seeds against sessions (Q4).** Per instance, the standard deviation of the 10 generalists' median costs is compared with the mean standard deviation of one generalist's 10 runs, both as a percentage of the best known score and averaged over the instances.
+
+The two figures of the paper outline are not produced by the script yet; it writes the tables behind them.
 
 ## Limitation of the comparison in Q3
 
@@ -148,8 +154,8 @@ A generalist differs from a specialist in three ways at once: it had four hours 
 | Server set-up, `speed`, `smoke` | done 11 November 2026 on all six servers |
 | `select`, selection check | done 11–12 November 2026: 1,200 runs, all 40 last commits confirmed as final solvers (`config/solvers_final.csv`); see "Record of the experiment" |
 | Code check of the 40 final solvers | automatic part done 11 November 2026 (`results/main/code_review/`); the review of each solver is to do during `main` |
-| `analyze_main.py` | to write before the `main` results are merged |
-| `main`, merge | to do |
+| `analyze_main.py` | written 26 November 2026, before the `main` results were merged; tested on made-up data |
+| `main`, merge | `main` finished on all six servers on 25–26 November 2026; disturbed runs were redone on 26 November and the results are pushed (24,000 records). Merge and analysis to do |
 
 ## Record of the experiment
 
@@ -179,7 +185,7 @@ Selection block: 200 runs per server, 1,200 in total, started between 17:57 and 
 | Date | What | Reason |
 |---|---|---|
 | 12 November 2026 | The servers' results reach the laptop through git (each server commits and pushes `results/main/<SERVER>/`), not as packed files | Simpler to operate by hand; the content is the same |
-| 12 November 2026 | The selection was decided while LYDRA's three disturbed runs had not yet been redone. They are redone at the start of `main` on LYDRA (`harness/run_main.sh main --redo-disturbed`), and the selection check is repeated on the final records | Not to hold up the other servers for three runs; only one of the three (`g08-v08` on i26) enters the selection rule, and it was feasible |
+| 12 November 2026 | The selection list was written from records in which LYDRA's three disturbed runs had not yet been redone. They were redone on LYDRA on 12 November between 17:44 and 18:04 (`harness/run_main.sh select --redo-disturbed`), before `main` started there; all three reruns are feasible, so the selection is unchanged. The selection check is repeated on the final records | Only one of the three (`g08-v08` on i26) enters the selection rule, and it was feasible in both runs |
 | 12 November 2026 | The review of the 40 final solvers for embedded solutions or instance-specific data is done during `main`, not before it | The review needs no runs and a solver that fails it is excluded afterwards; the automatic check flagged nothing that looks like embedded data |
 | 11 November 2026 | The servers are not identical in software: PARTINA runs Ubuntu 22.04.2 and the others 22.04.5; LYDRA runs kernel 6.8.0-106 and the others 6.8.0-138 | Found at set-up; the compiler, the binaries and the measured speed agree (table above) |
 
