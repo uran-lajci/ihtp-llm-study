@@ -11,12 +11,12 @@ UncoveredRoom.....................0
 Total violations = 0
 
 COSTS (weight X cost): 
-RoomAgeMix...........................120 (  5 X  24)
-RoomSkillLevel.......................511 (  1 X 511)
-ContinuityOfCare....................1361 (  1 X 1361)
-ExcessiveNurseWorkload...............151 (  1 X 151)
-OpenOperatingTheater.................730 ( 10 X  73)
-SurgeonTransfer.......................20 ( 10 X   2)
-PatientDelay........................5070 (  5 X 1014)
-ElectiveUnscheduledPatients.........4200 (300 X  14)
-Total cost = 12163
+RoomAgeMix...........................125 (  5 X  25)
+RoomSkillLevel.......................514 (  1 X 514)
+ContinuityOfCare....................1366 (  1 X 1366)
+ExcessiveNurseWorkload...............130 (  1 X 130)
+OpenOperatingTheater.................740 ( 10 X  74)
+SurgeonTransfer.......................10 ( 10 X   1)
+PatientDelay........................4915 (  5 X 983)
+ElectiveUnscheduledPatients.........4500 (300 X  15)
+Total cost = 12300

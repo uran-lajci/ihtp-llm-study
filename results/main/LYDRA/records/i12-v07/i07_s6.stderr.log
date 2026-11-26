@@ -1,0 +1,17 @@
+[t1] run 0 best 5201 at 158.6
+[t2] run 0 best 5063 at 158.6
+[t0] run 0 best 5029 at 158.6
+[t3] run 0 best 5020 at 158.6
+[t0] run 1 best 5061 at 317.2
+[t1] run 1 best 5064 at 317.2
+[t2] run 1 best 5049 at 317.2
+[t3] run 1 best 5101 at 317.2
+[t1] run 2 best 5108 at 475.8
+[t2] run 2 best 5019 at 475.8
+[t0] run 2 best 5101 at 475.8
+[t3] run 2 best 5086 at 475.8
+[t3] refine best 5019
+[t1] refine best 5014
+[t0] refine best 5019
+[t2] refine best 5018
+best 5014 time 594.7

@@ -1,0 +1,17 @@
+[t0] run 0 best 67973 at 158.6
+[t1] run 0 best 67685 at 158.6
+[t3] run 0 best 66557 at 158.6
+[t2] run 0 best 66871 at 158.6
+[t0] run 1 best 66906 at 317.2
+[t2] run 1 best 67204 at 317.2
+[t1] run 1 best 66506 at 317.2
+[t3] run 1 best 66301 at 317.2
+[t3] run 2 best 66973 at 475.8
+[t0] run 2 best 67706 at 475.8
+[t2] run 2 best 66683 at 475.8
+[t1] run 2 best 66883 at 475.8
+[t2] refine best 66079
+[t3] refine best 66035
+[t1] refine best 66127
+[t0] refine best 66135
+best 66035 time 594.7

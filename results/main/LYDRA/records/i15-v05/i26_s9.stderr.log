@@ -1,0 +1,5 @@
+thread 2: iters 406254592 best 68584 cur soft 68600 hard 0
+thread 3: iters 404240128 best 68633 cur soft 68653 hard 0
+thread 1: iters 407537920 best 68616 cur soft 68625 hard 0
+thread 0: iters 404606464 best 68601 cur soft 68606 hard 0
+best 68584

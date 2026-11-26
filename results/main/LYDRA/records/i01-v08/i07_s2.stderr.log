@@ -1,0 +1,9 @@
+prepolish 5018
+prepolish 5018
+prepolish 5005
+prepolish 5005
+worker 0 cost 5018 iters 390620160
+worker 1 cost 5018 iters 385147904
+worker 2 cost 5005 iters 389356544
+worker 3 cost 5005 iters 395198464
+best 5005

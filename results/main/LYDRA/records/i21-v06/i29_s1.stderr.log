@@ -1,5 +1,5 @@
-thread 0 best 12358 recomputed 12358 hard 0 iters 264183808
-thread 1 best 12163 recomputed 12163 hard 0 iters 270340096
-thread 2 best 12413 recomputed 12413 hard 0 iters 272994304
-thread 3 best 12594 recomputed 12594 hard 0 iters 275542016
-best cost 12163 time 594.009
+thread 0 best 12300 recomputed 12300 hard 0 iters 278270976
+thread 1 best 12529 recomputed 12529 hard 0 iters 277787648
+thread 2 best 12473 recomputed 12473 hard 0 iters 276190208
+thread 3 best 12351 recomputed 12351 hard 0 iters 277144576
+best cost 12300 time 594.008

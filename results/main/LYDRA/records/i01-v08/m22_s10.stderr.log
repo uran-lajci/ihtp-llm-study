@@ -1,0 +1,9 @@
+prepolish 21690
+prepolish 21528
+prepolish 21318
+prepolish 21318
+worker 0 cost 21318 iters 344660992
+worker 1 cost 21690 iters 344851456
+worker 2 cost 21318 iters 347055104
+worker 3 cost 21528 iters 345975808
+best 21318

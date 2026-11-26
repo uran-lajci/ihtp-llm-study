@@ -1,0 +1,17 @@
+[t0] run 0 best 12419 at 158.6
+[t1] run 0 best 12417 at 158.6
+[t2] run 0 best 12442 at 158.6
+[t3] run 0 best 12455 at 158.6
+[t1] run 1 best 12439 at 317.2
+[t3] run 1 best 12362 at 317.2
+[t0] run 1 best 12488 at 317.2
+[t2] run 1 best 12349 at 317.2
+[t1] run 2 best 12417 at 475.8
+[t0] run 2 best 12398 at 475.8
+[t3] run 2 best 12345 at 475.8
+[t2] run 2 best 12486 at 475.8
+[t3] refine best 12336
+[t0] refine best 12342
+[t1] refine best 12330
+[t2] refine best 12340
+best 12330 time 594.7

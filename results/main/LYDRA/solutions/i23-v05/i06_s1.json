@@ -4,53 +4,58 @@
    "assignments": [
     {
      "day": 0,
-     "rooms": [
-      "r4"
-     ],
+     "rooms": [],
      "shift": "late"
     },
     {
      "day": 1,
      "rooms": [
-      "r4"
+      "r1"
      ],
      "shift": "late"
     },
     {
      "day": 2,
      "rooms": [
-      "r4"
+      "r1"
      ],
      "shift": "late"
     },
     {
      "day": 3,
      "rooms": [
-      "r4"
+      "r1"
      ],
      "shift": "late"
     },
     {
      "day": 4,
-     "rooms": [],
+     "rooms": [
+      "r0",
+      "r1"
+     ],
      "shift": "late"
     },
     {
      "day": 5,
-     "rooms": [],
+     "rooms": [
+      "r0",
+      "r1"
+     ],
      "shift": "late"
     },
     {
      "day": 6,
      "rooms": [
-      "r5"
+      "r0",
+      "r1"
      ],
      "shift": "late"
     },
     {
      "day": 7,
      "rooms": [
-      "r1",
+      "r0",
       "r5"
      ],
      "shift": "late"
@@ -58,16 +63,16 @@
     {
      "day": 8,
      "rooms": [
-      "r4",
-      "r5"
+      "r0",
+      "r5",
+      "r6"
      ],
      "shift": "late"
     },
     {
      "day": 9,
      "rooms": [
-      "r3",
-      "r4",
+      "r0",
       "r5"
      ],
      "shift": "late"
@@ -75,62 +80,68 @@
     {
      "day": 10,
      "rooms": [
+      "r0",
       "r1",
-      "r4",
-      "r5"
+      "r5",
+      "r6"
      ],
      "shift": "late"
     },
     {
      "day": 11,
      "rooms": [
-      "r1"
+      "r0",
+      "r1",
+      "r6"
      ],
      "shift": "late"
     },
     {
      "day": 13,
      "rooms": [
-      "r2",
-      "r4"
+      "r0"
      ],
      "shift": "early"
     },
     {
      "day": 14,
-     "rooms": [],
+     "rooms": [
+      "r3"
+     ],
      "shift": "early"
     },
     {
      "day": 15,
+     "rooms": [
+      "r1",
+      "r3"
+     ],
+     "shift": "night"
+    },
+    {
+     "day": 16,
+     "rooms": [
+      "r3"
+     ],
+     "shift": "night"
+    },
+    {
+     "day": 18,
+     "rooms": [],
+     "shift": "late"
+    },
+    {
+     "day": 19,
      "rooms": [
       "r6"
      ],
      "shift": "night"
     },
     {
-     "day": 16,
-     "rooms": [],
-     "shift": "night"
-    },
-    {
-     "day": 18,
-     "rooms": [
-      "r1"
-     ],
-     "shift": "late"
-    },
-    {
-     "day": 19,
-     "rooms": [
-      "r0",
-      "r1"
-     ],
-     "shift": "night"
-    },
-    {
      "day": 20,
-     "rooms": [],
+     "rooms": [
+      "r6"
+     ],
      "shift": "night"
     }
    ],
@@ -141,98 +152,87 @@
     {
      "day": 0,
      "rooms": [
+      "r0",
       "r1",
-      "r3",
-      "r4"
+      "r5"
      ],
      "shift": "night"
     },
     {
      "day": 1,
      "rooms": [
+      "r0",
       "r1",
-      "r3",
-      "r4"
+      "r4",
+      "r5"
      ],
      "shift": "night"
     },
     {
      "day": 2,
      "rooms": [
+      "r0",
       "r1",
-      "r3",
-      "r4"
+      "r4",
+      "r5"
      ],
      "shift": "night"
     },
     {
      "day": 3,
      "rooms": [
-      "r1",
-      "r3",
-      "r4"
+      "r1"
      ],
      "shift": "night"
     },
     {
      "day": 5,
      "rooms": [
-      "r0",
-      "r1",
-      "r3"
+      "r2",
+      "r4"
      ],
      "shift": "early"
     },
     {
      "day": 6,
      "rooms": [
-      "r1",
-      "r3",
-      "r4"
+      "r2",
+      "r4",
+      "r5"
      ],
      "shift": "early"
     },
     {
      "day": 7,
      "rooms": [
-      "r0",
-      "r1",
-      "r3"
+      "r2",
+      "r5"
      ],
      "shift": "early"
     },
     {
      "day": 9,
-     "rooms": [
-      "r0",
-      "r3"
-     ],
+     "rooms": [],
      "shift": "early"
     },
     {
      "day": 10,
      "rooms": [
-      "r0",
-      "r3",
-      "r6"
+      "r4"
      ],
      "shift": "late"
     },
     {
      "day": 11,
      "rooms": [
-      "r0",
-      "r3",
-      "r5"
+      "r0"
      ],
      "shift": "night"
     },
     {
      "day": 13,
      "rooms": [
-      "r0",
-      "r1",
-      "r3"
+      "r2"
      ],
      "shift": "early"
     },
@@ -240,8 +240,7 @@
      "day": 14,
      "rooms": [
       "r0",
-      "r1",
-      "r2",
+      "r4",
       "r5",
       "r6"
      ],
@@ -250,35 +249,37 @@
     {
      "day": 15,
      "rooms": [
-      "r1",
+      "r0",
       "r2",
       "r4",
-      "r5"
+      "r5",
+      "r6"
      ],
      "shift": "night"
     },
     {
      "day": 17,
      "rooms": [
-      "r1",
-      "r5"
+      "r3",
+      "r4",
+      "r5",
+      "r6"
      ],
      "shift": "early"
     },
     {
      "day": 18,
      "rooms": [
-      "r1",
-      "r2",
-      "r5"
+      "r4",
+      "r5",
+      "r6"
      ],
      "shift": "early"
     },
     {
      "day": 19,
      "rooms": [
-      "r1",
-      "r2",
+      "r4",
       "r5"
      ],
      "shift": "early"
@@ -286,8 +287,7 @@
     {
      "day": 20,
      "rooms": [
-      "r1",
-      "r2",
+      "r4",
       "r5"
      ],
      "shift": "early"
@@ -320,14 +320,14 @@
     },
     {
      "day": 4,
-     "rooms": [],
+     "rooms": [
+      "r1"
+     ],
      "shift": "night"
     },
     {
      "day": 6,
-     "rooms": [
-      "r1"
-     ],
+     "rooms": [],
      "shift": "night"
     },
     {
@@ -340,20 +340,25 @@
     {
      "day": 9,
      "rooms": [
-      "r2"
+      "r2",
+      "r3"
      ],
      "shift": "early"
     },
     {
      "day": 10,
      "rooms": [
-      "r2"
+      "r2",
+      "r3"
      ],
      "shift": "late"
     },
     {
      "day": 11,
-     "rooms": [],
+     "rooms": [
+      "r2",
+      "r3"
+     ],
      "shift": "late"
     },
     {
@@ -364,17 +369,13 @@
     {
      "day": 13,
      "rooms": [
-      "r3",
-      "r5"
+      "r3"
      ],
      "shift": "night"
     },
     {
      "day": 14,
-     "rooms": [
-      "r3",
-      "r4"
-     ],
+     "rooms": [],
      "shift": "night"
     },
     {
@@ -384,34 +385,23 @@
     },
     {
      "day": 17,
-     "rooms": [
-      "r4"
-     ],
+     "rooms": [],
      "shift": "late"
     },
     {
      "day": 18,
-     "rooms": [
-      "r0",
-      "r1",
-      "r3",
-      "r4"
-     ],
+     "rooms": [],
      "shift": "night"
     },
     {
      "day": 19,
-     "rooms": [
-      "r4"
-     ],
+     "rooms": [],
      "shift": "night"
     },
     {
      "day": 20,
      "rooms": [
-      "r1",
-      "r3",
-      "r4"
+      "r2"
      ],
      "shift": "night"
     }
@@ -423,15 +413,17 @@
     {
      "day": 0,
      "rooms": [
+      "r0",
       "r1",
-      "r3"
+      "r4",
+      "r5"
      ],
      "shift": "late"
     },
     {
      "day": 1,
      "rooms": [
-      "r0"
+      "r5"
      ],
      "shift": "late"
     },
@@ -439,60 +431,59 @@
      "day": 2,
      "rooms": [
       "r0",
-      "r3",
-      "r5",
-      "r6"
+      "r4",
+      "r5"
      ],
      "shift": "late"
     },
     {
      "day": 3,
      "rooms": [
-      "r0",
-      "r5",
-      "r6"
+      "r2",
+      "r4",
+      "r5"
      ],
      "shift": "night"
     },
     {
      "day": 4,
      "rooms": [
-      "r5",
-      "r6"
+      "r4",
+      "r5"
      ],
      "shift": "night"
     },
     {
      "day": 5,
      "rooms": [
+      "r2",
       "r4",
-      "r6"
+      "r5"
      ],
      "shift": "night"
     },
     {
      "day": 6,
      "rooms": [
-      "r0",
+      "r2",
       "r3",
       "r4",
-      "r5",
-      "r6"
+      "r5"
      ],
      "shift": "night"
     },
     {
      "day": 8,
      "rooms": [
-      "r5",
-      "r6"
+      "r1"
      ],
      "shift": "early"
     },
     {
      "day": 9,
      "rooms": [
-      "r5"
+      "r1",
+      "r4"
      ],
      "shift": "early"
     },
@@ -501,15 +492,18 @@
      "rooms": [
       "r1",
       "r3",
-      "r5",
-      "r6"
+      "r4"
      ],
      "shift": "night"
     },
     {
      "day": 12,
      "rooms": [
+      "r0",
       "r1",
+      "r2",
+      "r3",
+      "r4",
       "r5",
       "r6"
      ],
@@ -518,6 +512,8 @@
     {
      "day": 13,
      "rooms": [
+      "r1",
+      "r4",
       "r5",
       "r6"
      ],
@@ -527,7 +523,7 @@
      "day": 14,
      "rooms": [
       "r1",
-      "r5",
+      "r4",
       "r6"
      ],
      "shift": "early"
@@ -535,26 +531,23 @@
     {
      "day": 15,
      "rooms": [
-      "r1",
-      "r5"
+      "r3"
      ],
      "shift": "early"
     },
     {
      "day": 16,
      "rooms": [
-      "r1",
       "r3",
-      "r5"
+      "r4",
+      "r6"
      ],
      "shift": "early"
     },
     {
      "day": 17,
      "rooms": [
-      "r1",
-      "r3",
-      "r5"
+      "r3"
      ],
      "shift": "night"
     },
@@ -568,7 +561,6 @@
     {
      "day": 20,
      "rooms": [
-      "r1",
       "r2",
       "r3",
       "r4"
@@ -583,58 +575,71 @@
     {
      "day": 0,
      "rooms": [
-      "r0"
+      "r6"
      ],
      "shift": "late"
     },
     {
      "day": 1,
-     "rooms": [
-      "r0"
-     ],
+     "rooms": [],
      "shift": "night"
     },
     {
      "day": 3,
      "rooms": [
-      "r2"
+      "r0",
+      "r6"
      ],
      "shift": "early"
     },
     {
      "day": 4,
-     "rooms": [],
+     "rooms": [
+      "r0",
+      "r6"
+     ],
      "shift": "early"
     },
     {
      "day": 5,
      "rooms": [
-      "r2"
+      "r0"
      ],
      "shift": "early"
     },
     {
      "day": 6,
      "rooms": [
-      "r2"
+      "r0",
+      "r1",
+      "r6"
      ],
      "shift": "night"
     },
     {
      "day": 7,
      "rooms": [
-      "r2"
+      "r0",
+      "r1",
+      "r4",
+      "r6"
      ],
      "shift": "night"
     },
     {
      "day": 8,
-     "rooms": [],
+     "rooms": [
+      "r0",
+      "r4",
+      "r6"
+     ],
      "shift": "night"
     },
     {
      "day": 10,
-     "rooms": [],
+     "rooms": [
+      "r0"
+     ],
      "shift": "night"
     },
     {
@@ -644,9 +649,7 @@
     },
     {
      "day": 13,
-     "rooms": [
-      "r1"
-     ],
+     "rooms": [],
      "shift": "late"
     },
     {
@@ -656,9 +659,7 @@
     },
     {
      "day": 15,
-     "rooms": [
-      "r3"
-     ],
+     "rooms": [],
      "shift": "late"
     },
     {
@@ -673,13 +674,19 @@
     },
     {
      "day": 18,
-     "rooms": [],
+     "rooms": [
+      "r0",
+      "r2",
+      "r3"
+     ],
      "shift": "night"
     },
     {
      "day": 19,
      "rooms": [
-      "r6"
+      "r0",
+      "r2",
+      "r5"
      ],
      "shift": "night"
     }
@@ -691,9 +698,8 @@
     {
      "day": 0,
      "rooms": [
-      "r0",
       "r2",
-      "r5",
+      "r3",
       "r6"
      ],
      "shift": "night"
@@ -702,7 +708,7 @@
      "day": 1,
      "rooms": [
       "r2",
-      "r5",
+      "r3",
       "r6"
      ],
      "shift": "night"
@@ -710,32 +716,31 @@
     {
      "day": 2,
      "rooms": [
-      "r0",
-      "r5"
+      "r6"
      ],
      "shift": "night"
     },
     {
      "day": 4,
      "rooms": [
-      "r0",
       "r2",
-      "r4"
+      "r3"
      ],
      "shift": "early"
     },
     {
      "day": 5,
      "rooms": [
-      "r5"
+      "r3",
+      "r6"
      ],
      "shift": "early"
     },
     {
      "day": 6,
      "rooms": [
-      "r0",
-      "r4",
+      "r2",
+      "r3",
       "r6"
      ],
      "shift": "late"
@@ -743,23 +748,16 @@
     {
      "day": 7,
      "rooms": [
-      "r0",
-      "r1",
-      "r3",
-      "r4",
-      "r5",
-      "r6"
+      "r2"
      ],
      "shift": "night"
     },
     {
      "day": 8,
      "rooms": [
-      "r0",
       "r1",
       "r2",
       "r3",
-      "r4",
       "r5"
      ],
      "shift": "night"
@@ -767,23 +765,16 @@
     {
      "day": 10,
      "rooms": [
-      "r0",
-      "r3",
-      "r4",
-      "r5",
-      "r6"
+      "r2",
+      "r5"
      ],
      "shift": "early"
     },
     {
      "day": 11,
      "rooms": [
-      "r0",
-      "r2",
-      "r3",
       "r4",
-      "r5",
-      "r6"
+      "r5"
      ],
      "shift": "late"
     },
@@ -792,7 +783,8 @@
      "rooms": [
       "r0",
       "r2",
-      "r3"
+      "r4",
+      "r5"
      ],
      "shift": "night"
     },
@@ -801,37 +793,40 @@
      "rooms": [
       "r0",
       "r2",
-      "r4"
+      "r5"
      ],
      "shift": "early"
     },
     {
      "day": 15,
-     "rooms": [],
+     "rooms": [
+      "r0",
+      "r1",
+      "r2"
+     ],
      "shift": "early"
     },
     {
      "day": 16,
      "rooms": [
       "r0",
-      "r2",
-      "r4",
-      "r6"
+      "r1",
+      "r5"
      ],
      "shift": "early"
     },
     {
      "day": 17,
      "rooms": [
-      "r2",
-      "r6"
+      "r1"
      ],
      "shift": "early"
     },
     {
      "day": 19,
      "rooms": [
-      "r4",
+      "r0",
+      "r1",
       "r6"
      ],
      "shift": "early"
@@ -839,8 +834,8 @@
     {
      "day": 20,
      "rooms": [
+      "r1",
       "r3",
-      "r4",
       "r6"
      ],
      "shift": "early"
@@ -852,20 +847,21 @@
    "assignments": [
     {
      "day": 0,
-     "rooms": [],
+     "rooms": [
+      "r4"
+     ],
      "shift": "night"
     },
     {
      "day": 2,
      "rooms": [
-      "r5"
+      "r4"
      ],
      "shift": "early"
     },
     {
      "day": 3,
      "rooms": [
-      "r3",
       "r4",
       "r5"
      ],
@@ -874,7 +870,7 @@
     {
      "day": 4,
      "rooms": [
-      "r3",
+      "r4",
       "r5"
      ],
      "shift": "early"
@@ -882,32 +878,38 @@
     {
      "day": 5,
      "rooms": [
-      "r4"
+      "r5"
      ],
      "shift": "early"
     },
     {
      "day": 6,
      "rooms": [
-      "r3"
+      "r4",
+      "r5"
      ],
      "shift": "late"
     },
     {
      "day": 7,
      "rooms": [
-      "r3"
+      "r4",
+      "r6"
      ],
      "shift": "late"
     },
     {
      "day": 8,
-     "rooms": [],
+     "rooms": [
+      "r4"
+     ],
      "shift": "late"
     },
     {
      "day": 10,
-     "rooms": [],
+     "rooms": [
+      "r6"
+     ],
      "shift": "early"
     },
     {
@@ -917,47 +919,47 @@
     },
     {
      "day": 13,
-     "rooms": [],
+     "rooms": [
+      "r3"
+     ],
      "shift": "early"
     },
     {
      "day": 14,
-     "rooms": [
-      "r3"
-     ],
+     "rooms": [],
      "shift": "early"
     },
     {
      "day": 15,
-     "rooms": [
-      "r0",
-      "r3"
-     ],
+     "rooms": [],
      "shift": "night"
     },
     {
      "day": 16,
      "rooms": [
-      "r0"
+      "r2"
      ],
      "shift": "night"
     },
     {
      "day": 18,
-     "rooms": [],
+     "rooms": [
+      "r2",
+      "r3"
+     ],
      "shift": "early"
     },
     {
      "day": 19,
      "rooms": [
-      "r0"
+      "r2"
      ],
      "shift": "early"
     },
     {
      "day": 20,
      "rooms": [
-      "r0"
+      "r2"
      ],
      "shift": "early"
     }
@@ -974,16 +976,14 @@
     {
      "day": 1,
      "rooms": [
-      "r1",
-      "r6"
+      "r1"
      ],
      "shift": "early"
     },
     {
      "day": 2,
      "rooms": [
-      "r1",
-      "r6"
+      "r1"
      ],
      "shift": "early"
     },
@@ -991,68 +991,57 @@
      "day": 3,
      "rooms": [
       "r1",
-      "r6"
+      "r3"
      ],
      "shift": "early"
     },
     {
      "day": 4,
      "rooms": [
-      "r1",
-      "r6"
+      "r1"
      ],
      "shift": "early"
     },
     {
      "day": 5,
      "rooms": [
-      "r6"
+      "r1"
      ],
      "shift": "early"
     },
     {
      "day": 6,
      "rooms": [
-      "r6"
+      "r1"
      ],
      "shift": "early"
     },
     {
      "day": 7,
      "rooms": [
-      "r6"
+      "r1",
+      "r3"
      ],
      "shift": "late"
     },
     {
      "day": 8,
-     "rooms": [
-      "r6"
-     ],
+     "rooms": [],
      "shift": "night"
     },
     {
      "day": 9,
-     "rooms": [
-      "r2",
-      "r3"
-     ],
+     "rooms": [],
      "shift": "night"
     },
     {
      "day": 11,
-     "rooms": [
-      "r2",
-      "r3"
-     ],
+     "rooms": [],
      "shift": "early"
     },
     {
      "day": 12,
-     "rooms": [
-      "r0",
-      "r3"
-     ],
+     "rooms": [],
      "shift": "early"
     },
     {
@@ -1067,7 +1056,9 @@
     },
     {
      "day": 16,
-     "rooms": [],
+     "rooms": [
+      "r2"
+     ],
      "shift": "early"
     },
     {
@@ -1087,9 +1078,7 @@
     },
     {
      "day": 20,
-     "rooms": [
-      "r0"
-     ],
+     "rooms": [],
      "shift": "late"
     }
    ],
@@ -1101,8 +1090,7 @@
      "day": 0,
      "rooms": [
       "r2",
-      "r5",
-      "r6"
+      "r3"
      ],
      "shift": "late"
     },
@@ -1110,7 +1098,7 @@
      "day": 1,
      "rooms": [
       "r2",
-      "r6"
+      "r3"
      ],
      "shift": "late"
     },
@@ -1118,56 +1106,50 @@
      "day": 2,
      "rooms": [
       "r2",
-      "r6"
+      "r3"
      ],
      "shift": "night"
     },
     {
      "day": 4,
      "rooms": [
-      "r2",
-      "r6"
+      "r2"
      ],
      "shift": "late"
     },
     {
      "day": 5,
      "rooms": [
-      "r2"
+      "r2",
+      "r3"
      ],
      "shift": "late"
     },
     {
      "day": 6,
-     "rooms": [
-      "r1",
-      "r2"
-     ],
+     "rooms": [],
      "shift": "late"
     },
     {
      "day": 7,
      "rooms": [
-      "r0",
-      "r2",
-      "r4"
+      "r2"
      ],
      "shift": "late"
     },
     {
      "day": 8,
      "rooms": [
-      "r0",
-      "r3",
-      "r6"
+      "r2"
      ],
      "shift": "late"
     },
     {
      "day": 9,
      "rooms": [
-      "r0",
       "r1",
+      "r2",
+      "r4",
       "r6"
      ],
      "shift": "late"
@@ -1175,9 +1157,9 @@
     {
      "day": 10,
      "rooms": [
-      "r0",
       "r2",
-      "r4"
+      "r5",
+      "r6"
      ],
      "shift": "night"
     },
@@ -1186,7 +1168,9 @@
      "rooms": [
       "r1",
       "r2",
+      "r3",
       "r4",
+      "r5",
       "r6"
      ],
      "shift": "night"
@@ -1195,8 +1179,6 @@
      "day": 12,
      "rooms": [
       "r1",
-      "r4",
-      "r5",
       "r6"
      ],
      "shift": "night"
@@ -1204,10 +1186,10 @@
     {
      "day": 13,
      "rooms": [
-      "r0",
       "r1",
       "r2",
       "r4",
+      "r5",
       "r6"
      ],
      "shift": "night"
@@ -1215,9 +1197,8 @@
     {
      "day": 15,
      "rooms": [
-      "r2",
-      "r3",
       "r4",
+      "r5",
       "r6"
      ],
      "shift": "early"
@@ -1225,10 +1206,9 @@
     {
      "day": 16,
      "rooms": [
-      "r0",
-      "r1",
       "r2",
-      "r3",
+      "r4",
+      "r5",
       "r6"
      ],
      "shift": "late"
@@ -1237,9 +1217,8 @@
      "day": 17,
      "rooms": [
       "r0",
-      "r1",
       "r2",
-      "r3",
+      "r4",
       "r5",
       "r6"
      ],
@@ -1248,19 +1227,18 @@
     {
      "day": 18,
      "rooms": [
-      "r0",
-      "r2",
-      "r3",
-      "r5"
+      "r4",
+      "r5",
+      "r6"
      ],
      "shift": "late"
     },
     {
      "day": 19,
      "rooms": [
-      "r2",
+      "r1",
       "r3",
-      "r5"
+      "r4"
      ],
      "shift": "night"
     },
@@ -1268,9 +1246,10 @@
      "day": 20,
      "rooms": [
       "r0",
-      "r2",
-      "r5",
-      "r6"
+      "r1",
+      "r3",
+      "r4",
+      "r5"
      ],
      "shift": "night"
     }
@@ -1282,58 +1261,56 @@
     {
      "day": 0,
      "rooms": [
-      "r3",
-      "r4"
+      "r5"
      ],
      "shift": "early"
     },
     {
      "day": 1,
      "rooms": [
+      "r0",
       "r3",
-      "r4"
+      "r5",
+      "r6"
      ],
      "shift": "early"
     },
     {
      "day": 2,
      "rooms": [
+      "r0",
       "r3",
-      "r4"
+      "r5"
      ],
      "shift": "early"
     },
     {
      "day": 3,
      "rooms": [
-      "r0",
       "r3",
-      "r6"
+      "r5"
      ],
      "shift": "late"
     },
     {
      "day": 4,
      "rooms": [
-      "r0",
       "r3",
-      "r4"
+      "r5"
      ],
      "shift": "late"
     },
     {
      "day": 5,
-     "rooms": [
-      "r0",
-      "r3",
-      "r6"
-     ],
+     "rooms": [],
      "shift": "late"
     },
     {
      "day": 7,
      "rooms": [
-      "r6"
+      "r1",
+      "r3",
+      "r4"
      ],
      "shift": "early"
     },
@@ -1341,30 +1318,25 @@
      "day": 8,
      "rooms": [
       "r1",
-      "r2"
+      "r3"
      ],
      "shift": "late"
     },
     {
      "day": 10,
      "rooms": [
-      "r2"
+      "r0"
      ],
      "shift": "early"
     },
     {
      "day": 11,
-     "rooms": [
-      "r5"
-     ],
+     "rooms": [],
      "shift": "early"
     },
     {
      "day": 12,
-     "rooms": [
-      "r2",
-      "r4"
-     ],
+     "rooms": [],
      "shift": "early"
     },
     {
@@ -1372,33 +1344,30 @@
      "rooms": [
       "r0",
       "r4",
-      "r5"
+      "r5",
+      "r6"
      ],
      "shift": "late"
     },
     {
      "day": 14,
      "rooms": [
-      "r0",
-      "r2",
-      "r5",
-      "r6"
+      "r4"
      ],
      "shift": "late"
     },
     {
      "day": 15,
      "rooms": [
-      "r2",
-      "r5",
-      "r6"
+      "r1",
+      "r4"
      ],
      "shift": "late"
     },
     {
      "day": 16,
      "rooms": [
-      "r2",
+      "r4",
       "r5",
       "r6"
      ],
@@ -1407,8 +1376,10 @@
     {
      "day": 17,
      "rooms": [
-      "r0",
+      "r1",
       "r2",
+      "r4",
+      "r5",
       "r6"
      ],
      "shift": "night"
@@ -1416,7 +1387,8 @@
     {
      "day": 18,
      "rooms": [
-      "r2",
+      "r1",
+      "r4",
       "r5",
       "r6"
      ],
@@ -1425,6 +1397,8 @@
     {
      "day": 20,
      "rooms": [
+      "r0",
+      "r1",
       "r5",
       "r6"
      ],
@@ -1438,27 +1412,29 @@
     {
      "day": 1,
      "rooms": [
-      "r0",
-      "r5"
+      "r4"
      ],
      "shift": "early"
     },
     {
      "day": 3,
      "rooms": [
-      "r0"
+      "r2"
      ],
      "shift": "early"
     },
     {
      "day": 4,
-     "rooms": [],
+     "rooms": [
+      "r2"
+     ],
      "shift": "night"
     },
     {
      "day": 5,
      "rooms": [
-      "r0"
+      "r1",
+      "r3"
      ],
      "shift": "night"
     },
@@ -1484,32 +1460,49 @@
     },
     {
      "day": 12,
-     "rooms": [],
+     "rooms": [
+      "r3"
+     ],
      "shift": "night"
     },
     {
      "day": 13,
-     "rooms": [],
+     "rooms": [
+      "r0"
+     ],
      "shift": "night"
     },
     {
      "day": 14,
-     "rooms": [],
+     "rooms": [
+      "r1",
+      "r2",
+      "r3"
+     ],
      "shift": "night"
     },
     {
      "day": 16,
-     "rooms": [],
+     "rooms": [
+      "r1",
+      "r3"
+     ],
      "shift": "late"
     },
     {
      "day": 17,
-     "rooms": [],
+     "rooms": [
+      "r1",
+      "r3"
+     ],
      "shift": "late"
     },
     {
      "day": 18,
-     "rooms": [],
+     "rooms": [
+      "r1",
+      "r3"
+     ],
      "shift": "late"
     },
     {
@@ -1532,6 +1525,7 @@
      "rooms": [
       "r0",
       "r1",
+      "r4",
       "r6"
      ],
      "shift": "early"
@@ -1539,53 +1533,49 @@
     {
      "day": 1,
      "rooms": [
-      "r1",
-      "r3",
-      "r5"
+      "r0",
+      "r4",
+      "r6"
      ],
      "shift": "late"
     },
     {
      "day": 3,
      "rooms": [
-      "r1",
-      "r5"
+      "r0",
+      "r4",
+      "r6"
      ],
      "shift": "late"
     },
     {
      "day": 4,
      "rooms": [
-      "r1",
-      "r3",
-      "r4"
+      "r6"
      ],
      "shift": "night"
     },
     {
      "day": 5,
      "rooms": [
-      "r1",
-      "r2",
-      "r3",
-      "r5"
+      "r0",
+      "r6"
      ],
      "shift": "night"
     },
     {
      "day": 7,
      "rooms": [
-      "r2",
-      "r4",
-      "r5"
+      "r0",
+      "r6"
      ],
      "shift": "early"
     },
     {
      "day": 9,
      "rooms": [
-      "r1",
-      "r4",
+      "r0",
+      "r5",
       "r6"
      ],
      "shift": "early"
@@ -1593,16 +1583,18 @@
     {
      "day": 10,
      "rooms": [
-      "r1"
+      "r1",
+      "r3",
+      "r4"
      ],
      "shift": "early"
     },
     {
      "day": 11,
      "rooms": [
-      "r0",
       "r1",
       "r4",
+      "r5",
       "r6"
      ],
      "shift": "early"
@@ -1610,31 +1602,31 @@
     {
      "day": 12,
      "rooms": [
-      "r0",
       "r1",
-      "r6"
-     ],
-     "shift": "late"
-    },
-    {
-     "day": 14,
-     "rooms": [
-      "r4"
-     ],
-     "shift": "late"
-    },
-    {
-     "day": 16,
-     "rooms": [
       "r4",
       "r5"
      ],
      "shift": "late"
     },
     {
+     "day": 14,
+     "rooms": [
+      "r5",
+      "r6"
+     ],
+     "shift": "late"
+    },
+    {
+     "day": 16,
+     "rooms": [
+      "r0"
+     ],
+     "shift": "late"
+    },
+    {
      "day": 17,
      "rooms": [
-      "r4"
+      "r0"
      ],
      "shift": "night"
     },
@@ -1642,7 +1634,7 @@
      "day": 19,
      "rooms": [
       "r1",
-      "r5"
+      "r3"
      ],
      "shift": "late"
     }
@@ -1655,22 +1647,24 @@
      "day": 0,
      "rooms": [
       "r2",
-      "r5"
+      "r3"
      ],
      "shift": "early"
     },
     {
      "day": 2,
      "rooms": [
-      "r0",
-      "r2"
+      "r2",
+      "r6"
      ],
      "shift": "early"
     },
     {
      "day": 3,
      "rooms": [
-      "r2"
+      "r0",
+      "r3",
+      "r6"
      ],
      "shift": "night"
     },
@@ -1678,7 +1672,7 @@
      "day": 4,
      "rooms": [
       "r0",
-      "r2"
+      "r3"
      ],
      "shift": "night"
     },
@@ -1686,36 +1680,50 @@
      "day": 6,
      "rooms": [
       "r0",
-      "r2"
+      "r3",
+      "r6"
      ],
      "shift": "early"
     },
     {
      "day": 7,
-     "rooms": [],
+     "rooms": [
+      "r3",
+      "r5"
+     ],
      "shift": "night"
     },
     {
      "day": 9,
      "rooms": [
-      "r2"
+      "r3"
      ],
      "shift": "late"
     },
     {
      "day": 11,
-     "rooms": [],
+     "rooms": [
+      "r0",
+      "r2",
+      "r3"
+     ],
      "shift": "early"
     },
     {
      "day": 12,
-     "rooms": [],
+     "rooms": [
+      "r0",
+      "r2",
+      "r3"
+     ],
      "shift": "late"
     },
     {
      "day": 14,
      "rooms": [
+      "r0",
       "r1",
+      "r2",
       "r3"
      ],
      "shift": "late"
@@ -1723,17 +1731,18 @@
     {
      "day": 15,
      "rooms": [
-      "r1",
-      "r4"
+      "r0",
+      "r2",
+      "r3",
+      "r5"
      ],
      "shift": "late"
     },
     {
      "day": 16,
      "rooms": [
-      "r1",
-      "r3",
-      "r4"
+      "r0",
+      "r1"
      ],
      "shift": "night"
     },
@@ -1741,15 +1750,14 @@
      "day": 18,
      "rooms": [
       "r0",
-      "r3",
-      "r4",
-      "r6"
+      "r1"
      ],
      "shift": "early"
     },
     {
      "day": 19,
      "rooms": [
+      "r5",
       "r6"
      ],
      "shift": "late"
@@ -1762,23 +1770,24 @@
     {
      "day": 2,
      "rooms": [
-      "r1"
+      "r6"
      ],
      "shift": "late"
     },
     {
      "day": 4,
      "rooms": [
-      "r1",
-      "r5"
+      "r4",
+      "r6"
      ],
      "shift": "late"
     },
     {
      "day": 5,
      "rooms": [
-      "r1",
-      "r5"
+      "r4",
+      "r5",
+      "r6"
      ],
      "shift": "late"
     },
@@ -1786,8 +1795,9 @@
      "day": 8,
      "rooms": [
       "r0",
-      "r3",
-      "r4"
+      "r4",
+      "r5",
+      "r6"
      ],
      "shift": "early"
     },
@@ -1795,41 +1805,35 @@
      "day": 9,
      "rooms": [
       "r0",
-      "r4",
-      "r5"
+      "r2",
+      "r5",
+      "r6"
      ],
      "shift": "night"
     },
     {
      "day": 12,
-     "rooms": [
-      "r3",
-      "r4",
-      "r5"
-     ],
+     "rooms": [],
      "shift": "late"
     },
     {
      "day": 15,
-     "rooms": [
-      "r0"
-     ],
+     "rooms": [],
      "shift": "early"
     },
     {
      "day": 17,
      "rooms": [
       "r0",
-      "r3",
-      "r4"
+      "r2"
      ],
      "shift": "early"
     },
     {
      "day": 18,
      "rooms": [
-      "r4",
-      "r6"
+      "r0",
+      "r2"
      ],
      "shift": "late"
     },
@@ -1838,7 +1842,6 @@
      "rooms": [
       "r0",
       "r2",
-      "r3",
       "r4"
      ],
      "shift": "late"
@@ -1850,42 +1853,45 @@
    "assignments": [
     {
      "day": 2,
-     "rooms": [],
-     "shift": "late"
-    },
-    {
-     "day": 5,
      "rooms": [
-      "r4"
+      "r3"
      ],
      "shift": "late"
     },
     {
-     "day": 8,
+     "day": 5,
      "rooms": [],
+     "shift": "late"
+    },
+    {
+     "day": 8,
+     "rooms": [
+      "r3"
+     ],
      "shift": "early"
     },
     {
      "day": 9,
      "rooms": [
       "r1",
-      "r6"
+      "r3",
+      "r4"
      ],
      "shift": "night"
     },
     {
      "day": 12,
      "rooms": [
-      "r2"
+      "r6"
      ],
      "shift": "late"
     },
     {
      "day": 13,
      "rooms": [
+      "r1",
       "r2",
-      "r3",
-      "r6"
+      "r3"
      ],
      "shift": "late"
     },
@@ -1906,16 +1912,12 @@
    "assignments": [
     {
      "day": 6,
-     "rooms": [
-      "r5"
-     ],
+     "rooms": [],
      "shift": "early"
     },
     {
      "day": 8,
-     "rooms": [
-      "r1"
-     ],
+     "rooms": [],
      "shift": "early"
     },
     {
@@ -1926,13 +1928,15 @@
     {
      "day": 15,
      "rooms": [
-      "r0"
+      "r6"
      ],
      "shift": "late"
     },
     {
      "day": 20,
-     "rooms": [],
+     "rooms": [
+      "r0"
+     ],
      "shift": "early"
     }
    ],
@@ -1944,7 +1948,7 @@
    "admission_day": 19,
    "id": "p000",
    "operating_theater": "t0",
-   "room": "r2"
+   "room": "r4"
   },
   {
    "admission_day": "none",
@@ -1977,16 +1981,16 @@
    "id": "p007"
   },
   {
-   "admission_day": 2,
+   "admission_day": 3,
    "id": "p008",
-   "operating_theater": "t1",
-   "room": "r1"
+   "operating_theater": "t0",
+   "room": "r0"
   },
   {
-   "admission_day": 14,
+   "admission_day": 15,
    "id": "p009",
    "operating_theater": "t1",
-   "room": "r2"
+   "room": "r4"
   },
   {
    "admission_day": "none",
@@ -1996,19 +2000,19 @@
    "admission_day": 1,
    "id": "p011",
    "operating_theater": "t0",
-   "room": "r3"
+   "room": "r1"
   },
   {
    "admission_day": 9,
    "id": "p012",
-   "operating_theater": "t1",
-   "room": "r3"
+   "operating_theater": "t0",
+   "room": "r1"
   },
   {
    "admission_day": 1,
    "id": "p013",
    "operating_theater": "t0",
-   "room": "r6"
+   "room": "r5"
   },
   {
    "admission_day": "none",
@@ -2029,16 +2033,16 @@
    "id": "p017"
   },
   {
-   "admission_day": 3,
+   "admission_day": 7,
    "id": "p018",
    "operating_theater": "t0",
    "room": "r0"
   },
   {
-   "admission_day": 7,
+   "admission_day": 14,
    "id": "p019",
    "operating_theater": "t0",
-   "room": "r4"
+   "room": "r3"
   },
   {
    "admission_day": "none",
@@ -2061,8 +2065,8 @@
   {
    "admission_day": 9,
    "id": "p024",
-   "operating_theater": "t1",
-   "room": "r6"
+   "operating_theater": "t0",
+   "room": "r4"
   },
   {
    "admission_day": "none",
@@ -2091,48 +2095,50 @@
   {
    "admission_day": 2,
    "id": "p031",
-   "operating_theater": "t1",
-   "room": "r0"
+   "operating_theater": "t0",
+   "room": "r4"
   },
   {
-   "admission_day": 8,
+   "admission_day": 9,
    "id": "p032",
-   "operating_theater": "t1",
-   "room": "r4"
+   "operating_theater": "t0",
+   "room": "r5"
   },
   {
    "admission_day": "none",
    "id": "p033"
   },
   {
-   "admission_day": 3,
+   "admission_day": 13,
    "id": "p034",
-   "operating_theater": "t0",
-   "room": "r5"
+   "operating_theater": "t1",
+   "room": "r4"
   },
   {
-   "admission_day": 3,
+   "admission_day": 7,
    "id": "p035",
    "operating_theater": "t0",
-   "room": "r5"
+   "room": "r6"
   },
   {
    "admission_day": "none",
    "id": "p036"
   },
   {
-   "admission_day": "none",
-   "id": "p037"
-  },
-  {
-   "admission_day": 7,
-   "id": "p038",
+   "admission_day": 3,
+   "id": "p037",
    "operating_theater": "t0",
-   "room": "r0"
+   "room": "r6"
   },
   {
    "admission_day": "none",
-   "id": "p039"
+   "id": "p038"
+  },
+  {
+   "admission_day": 2,
+   "id": "p039",
+   "operating_theater": "t0",
+   "room": "r6"
   },
   {
    "admission_day": "none",
@@ -2151,24 +2157,26 @@
    "id": "p043"
   },
   {
-   "admission_day": "none",
-   "id": "p044"
+   "admission_day": 3,
+   "id": "p044",
+   "operating_theater": "t0",
+   "room": "r3"
   },
   {
-   "admission_day": "none",
-   "id": "p045"
+   "admission_day": 2,
+   "id": "p045",
+   "operating_theater": "t0",
+   "room": "r6"
   },
   {
    "admission_day": 2,
    "id": "p046",
-   "operating_theater": "t1",
-   "room": "r6"
+   "operating_theater": "t0",
+   "room": "r5"
   },
   {
-   "admission_day": 13,
-   "id": "p047",
-   "operating_theater": "t1",
-   "room": "r5"
+   "admission_day": "none",
+   "id": "p047"
   },
   {
    "admission_day": "none",
@@ -2178,13 +2186,13 @@
    "admission_day": 8,
    "id": "p049",
    "operating_theater": "t1",
-   "room": "r4"
+   "room": "r5"
   },
   {
    "admission_day": 19,
    "id": "p050",
    "operating_theater": "t0",
-   "room": "r4"
+   "room": "r3"
   },
   {
    "admission_day": "none",
@@ -2195,20 +2203,20 @@
    "id": "p052"
   },
   {
-   "admission_day": 15,
+   "admission_day": 14,
    "id": "p053",
-   "operating_theater": "t1",
-   "room": "r6"
+   "operating_theater": "t0",
+   "room": "r0"
   },
   {
    "admission_day": "none",
    "id": "p054"
   },
   {
-   "admission_day": 9,
+   "admission_day": 8,
    "id": "p055",
    "operating_theater": "t1",
-   "room": "r1"
+   "room": "r5"
   },
   {
    "admission_day": "none",
@@ -2217,8 +2225,8 @@
   {
    "admission_day": 14,
    "id": "p057",
-   "operating_theater": "t1",
-   "room": "r3"
+   "operating_theater": "t0",
+   "room": "r1"
   },
   {
    "admission_day": "none",
@@ -2232,7 +2240,7 @@
    "admission_day": 16,
    "id": "p060",
    "operating_theater": "t0",
-   "room": "r3"
+   "room": "r0"
   },
   {
    "admission_day": "none",
@@ -2246,7 +2254,7 @@
    "admission_day": 18,
    "id": "p063",
    "operating_theater": "t1",
-   "room": "r2"
+   "room": "r4"
   },
   {
    "admission_day": "none",
@@ -2260,19 +2268,19 @@
    "admission_day": 19,
    "id": "p066",
    "operating_theater": "t0",
-   "room": "r4"
+   "room": "r3"
   },
   {
    "admission_day": 7,
    "id": "p067",
    "operating_theater": "t0",
-   "room": "r0"
+   "room": "r6"
   },
   {
    "admission_day": 13,
    "id": "p068",
    "operating_theater": "t1",
-   "room": "r1"
+   "room": "r6"
   },
   {
    "admission_day": "none",
@@ -2297,10 +2305,8 @@
    "id": "p073"
   },
   {
-   "admission_day": 15,
-   "id": "p074",
-   "operating_theater": "t1",
-   "room": "r1"
+   "admission_day": "none",
+   "id": "p074"
   },
   {
    "admission_day": "none",
@@ -2338,7 +2344,7 @@
    "admission_day": 15,
    "id": "p083",
    "operating_theater": "t1",
-   "room": "r2"
+   "room": "r4"
   },
   {
    "admission_day": "none",
@@ -2348,7 +2354,7 @@
    "admission_day": 13,
    "id": "p085",
    "operating_theater": "t1",
-   "room": "r5"
+   "room": "r4"
   },
   {
    "admission_day": "none",
@@ -2380,7 +2386,7 @@
    "admission_day": 8,
    "id": "p092",
    "operating_theater": "t1",
-   "room": "r4"
+   "room": "r2"
   },
   {
    "admission_day": "none",
@@ -2390,7 +2396,7 @@
    "admission_day": 16,
    "id": "p094",
    "operating_theater": "t0",
-   "room": "r4"
+   "room": "r1"
   },
   {
    "admission_day": "none",
@@ -2412,7 +2418,7 @@
    "admission_day": 18,
    "id": "p099",
    "operating_theater": "t1",
-   "room": "r5"
+   "room": "r2"
   },
   {
    "admission_day": "none",
@@ -2429,8 +2435,8 @@
   {
    "admission_day": 14,
    "id": "p103",
-   "operating_theater": "t1",
-   "room": "r2"
+   "operating_theater": "t0",
+   "room": "r4"
   },
   {
    "admission_day": "none",

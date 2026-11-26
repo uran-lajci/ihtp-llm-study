@@ -1,0 +1,5 @@
+thread 0 iters 719218176 best 12400
+thread 1 iters 731020800 best 12466
+thread 3 iters 727596544 best 12505
+thread 2 iters 727592192 best 12345
+best 12345 recomputed 12345

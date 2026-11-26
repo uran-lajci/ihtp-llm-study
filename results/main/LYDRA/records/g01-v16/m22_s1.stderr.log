@@ -1,0 +1,4 @@
+first feasible 48629 at t=0.01 (thread 2)
+thread 0 iters 322040832 localBest 20851 cur soft 20858 hard 0
+best 20851
+polish 20851 -> 20849 (t=588.21)

@@ -1,0 +1,9 @@
+prepolish 10858
+prepolish 10737
+prepolish 10737
+prepolish 10737
+worker 0 cost 10858 iters 587816960
+worker 1 cost 10737 iters 586211328
+worker 2 cost 10737 iters 579035136
+worker 3 cost 10737 iters 583610368
+best 10737

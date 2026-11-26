@@ -1,0 +1,5 @@
+thread 0 iters 317553664 best 42597
+thread 1 iters 316772352 best 41565
+thread 2 iters 320736256 best 30533
+thread 3 iters 318729216 best 40567
+best 30533 recheck soft 30533 hard 0
