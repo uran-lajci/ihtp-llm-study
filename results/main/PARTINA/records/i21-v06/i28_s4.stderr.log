@@ -1,0 +1,5 @@
+thread 0 best 4611686018427387903 recomputed 12077006 hard 60 iters 316753920
+thread 1 best 4611686018427387903 recomputed 30076658 hard 150 iters 315036672
+thread 2 best 77785 recomputed 77785 hard 0 iters 319378432
+thread 3 best 4611686018427387903 recomputed 30077257 hard 150 iters 315072512
+best cost 77785 time 594.009

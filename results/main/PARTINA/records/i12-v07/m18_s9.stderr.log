@@ -1,0 +1,17 @@
+[t0] run 0 best 7964 at 158.6
+[t2] run 0 best 7938 at 158.6
+[t1] run 0 best 7981 at 158.6
+[t3] run 0 best 7848 at 158.6
+[t0] run 1 best 8002 at 317.2
+[t3] run 1 best 8029 at 317.2
+[t2] run 1 best 7992 at 317.2
+[t1] run 1 best 8017 at 317.2
+[t2] run 2 best 8069 at 475.8
+[t0] run 2 best 8014 at 475.8
+[t1] run 2 best 7951 at 475.8
+[t3] run 2 best 8028 at 475.8
+[t1] refine best 7848
+[t0] refine best 7848
+[t2] refine best 7848
+[t3] refine best 7848
+best 7848 time 594.7

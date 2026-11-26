@@ -1,0 +1,5 @@
+thread 0 cost 7817 iters 677975040
+thread 1 cost 7798 iters 672360448
+thread 2 cost 7816 iters 676970496
+thread 3 cost 7842 iters 676825088
+best 7798 time 581.005

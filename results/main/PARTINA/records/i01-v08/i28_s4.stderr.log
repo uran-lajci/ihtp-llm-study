@@ -1,0 +1,9 @@
+prepolish 76625
+prepolish 76400
+prepolish 76400
+prepolish 76400
+worker 0 cost 76625 iters 395816960
+worker 1 cost 76400 iters 398374912
+worker 2 cost 76400 iters 391891968
+worker 3 cost 76400 iters 392352768
+best 76400

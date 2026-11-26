@@ -1,0 +1,9 @@
+prepolish 7948
+prepolish 7843
+prepolish 7843
+prepolish 7803
+worker 0 cost 7843 iters 280589312
+worker 1 cost 7803 iters 282403840
+worker 2 cost 7843 iters 278328320
+worker 3 cost 7948 iters 283987968
+best 7803
