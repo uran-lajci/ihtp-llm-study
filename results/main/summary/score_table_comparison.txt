@@ -1,0 +1,13 @@
+Score table of the generalist sessions against the main experiment (30 specialists, 30 public instances)
+
+Solver sources identical in both: 30 of 30
+Infeasible runs: 70 in the table, 79 in the main experiment
+Pairs with a median in both: 893 of 900
+Change of the median cost of a pair, main experiment against table, in per cent:
+  min -1.69, first quartile 0.11, median 0.36, third quartile 0.67, max 4.06
+  higher in the main experiment: 87.5% of the pairs
+  within 1%: 89.0% of the pairs; within 2%: 99.1%
+Specialists ranked by their mean cost relative to the best specialist of each instance:
+  Spearman correlation between table and main experiment: 0.993
+  best four in the table: i22, i24, i23, i18
+  best four in the main experiment: i22, i24, i23, i18

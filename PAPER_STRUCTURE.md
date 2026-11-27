@@ -10,7 +10,7 @@ Version of 26 November 2026. It replaces the outline of 10 November 2026. The ex
 - **Journal.** Operations Research Forum (Springer) remains the target. It is a hybrid journal: publish through the subscription route, which has no fee, and do not choose open access. Confirm this on the journal's "How to publish with us" page before submitting.
 - **First draft.** `paper/main.tex` of 26 November 2026 follows the old outline. Its facts, numbers and tests are correct and are the source for the new text. Its wording and its figures are not kept.
 
-**Working title:** *From an empty repository to competition-level solvers: a computational study of a coding agent as algorithm designer.*
+**Title:** *A Coding Agent as Algorithm Designer: An Evaluation on the Integrated Healthcare Timetabling Competition 2024.* Set on 27 November 2026; running title *A Coding Agent as Algorithm Designer*. The abstract was taken out on the same day and is to be written again; the earlier text is kept as a comment in `manuscript/main.tex`.
 
 ## Authors
 
@@ -62,17 +62,15 @@ The paper has four research questions. They group the six questions of EXPERIMEN
 | 2 | Related Work | | `papers/` |
 | 2.1 | Solvers for the IHTP | The competition, the methods of the finalists and of the other published approaches, and what they have in common | the IHTP papers in `papers/` |
 | 2.2 | LLMs for combinatorial optimization | Evaluation of LLMs as programmers; LLMs that evolve heuristics inside a search (FunSearch, Evolution of Heuristics, ReEvo, AlphaEvolve); agents on score-based problems (ALE-Bench); our own earlier work; where this study stands | the LLM papers in `papers/` |
-| 3 | Methodology | Overview of the two stages (Figure 2) | |
+| 3 | Methodology | Overview of the two stages, in words | |
 | 3.1 | Agent and sandbox | What the agent could do, what the workspace held and what it did not | README.md, METHOD.md §1 |
-| 3.2 | Specialist sessions | 30 sessions of one hour, one focus instance each; the prompt (Figure 3); the rule for the final solver | METHOD.md §1–3 |
+| 3.2 | Specialist sessions | 30 sessions of one hour, one focus instance each; the prompt (Figure 2); the rule for the final solver | METHOD.md §1–3 |
 | 3.3 | Generalist sessions | 10 sessions of four hours with one prompt; the 30 specialists and the score table as input | METHOD.md §4, `prompts/general_prompt.md` |
-| 3.4 | Final solvers and code check | The selection rule; the review of the 40 sources, made by Claude Code | EXPERIMENTS.md |
-| 3.5 | Measures | Median cost, gap, rank, competition rank | EXPERIMENTS.md, "Measures" |
-| 3.6 | Analysis | The tests for each research question | EXPERIMENTS.md, "Analysis" |
+| 3.4 | Measures and statistical tests (renamed from "Analysis" on 27 November 2026, to keep it apart from Section 5) | One paragraph on the measures (median cost, gap, rank, competition rank), then the tests for each research question | EXPERIMENTS.md, "Measures" and "Analysis" |
 | 4 | Experimental Setting | | |
 | 4.1 | Problem and instances | The 30 public and the 30 hidden instances and their sizes | `workspace_template/instances/`, `hidden/` |
 | 4.2 | Agent and model | Claude Code version, model, effort, tools, the development machine | METHOD.md §1 |
-| 4.3 | Evaluation runs | 40 solvers × 60 instances × 10 seeds under the competition rules; six servers, one instance per server; speed check; disturbed runs | EXPERIMENTS.md, SETUP.md |
+| 4.3 | Evaluation runs | 40 solvers × 60 instances × 10 seeds under the competition rules; that the final solver of a session is its last commit, and the review of the 40 sources by Claude Code, in one short paragraph; six servers, one instance per server; speed check; disturbed runs | EXPERIMENTS.md, SETUP.md |
 | 4.4 | Reference results | The published runs of the five finalists and the machine they were made on; the best known scores of 29 October 2026 | `baselines/`, competition paper |
 | 5 | Results and Analysis | | |
 | 5.1 | The sessions | Length, commits, tool calls and cost; how the agent worked; the first commit after about three minutes | `sessions/*/session.json`, METHOD.md §2 and §4 |
@@ -83,7 +81,7 @@ The paper has four research questions. They group the six questions of EXPERIMEN
 | 6 | Limitations | See below | |
 | 7 | Conclusion and Future Work | What the study shows about the agent, what it does not show, what a practitioner can take from it, and what should be studied next | |
 | | Acknowledgements, Declarations | Texts below | |
-| | Appendices | All 40 solvers; the servers; the heat map | `paper/make_tables.py` |
+| | Appendices | A the full prompt of the generalist sessions (added 27 November 2026); B the servers; C all 40 solvers; D the heat map; E the runs that improve on the best known scores | `sessions/g01/prompt.md`, `manuscript/make_tables.py` |
 
 The evaluation runs themselves (dates, feasible runs, disturbed runs) are reported in one paragraph at the start of Section 5.
 
@@ -94,29 +92,31 @@ Figures are simple: one message each, few colours, no legend that needs study. E
 | | Content | Section |
 |---|---|---|
 | Figure 1 | A toy instance of the IHTP and one solution: six patients, two rooms, one operating theatre, five days, with the nurse of each room in each shift. The solution is checked with the official validator (no violation, cost 525). Files: `manuscript/figures/fig_toy.tex` and `fig_toy_patients.tex`, written by `make_toy.py` | 1 |
-| Figure 2 | The method: 30 specialist sessions, 10 generalist sessions, 24,000 evaluation runs, comparison. File: `manuscript/figures/fig_method.tex` | 3 |
-| Figure 3 | The specialist prompt in a box. To write with the text | 3.2 |
-| Figure 4 | When the 30 specialist sessions committed: one line per session, one dot per commit, on an axis from 0 to 60 minutes (`fig_commit_times`) | 5.1 |
-| Figure 5 | Rank of each specialist on its own focus instance, with the chance level of 15.5 and the observed mean of 10.2 (`fig_own_rank`) | 5.3 |
-| Figure 6 | Mean rank of each of the 40 solvers on the public against the hidden instances (`fig_public_hidden`) | 5.5 |
-| Figure 7 | The headline: mean gap to the best known score on the hidden instances, one mark per solver, with the five finalists from their published runs (`fig_hidden_gap`) | 5.5 |
-| Figure 8 | Place of each solver among six when it joins the five finalists alone (`fig_places`). Used in the text in place of Table 6; the competition ranks are given in the sentences around it | 5.5 |
-| Figure A1 | Heat map, 30 specialists × 30 public instances (`fig_specialists_heatmap`), set on a landscape page | Appendix C |
+| (removed) | The overview figure of the method was taken out on 27 November 2026 by decision of the authors; the first paragraph of Section 3 gives the overview in words. The file `manuscript/figures/fig_method.tex` is kept but not used. The figures after it were renumbered | 3 |
+| Figure 2 | The specialist prompt in a box. To write with the text | 3.2 |
+| Figure 3 | When the 30 specialist sessions committed: one line per session, one dot per commit, on an axis from 0 to 60 minutes (`fig_commit_times`) | 5.1 |
+| Figure 4 | Rank of each specialist on its own focus instance, with the chance level of 15.5 and the observed mean of 10.2 (`fig_own_rank`) | 5.3 |
+| Figure 5 | Mean rank of each of the 40 solvers on the public against the hidden instances (`fig_public_hidden`) | 5.5 |
+| Figure 6 | The headline: mean gap to the best known score on the hidden instances, one mark per solver, with the five finalists from their published runs (`fig_hidden_gap`) | 5.5 |
+| Figure 7 | Place of each solver among six when it joins the five finalists alone (`fig_places`). Used in the text in place of Table 6; the competition ranks are given in the sentences around it | 5.5 |
+| Figure A1 | The full prompt of a generalist session, in a box | Appendix A |
+| Figure D2 | Heat map, 30 specialists × 30 public instances (`fig_specialists_heatmap`), set on a landscape page | Appendix D |
 | Table 1 | The two kinds of session: number, time limit, input, goal, final-solver rule, dates | 3 |
 | Table 2 | The two instance sets in numbers | 4.1 |
 | Table 3 | The sessions in numbers: length, commits, tool calls, lines, cost | 5.1 |
 | Table 4 | Design of the 30 specialists: what all share, what varies, how many | 5.2 |
+| Algorithm 1 | The design shared by the ten generalists, as pseudo-code: the i22 specialist (annealing in four threads that share the best solution) and the final descent that all ten sessions added. Written from the source files on 27 November 2026; the text below it gives what differs between the generalists | 5.2 |
 | Table 5 | Generalists and specialists on the two instance sets | 5.4 |
-| Table 6 | Hidden instances: competition rank and place among the six. Not in the text; replaced by Figure 8 | |
-| Table 7 | Runs that improve on the best known scores, per instance | Appendix D |
+| Table 6 | Hidden instances: competition rank and place among the six. Not in the text; replaced by Figure 7 | |
+| Table 7 | Runs that improve on the best known scores, per instance | Appendix E |
 
-The numbers in the text follow the figures and tables as compiled, so the numbering in the PDF differs slightly from this list (the commit-time figure is Fig. 4, the place figure Fig. 7, the gap figure Fig. 8). The appendix tables are written by `manuscript/make_tables.py` from the result files. The result figures are written by `harness/plot_main.py` to `results/main/summary/` as SVG, PNG and PDF. Except for the heat map they are drawn at their printed size (text width 372 points, text of 8 to 9 points). Generalists are blue circles and specialists orange diamonds in every figure; the finalists are grey squares. `manuscript/figures/preview.tex` shows all figures at the text width of the paper with draft captions, and `figcolors.tex` holds the colours for the preamble. The finalists' gaps in Figure 7 are a descriptive addition to the planned analysis (EXPERIMENTS.md, "Deviations").
+The numbers in the text follow the figures and tables as compiled, so the numbering in the PDF differs slightly from this list (the commit-time figure is Fig. 3, the place figure Fig. 6, the gap figure Fig. 7). The appendix tables are written by `manuscript/make_tables.py` from the result files. The result figures are written by `harness/plot_main.py` to `results/main/summary/` as SVG, PNG and PDF. Except for the heat map they are drawn at their printed size (text width 372 points, text of 8 to 9 points). Generalists are blue circles and specialists orange diamonds in every figure; the finalists are grey squares. `manuscript/figures/preview.tex` shows all figures at the text width of the paper with draft captions, and `figcolors.tex` holds the colours for the preamble. The finalists' gaps in Figure 6 of this list (Fig. 7 in the PDF) are a descriptive addition to the planned analysis (EXPERIMENTS.md, "Deviations").
 
 ## What the paper still does not contain
 
 - No mathematical model of the problem. The constraints and the cost terms are explained in words and with Figure 1; the formal definition stays with the IHTC-2024 specification.
 - No runs of other teams' solvers. Related Work describes their methods; the comparison uses their published results only.
-- No numbers from the runs on the earlier server, except as the score table that the generalist sessions received.
+- No numbers from the runs on the earlier server, except as the score table that the generalist sessions received. Section 3.3 says in one sentence how closely that table agrees with the evaluation runs (added 27 November 2026).
 - No claim of a new method for the IHTP.
 
 ## Limitations
@@ -125,7 +125,7 @@ The numbers in the text follow the figures and tables as compiled, so the number
 - **Training data.** The model may have seen published work and code on this problem. The network was blocked, but that does not rule it out. The claim is about what the agent produces in this setting, not about whether it invented the method.
 - **One agent, one model, one prompt per kind of session.** The results hold for Claude Code with Claude Opus 5.5 and these prompts. The specialist sessions were run once per instance; only the generalist sessions were repeated.
 - **The score table of the generalists.** The generalists were given measured scores on the public instances, so the public instances are not an independent test of them. The hidden instances are.
-- **Codings and code review by a language model.** The codings behind RQ1 were made by Claude Code and the review of the 40 sources by Claude Code with a later model. No person checked them. Five of the 30 codings were repeated and agree well, but agreement between sessions of one model is not the same as correctness.
+- **Codings and code review by a language model.** The codings behind RQ1 were made by Claude Code and the review of the 40 sources by Claude Code with a later model. Five of the 30 codings were repeated and agree well, but agreement between sessions of one model is not the same as correctness.
 - **Different machines.** The finalists' runs were made on the organisers' machine, which Rule 7 of the competition names as an AMD Ryzen Threadripper PRO 3975WX at 3.50 GHz with 64 GB of memory under Ubuntu 22.04 (competition paper, Appendix C; `papers/The Integrated Healthcare Timetabling Competition 2024.pdf`). Our runs were made on six servers with an Intel Xeon Bronze 3106 at 1.70 GHz. The limits (600 seconds, four threads, ten runs) are the same. No common speed measurement of the two machines exists. By clock rate our servers are the slower ones, so the difference is unlikely to favour our solvers, but the paper states this as a limit and not as a result.
 - **Shared servers.** Other load was measured, runs above a fixed limit were redone, and two runs side by side slowed each other by at most 3.8%.
 - **One method.** The agent wrote simulated annealing in every session. The study says nothing about problems on which that is a poor choice.
@@ -142,7 +142,7 @@ The numbers in the text follow the figures and tables as compiled, so the number
 
 **Use of AI tools.** Wording for now; Uran checks it against the journal's policy at the end.
 
-> The 40 solvers studied in this paper were written by Claude Code with the model Claude Opus 5.5; they are the subject of the study. The codings of the solvers (Section 5.2) and the review of their source code (Section 3.4) were also made by Claude Code, and were not checked by a person. Claude Code with the model Claude Fable 5.2 was used to write the evaluation harness and the analysis scripts, and to draft and edit the text and the figures of this article. The authors directed this work, reviewed the article and take full responsibility for its content. No AI tool is listed as an author.
+> The 40 solvers studied in this paper were written by Claude Code with the model Claude Opus 5.5; they are the subject of the study. The codings of the solvers (Section 3.4) and the review of their source code (Section 4.3) were also made by Claude Code. Claude Code with the model Claude Fable 5.2 was used to write the evaluation harness and the analysis scripts, and to draft and edit the text and the figures of this article. The authors directed this work, reviewed the article and take full responsibility for its content. No AI tool is listed as an author.
 
 ## Decisions
 
@@ -150,7 +150,7 @@ Settled on 26 November 2026:
 
 - Two authors, with the affiliations above.
 - The paper has a Related Work section and explains the problem with a toy instance. This reverses the outline of 10 November 2026.
-- The codings of the 30 specialists are not checked by a person. The paper says that they were made by Claude Code. Recorded as a deviation in EXPERIMENTS.md.
+- The codings of the 30 specialists are not checked by a person. The paper says that they were made by Claude Code. Decided on 27 November 2026: the paper does not mention the check by a person that was planned and not made, nor that no person checked the codings or the code review. That fact stays recorded as a deviation in EXPERIMENTS.md.
 - No DOI for the repository.
 - The acknowledgements and the funding text above.
 - The paper is written as if the 17 solutions of October 2026 had not been sent to the organisers. It does not mention the submission or the acceptance. The best known scores are the organisers' table of 29 October 2026, cited with that date. New best solutions are reported from the main experiment only, as one result among the others. All 17 instances are among the 22 public instances on which a run of the main experiment is below that table; on 15 of them the main experiment's best run is also below the accepted solution, and on i17 and i19 it is slightly above it (39,830 against 39,730 and 42,993 against 42,883).
@@ -166,7 +166,7 @@ Still open:
 
 ## Order of writing
 
-1. The figures. Done on 26 November 2026, except Figure 3 and the redrawing of the heat map.
+1. The figures. Done on 26 November 2026, except the prompt figure (now Figure 2) and the redrawing of the heat map.
 2. Sections 3 and 4, from the first draft and METHOD.md. Written on 26 November 2026 (`manuscript/sec/methodology.tex`, `manuscript/sec/setting.tex`); the item on the codings of the generalists in Section 3.6 was written on 27 November 2026.
 3. Section 5, one research question at a time. Written on 26 November 2026 (`manuscript/sec/results.tex`); the account of what the generalists took from the specialists in Section 5.2 was written on 27 November 2026, from the ten codings.
 4. Section 2, from the PDFs in `papers/`. Only work that was read is cited. Written on 26 November 2026 (`manuscript/sec/related.tex`, references in `manuscript/references.bib`). Section 5.2 now also sets the agent's method against the finalists' methods.
@@ -184,3 +184,9 @@ Review of the Introduction by the authors, applied on 27 November 2026:
 - The summary of the findings in the Introduction ends with the number of new best solutions (22 public, 29 hidden) and no longer carries the sentence on the missing control sessions. That limit stays in the abstract, Section 5.4, Limitations and the Conclusion.
 - The caption of Figure 1 is short; the explanation of the toy instance is in the text.
 - Keywords: "computational study" removed.
+
+Status of the authors' read-through on 27 November 2026: the title, the Introduction (Section 1), Related Work (Section 2) and the Methodology (Section 3) are read and accepted, except Section 3.4 (Measures and statistical tests), which the first author will examine further. Sections 4 to 7 and the appendices are still to be read. The abstract is a placeholder and is written last.
+
+The subsection "Final solvers and code check" (formerly 3.4) was removed on 27 November 2026 by decision of the authors. Two of its facts are kept in Section 4.3. The subsection "Measures" was reduced to one paragraph at the start of Analysis on the same day. Analysis is now Section 3.4; earlier notes in this file and in EXPERIMENTS.md that say "Section 3.6" mean this subsection.
+
+Rule for captions, from the review of Figure 1 and applied to all figures, the algorithm and the appendix tables on 27 November 2026: a caption is a short title with at most a key to the marks; how to read the figure and what it shows is in the text.
