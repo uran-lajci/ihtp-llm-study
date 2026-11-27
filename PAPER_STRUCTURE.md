@@ -78,7 +78,7 @@ The paper has four research questions. They group the six questions of EXPERIMEN
 | 5.1 | The sessions | Length, commits, tool calls and cost; how the agent worked; the first commit after about three minutes | `sessions/*/session.json`, METHOD.md §2 and §4 |
 | 5.2 | What the agent builds (RQ1) | The common design of the 30 specialists; what varies; how a solver changes from the first to the last commit; what the generalists took from the specialists, from their codings | `analysis/a2/`, `results/analysis/` |
 | 5.3 | Specialisation (RQ2) | Own specialist against the other 29 on each public instance; permutation test | `results/main/summary/` |
-| 5.4 | The second stage (RQ3) | Generalists against specialists on both instance sets; each generalist against the specialist of each instance; the role of the i22 specialist; the spread of the ten sessions against the spread between seeds | `results/main/summary/` |
+| 5.4 | The second stage (RQ3) | Generalists against specialists on both instance sets; each generalist against the specialist of each instance; the role of the i22 specialist; the spread of the ten sessions against the spread between seeds; the length of the generalists against their rank (descriptive, added 27 November 2026) | `results/main/summary/` |
 | 5.5 | Unseen instances and the state of the art (RQ4) | Public against hidden mean rank; feasibility; each solver as a sixth entrant among the finalists; gap to the best known scores; runs below the best known scores as a secondary result | `results/main/summary/`, `baselines/` |
 | 6 | Limitations | See below | |
 | 7 | Conclusion and Future Work | What the study shows about the agent, what it does not show, what a practitioner can take from it, and what should be studied next | |
