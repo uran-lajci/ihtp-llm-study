@@ -1,0 +1,17 @@
+instance,component,source,basis,evidence,description
+g09,base,i22,both,"v01.cpp is byte-identical to reference/solvers/i22.cpp (diff empty, 557 lines); commit message min 4.3 'Baseline: SA solver from reference i22'.","Whole solver skeleton: data structures, State with incremental cost, SA worker, threads, output."
+g09,construction,i22,code,"State::init (v11.cpp l.117; i22.cpp l.100) sets all patients unscheduled, mandatory penalised HMAND, random working nurse per room-shift, occupants inserted.",Empty start with random nurse assignment.
+g09,moves,i22,code,"smartPlace, close-OT-day, ejectInsert, random patient move (mv<50), swap/replace (mv<60), nurse moves (single, room swap, block, patient-centric, block swap) all present in i22.cpp unchanged in structure.",Main patient and nurse neighbourhood moves inherited from i22.
+g09,moves,i24,both,v11.cpp l.583 (v05+) nurse branch k>=15: copy st.nurse[r*S+s1] of another shift of q's stay; i24.cpp l.520-531 'targeted continuity: reuse a nurse already caring for patient p in another shift of p's stay'; v07 header cites i24.,Targeted continuity-of-care nurse move.
+g09,search,i22,code,SA loop of worker() identical to i22.cpp (Metropolis on st.obj()).,Simulated annealing.
+g09,acceptance,i22,code,'if (delta <= 0 || rf() < exp(-delta / temp))' in i22.cpp and v11.,Metropolis acceptance.
+g09,cooling,i22,code,"temp = Tstart * pow(Tend / Tstart, frac) (v11.cpp l.436; i22.cpp l.384), Tstart=200, Tend=0.5 (i22 defaults via getenv TS/TE; hard-coded/TEND macro in v11).",Geometric-in-time schedule set from elapsed fraction.
+g09,restarts,i22,code,"syncPts {0.4,0.6,0.8,0.9} (v11.cpp l.292; i22.cpp l.270, l.379): thread loads gbest if worse.",Threads restart from shared global best at four time points.
+g09,restarts,i17,both,finalDescent (v11.cpp l.656) nurse part (best nurse per occupied room-shift over I.working[s]) mirrors i17.cpp l.471-481 'final nurse descent'; agent read i17 final local search at min 24.8; header cites i17.,Final nurse descent on the best solution.
+g09,restarts,new,none,"finalDescent patient part (v03+): tries every (day,OT,room) for each patient and unscheduling of optional ones; not in i17's final descent (nurse-only).",Final exhaustive patient relocation polish.
+g09,hard_constraints,i22,code,"HW=1000 per hard unit and HMAND=20000 per unscheduled mandatory, as in i22.cpp.",Hard violations penalised in objective.
+g09,hard_constraints,i24;i18,stated,"feasMove (v11.cpp l.315, v02) and roomCheck (v11.cpp l.332, v08) pre-checks are new code; agent attributes the 'feasible-space idea' to i24/i18 (v07/v11 header). i24 has st.feasible() checks (i24.cpp l.142) but the v02/v08 code differs.",Cheap hard-feasibility filter rejecting infeasible patient/swap/replace moves when the state is feasible and T<100.
+g09,evaluation,i22,code,Incremental State insert/remove/setNurse updating soft/hard (i22.cpp).,Delta evaluation.
+g09,threading,i22,code,"4 std::thread workers sharing gbest under mutex with sync points, from i22.cpp main/worker; NTHREADS macro added in v08.",Cooperative multi-start threads.
+g09,decomposition,i22,code,Patients and nurses searched jointly in one SA loop (i22.cpp).,No decomposition.
+g09,exact_component,not_applicable,none,,No exact component.

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="372" height="117" viewBox="0 0 372 117" font-family="DejaVu Sans, Arial, Helvetica, sans-serif">
+<rect width="372" height="117" fill="#ffffff"/>
+<line x1="8.0" y1="81.0" x2="364.0" y2="81.0" stroke="#c2c2c2" stroke-width="1"/>
+<line x1="14.0" y1="81.0" x2="14.0" y2="84.0" stroke="#c2c2c2" stroke-width="1"/>
+<text x="14.0" y="94.0" font-size="8" text-anchor="middle" fill="#666666" >1</text>
+<line x1="61.4" y1="81.0" x2="61.4" y2="84.0" stroke="#c2c2c2" stroke-width="1"/>
+<text x="61.4" y="94.0" font-size="8" text-anchor="middle" fill="#666666" >5</text>
+<line x1="120.8" y1="81.0" x2="120.8" y2="84.0" stroke="#c2c2c2" stroke-width="1"/>
+<text x="120.8" y="94.0" font-size="8" text-anchor="middle" fill="#666666" >10</text>
+<line x1="180.1" y1="81.0" x2="180.1" y2="84.0" stroke="#c2c2c2" stroke-width="1"/>
+<text x="180.1" y="94.0" font-size="8" text-anchor="middle" fill="#666666" >15</text>
+<line x1="239.4" y1="81.0" x2="239.4" y2="84.0" stroke="#c2c2c2" stroke-width="1"/>
+<text x="239.4" y="94.0" font-size="8" text-anchor="middle" fill="#666666" >20</text>
+<line x1="298.7" y1="81.0" x2="298.7" y2="84.0" stroke="#c2c2c2" stroke-width="1"/>
+<text x="298.7" y="94.0" font-size="8" text-anchor="middle" fill="#666666" >25</text>
+<line x1="358.0" y1="81.0" x2="358.0" y2="84.0" stroke="#c2c2c2" stroke-width="1"/>
+<text x="358.0" y="94.0" font-size="8" text-anchor="middle" fill="#666666" >30</text>
+<line x1="186.0" y1="22.0" x2="186.0" y2="81.0" stroke="#666666" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="190.0" y="16.0" font-size="8" text-anchor="start" fill="#666666" >expected by chance: 15.5</text>
+<line x1="123.1" y1="22.0" x2="123.1" y2="81.0" stroke="#191919" stroke-width="1.2"/>
+<text x="119.1" y="16.0" font-size="8" text-anchor="end" fill="#191919" >observed mean: 10.2</text>
+<rect x="224.2" y="71.7" width="6.5" height="6.5" fill="#f47230" stroke="#ffffff" stroke-width="1" transform="rotate(45 227.5 75.0)"/>
+<rect x="342.9" y="71.7" width="6.5" height="6.5" fill="#f47230" stroke="#ffffff" stroke-width="1" transform="rotate(45 346.1 75.0)"/>
+<rect x="58.2" y="62.3" width="6.5" height="6.5" fill="#f47230" stroke="#ffffff" stroke-width="1" transform="rotate(45 61.4 65.6)"/>
+<rect x="52.2" y="71.7" width="6.5" height="6.5" fill="#f47230" stroke="#ffffff" stroke-width="1" transform="rotate(45 55.5 75.0)"/>
+<rect x="236.1" y="71.7" width="6.5" height="6.5" fill="#f47230" stroke="#ffffff" stroke-width="1" transform="rotate(45 239.4 75.0)"/>
+<rect x="10.7" y="71.7" width="6.5" height="6.5" fill="#f47230" stroke="#ffffff" stroke-width="1" transform="rotate(45 14.0 75.0)"/>
+<rect x="93.8" y="71.7" width="6.5" height="6.5" fill="#f47230" stroke="#ffffff" stroke-width="1" transform="rotate(45 97.0 75.0)"/>
+<rect x="188.7" y="71.7" width="6.5" height="6.5" fill="#f47230" stroke="#ffffff" stroke-width="1" transform="rotate(45 191.9 75.0)"/>
+<rect x="111.6" y="71.7" width="6.5" height="6.5" fill="#f47230" stroke="#ffffff" stroke-width="1" transform="rotate(45 114.8 75.0)"/>
+<rect x="153.1" y="71.7" width="6.5" height="6.5" fill="#f47230" stroke="#ffffff" stroke-width="1" transform="rotate(45 156.3 75.0)"/>
+<rect x="236.1" y="62.3" width="6.5" height="6.5" fill="#f47230" stroke="#ffffff" stroke-width="1" transform="rotate(45 239.4 65.6)"/>
+<rect x="176.8" y="71.7" width="6.5" height="6.5" fill="#f47230" stroke="#ffffff" stroke-width="1" transform="rotate(45 180.1 75.0)"/>
+<rect x="164.9" y="71.7" width="6.5" height="6.5" fill="#f47230" stroke="#ffffff" stroke-width="1" transform="rotate(45 168.2 75.0)"/>
+<rect x="129.4" y="71.7" width="6.5" height="6.5" fill="#f47230" stroke="#ffffff" stroke-width="1" transform="rotate(45 132.6 75.0)"/>
+<rect x="271.7" y="71.7" width="6.5" height="6.5" fill="#f47230" stroke="#ffffff" stroke-width="1" transform="rotate(45 275.0 75.0)"/>
+<rect x="176.8" y="62.3" width="6.5" height="6.5" fill="#f47230" stroke="#ffffff" stroke-width="1" transform="rotate(45 180.1 65.6)"/>
+<rect x="10.7" y="62.3" width="6.5" height="6.5" fill="#f47230" stroke="#ffffff" stroke-width="1" transform="rotate(45 14.0 65.6)"/>
+<rect x="34.5" y="71.7" width="6.5" height="6.5" fill="#f47230" stroke="#ffffff" stroke-width="1" transform="rotate(45 37.7 75.0)"/>
+<rect x="10.7" y="52.9" width="6.5" height="6.5" fill="#f47230" stroke="#ffffff" stroke-width="1" transform="rotate(45 14.0 56.2)"/>
+<rect x="188.7" y="62.3" width="6.5" height="6.5" fill="#f47230" stroke="#ffffff" stroke-width="1" transform="rotate(45 191.9 65.6)"/>
+<rect x="70.0" y="71.7" width="6.5" height="6.5" fill="#f47230" stroke="#ffffff" stroke-width="1" transform="rotate(45 73.3 75.0)"/>
+<rect x="10.7" y="43.5" width="6.5" height="6.5" fill="#f47230" stroke="#ffffff" stroke-width="1" transform="rotate(45 14.0 46.8)"/>
+<rect x="58.2" y="52.9" width="6.5" height="6.5" fill="#f47230" stroke="#ffffff" stroke-width="1" transform="rotate(45 61.4 56.2)"/>
+<rect x="87.8" y="62.3" width="6.5" height="6.5" fill="#f47230" stroke="#ffffff" stroke-width="1" transform="rotate(45 91.1 65.6)"/>
+<rect x="34.5" y="62.3" width="6.5" height="6.5" fill="#f47230" stroke="#ffffff" stroke-width="1" transform="rotate(45 37.7 65.6)"/>
+<rect x="129.4" y="62.3" width="6.5" height="6.5" fill="#f47230" stroke="#ffffff" stroke-width="1" transform="rotate(45 132.6 65.6)"/>
+<rect x="81.9" y="71.7" width="6.5" height="6.5" fill="#f47230" stroke="#ffffff" stroke-width="1" transform="rotate(45 85.2 75.0)"/>
+<rect x="34.5" y="52.9" width="6.5" height="6.5" fill="#f47230" stroke="#ffffff" stroke-width="1" transform="rotate(45 37.7 56.2)"/>
+<rect x="16.7" y="34.1" width="6.5" height="6.5" fill="#f47230" stroke="#ffffff" stroke-width="1" transform="rotate(45 19.9 37.4)"/>
+<rect x="200.5" y="71.7" width="6.5" height="6.5" fill="#f47230" stroke="#ffffff" stroke-width="1" transform="rotate(45 203.8 75.0)"/>
+<text x="186.0" y="110.0" font-size="9" text-anchor="middle" fill="#191919" >Rank of a specialist on its own focus instance (1 = best of the 30 specialists)</text>
+</svg>

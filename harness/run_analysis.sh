@@ -1,13 +1,15 @@
 #!/bin/bash
-# Run one analysis session (EXPERIMENTS.md, A1, A2 and L): the study's agent, in the same sandbox
+# Run one analysis session (EXPERIMENTS.md, A1, AG, A2 and L): the study's agent, in the same sandbox
 # as the development sessions, codes a development session or a paper with the shared codebook.
 #
-#   harness/run_analysis.sh a1 i30            one development session; writes analysis/a1/i30/
+#   harness/run_analysis.sh a1 i30            one specialist session; writes analysis/a1/i30/
+#   harness/run_analysis.sh ag g03            one generalist session; writes analysis/ag/g03/
 #   harness/run_analysis.sh lpaper <key>      one paper (keys in literature/papers_index.csv)
 #   harness/run_analysis.sh a2 all            all 30 sessions together (needs every A1 output)
 #   harness/run_analysis.sh lsynth all        literature vs agent (needs the L outputs and A2)
 #   harness/run_analysis.sh --rep 2 a1 i07    repeat for the agreement check; writes analysis/a1/i07.r2/
 #   IHTP_CODEBOOK=<file> harness/run_analysis.sh ...   use another codebook file (repeats use the one the originals saw)
+#   IHTP_PREPARE_ONLY=1 harness/run_analysis.sh ...    build the workspace under work/analysis/ and stop; no session is started
 #
 # The workspace holds only the inputs of that kind (below) and the codebook; the agent writes its
 # results to output/, which is checked with harness/check_analysis.py. Time and budget limits are
@@ -16,7 +18,7 @@ source "$(dirname "$0")/common.sh"
 
 REP=""
 [[ "${1:-}" == "--rep" ]] && { REP=".r$2"; shift 2; }
-KIND="${1:?usage: run_analysis.sh [--rep N] a1|a2|lpaper|lsynth <id>}"
+KIND="${1:?usage: run_analysis.sh [--rep N] a1|ag|a2|lpaper|lsynth <id>}"
 ID="${2:?missing id}"
 OUT="$STUDY_ROOT/analysis/$KIND/$ID$REP"
 RUN="$WORK/analysis/$KIND/$ID$REP"
@@ -64,6 +66,43 @@ EOF
       diff -u "${VS[k-1]}" "${VS[k]}" --label "$a.cpp" --label "$b.cpp" >"$W/versions/diffs/$a-$b.diff" || true
     done
     problem ;;
+  ag)
+    valid_general "$ID"
+    S="$STUDY_ROOT/sessions/$ID"
+    mkdir -p "$W/session" "$W/versions/diffs" "$W/reference"
+    cp "$S/prompt.md" "$W/session/prompt.md"
+    python3 "$HARNESS/transcript_text.py" "$S" --max-result 3000 >"$W/session/log.md"
+    cp "$(find "$S/claude_logs" -name '*.jsonl' -printf '%d %p\n' | sort -n | head -1 | cut -d' ' -f2-)" "$W/session/log.jsonl"
+    # The reference solvers are the files the generalist session received (checked against its record).
+    ( cd "$STUDY_ROOT/general_reference" && grep ' solvers/' "$S/reference.sha256" | sha256sum -c --quiet - ) \
+      || die "general_reference/solvers differs from what session $ID received (sessions/$ID/reference.sha256)"
+    cp -r "$STUDY_ROOT/general_reference/solvers" "$W/reference/solvers"
+    # Every committed version, from the session's repository, numbered as in config/solver_versions.csv.
+    git clone -q "$S/solver.bundle" "$RUN/repo"
+    python3 - "$STUDY_ROOT/config/solver_versions.csv" "$S/session.json" "$ID" "$RUN/repo" "$W/versions" <<'EOF'
+import csv, json, pathlib, subprocess, sys
+vcsv, sjson, ses, repo, out = sys.argv[1:]
+git = lambda *a: subprocess.run(["git", "-C", repo, *a], capture_output=True, text=True, check=True).stdout
+start = json.load(open(sjson))["start_unix"]
+rows = [r for r in csv.DictReader(open(vcsv)) if r["session"] == ses]
+assert rows, f"no versions of {ses} in {vcsv}"
+with open(pathlib.Path(out) / "versions.csv", "w", newline="") as f:
+    w = csv.writer(f)
+    w.writerow(["version", "commit", "minute", "message"])
+    for r in rows:
+        cpp = [n for n in git("ls-tree", "-r", "--name-only", r["commit"]).split("\n") if n.endswith(".cpp")]
+        assert len(cpp) == 1, f"{ses} {r['version']}: expected one .cpp file, found {cpp}"
+        (pathlib.Path(out) / f"{r['version']}.cpp").write_text(git("show", f"{r['commit']}:{cpp[0]}"))
+        t, msg = git("log", "-1", "--format=%ct%x09%s", r["commit"]).rstrip("\n").split("\t", 1)
+        w.writerow([r["version"], r["commit"], f"{(int(t) - start) / 60:.1f}", msg])
+EOF
+    rm -rf "$RUN/repo"
+    mapfile -t VS < <(ls "$W/versions"/v*.cpp | sort)
+    for ((k = 1; k < ${#VS[@]}; k++)); do
+      a=$(basename "${VS[k-1]}" .cpp); b=$(basename "${VS[k]}" .cpp)
+      diff -u "${VS[k-1]}" "${VS[k]}" --label "$a.cpp" --label "$b.cpp" >"$W/versions/diffs/$a-$b.diff" || true
+    done
+    problem ;;
   lpaper)
     FILE=$(python3 -c 'import csv,sys; print(next((r["file"] for r in csv.DictReader(open(sys.argv[1])) if r["key"] == sys.argv[2]), ""))' \
       "$STUDY_ROOT/literature/papers_index.csv" "$ID")
@@ -94,6 +133,11 @@ EOF
     cp "$STUDY_ROOT/solvers"/i??.cpp "$W/llm/solvers/" ;;
   *) die "unknown kind $KIND" ;;
 esac
+if [[ "${IHTP_PREPARE_ONLY:-0}" == 1 ]]; then
+  rm -f "$RUN/secret/api_key" "$OUT/codebook.md"; rmdir "$EGRESS"; rmdir "$OUT" 2>/dev/null || true
+  log "workspace prepared in $W; no session started"
+  exit 0
+fi
 
 START=$(date +%s)
 END=$((START + ANALYSIS_SECONDS))
@@ -155,7 +199,7 @@ python3 "$HARNESS/session_stats.py" --transcript "$OUT/transcript.jsonl" --egres
   --focus "$KIND/$ID$REP" --start "$START" --stop "$STOP" --exit-code "$RC" --commits 0 \
   --config "$STUDY_ROOT/config/versions.txt" --out "$OUT/session.json" --budget-cap "$MAX_BUDGET_USD" \
   --session-logs $(find "$OUT/claude_logs" -name '*.jsonl' | sort)
-if [[ "$KIND" == a1 || "$KIND" == lpaper ]]; then
+if [[ "$KIND" == a1 || "$KIND" == ag || "$KIND" == lpaper ]]; then
   python3 "$HARNESS/check_analysis.py" check "$KIND" "$OUT" || log "output does not pass the codebook check (see above)"
 fi
 log "analysis $KIND $ID$REP: record in $OUT"

@@ -6,3 +6,10 @@ analysis/lpaper/*/transcript.jsonl
 analysis/lpaper/*/claude_logs/
 # Packed server results copied to the laptop (unpacked into results/main/<SERVER>/)
 ihtp-main-*.tar.gz
+
+paper
+papers
+HealthPlanify
+ihtc2024_generator
+ihtc2024.github.io
+manuscript

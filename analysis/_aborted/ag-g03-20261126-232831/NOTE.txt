@@ -1,0 +1,5 @@
+Analysis session ag g03 (coding of generalist session g03), started 26 Nov 2026 23:28:31 CET in a loop over g01 to g10.
+The first API request was rejected with "Invalid API key · Fix external API key". The agent made no
+tool call and wrote no output; the session ended after a few seconds, cost $0.
+All ten sessions of the loop failed in the same way. To be rerun with the same prompt and codebook
+once the key is valid. Not part of the results.
