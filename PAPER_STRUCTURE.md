@@ -48,7 +48,7 @@ The paper has four research questions. They group the six questions of EXPERIMEN
 
 | | Question | Plan |
 |---|---|---|
-| RQ1 | What does a coding agent build for the IHTP when the prompt names no method? | Q1 |
+| RQ1 | What does a coding agent build for the IHTP when the prompt names no method, and how does its method relate to those of the competition entries and of the published work on the problem? | Q1 |
 | RQ2 | Does developing a solver on one instance specialise it to that instance? | Q2 |
 | RQ3 | Does a second stage, in which the agent builds one solver from the 30 specialists, give better solvers, and how much do repeated sessions differ? | Q3, Q4 |
 | RQ4 | How do the solvers perform on instances the agent never saw, and how do they compare with the IHTC-2024 finalists and the best known scores? | Q5, Q6 |
@@ -79,7 +79,7 @@ The paper has four research questions. They group the six questions of EXPERIMEN
 | 5.2 | What the agent builds (RQ1) | The common design of the 30 specialists; what varies; how a solver changes from the first to the last commit; what the generalists took from the specialists, from their codings | `analysis/a2/`, `results/analysis/` |
 | 5.3 | Specialisation (RQ2) | Own specialist against the other 29 on each public instance; permutation test | `results/main/summary/` |
 | 5.4 | The second stage (RQ3) | Generalists against specialists on both instance sets; each generalist against the specialist of each instance; the role of the i22 specialist; the spread of the ten sessions against the spread between seeds; the length of the generalists against their rank (descriptive, added 27 November 2026) | `results/main/summary/` |
-| 5.5 | Unseen instances and the state of the art (RQ4) | Public against hidden mean rank; feasibility; each solver as a sixth entrant among the finalists; gap to the best known scores; runs below the best known scores as a secondary result | `results/main/summary/`, `baselines/` |
+| 5.5 | Unseen instances and the state of the art (RQ4) | Public against hidden mean rank; feasibility; each solver as a sixth entrant among the finalists; gap to the best known scores; runs that improve on the best known scores as a secondary result | `results/main/summary/`, `baselines/` |
 | 6 | Limitations | See below | |
 | 7 | Conclusion and Future Work | What the study shows about the agent, what it does not show, what a practitioner can take from it, and what should be studied next | |
 | | Acknowledgements, Declarations | Texts below | |
@@ -108,7 +108,7 @@ Figures are simple: one message each, few colours, no legend that needs study. E
 | Table 4 | Design of the 30 specialists: what all share, what varies, how many | 5.2 |
 | Table 5 | Generalists and specialists on the two instance sets | 5.4 |
 | Table 6 | Hidden instances: competition rank and place among the six. Not in the text; replaced by Figure 8 | |
-| Table 7 | Runs below the best known scores, per instance | Appendix D |
+| Table 7 | Runs that improve on the best known scores, per instance | Appendix D |
 
 The numbers in the text follow the figures and tables as compiled, so the numbering in the PDF differs slightly from this list (the commit-time figure is Fig. 4, the place figure Fig. 7, the gap figure Fig. 8). The appendix tables are written by `manuscript/make_tables.py` from the result files. The result figures are written by `harness/plot_main.py` to `results/main/summary/` as SVG, PNG and PDF. Except for the heat map they are drawn at their printed size (text width 372 points, text of 8 to 9 points). Generalists are blue circles and specialists orange diamonds in every figure; the finalists are grey squares. `manuscript/figures/preview.tex` shows all figures at the text width of the paper with draft captions, and `figcolors.tex` holds the colours for the preamble. The finalists' gaps in Figure 7 are a descriptive addition to the planned analysis (EXPERIMENTS.md, "Deviations").
 
@@ -174,3 +174,13 @@ Still open:
 6. Abstract last. Written on 26 November 2026, in `manuscript/main.tex`.
 
 No red item is open in the text. The codings of the generalists changed five more places: the answer to RQ1, the paragraph on the i22 specialist and the answer to RQ3 in Section 5, the summary of the answers in the Introduction, the paragraph on the codings in Limitations, and the first paragraph of the Conclusion. The abstract was not changed.
+
+Review of the Introduction by the authors, applied on 27 November 2026:
+
+- RQ1 also asks how the agent's method relates to the competition entries and the published work. The comparison is at the level of method families (Section 5.2), not of code. It is not a separate research question.
+- RQ3 is reworded; its content is unchanged.
+- The paper does not claim to be the first study of its kind. The first contribution states what the study does.
+- A cost lower than the best known score is written as "better than" or "improves on", not "below", in the whole paper.
+- The summary of the findings in the Introduction ends with the number of new best solutions (22 public, 29 hidden) and no longer carries the sentence on the missing control sessions. That limit stays in the abstract, Section 5.4, Limitations and the Conclusion.
+- The caption of Figure 1 is short; the explanation of the toy instance is in the text.
+- Keywords: "computational study" removed.
