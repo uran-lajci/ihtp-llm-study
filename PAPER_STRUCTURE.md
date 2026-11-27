@@ -70,7 +70,7 @@ The paper has four research questions. They group the six questions of EXPERIMEN
 | 4 | Experimental Setting | | |
 | 4.1 | Problem and instances | The 30 public and the 30 hidden instances and their sizes | `workspace_template/instances/`, `hidden/` |
 | 4.2 | Agent and model | Claude Code version, model, effort, tools, the development machine | METHOD.md §1 |
-| 4.3 | Evaluation runs | 40 solvers × 60 instances × 10 seeds under the competition rules; that the final solver of a session is its last commit, and the review of the 40 sources by Claude Code, in one short paragraph; six servers, one instance per server; speed check; disturbed runs | EXPERIMENTS.md, SETUP.md |
+| 4.3 | Evaluation runs | 40 solvers × 60 instances × 10 seeds under the competition rules; that the final solver of a session is its last commit, and the review of the 40 sources by Claude Code, in one short paragraph; six servers, one instance per server, same code and order, as running text. The speed check and the appendix on the servers were removed on 28 November 2026 by decision of the authors; the Limitations keep one sentence on the slowdown of two runs side by side. By decision of the authors on 28 November 2026, the paper does not mention the rule for disturbed runs or the 26 runs that were repeated under it; both stay recorded in EXPERIMENTS.md and in the result files | EXPERIMENTS.md, SETUP.md |
 | 4.4 | Reference results | The published runs of the five finalists and the machine they were made on; the best known scores of 29 October 2026 | `baselines/`, competition paper |
 | 5 | Results and Analysis | | |
 | 5.1 | The sessions | Length, commits, tool calls and cost; how the agent worked; the first commit after about three minutes | `sessions/*/session.json`, METHOD.md §2 and §4 |
@@ -81,7 +81,7 @@ The paper has four research questions. They group the six questions of EXPERIMEN
 | 6 | Limitations | See below | |
 | 7 | Conclusion and Future Work | What the study shows about the agent, what it does not show, what a practitioner can take from it, and what should be studied next | |
 | | Acknowledgements, Declarations | Texts below | |
-| | Appendices | A the full prompt of the generalist sessions (added 27 November 2026); B the servers; C all 40 solvers; D the heat map; E the runs that improve on the best known scores | `sessions/g01/prompt.md`, `manuscript/make_tables.py` |
+| | Appendices | A the full prompt of the generalist sessions (added 27 November 2026); B all 40 solvers; C the heat map; D the runs that improve on the best known scores | `sessions/g01/prompt.md`, `manuscript/make_tables.py` |
 
 The evaluation runs themselves (dates, feasible runs, disturbed runs) are reported in one paragraph at the start of Section 5.
 
@@ -100,7 +100,7 @@ Figures are simple: one message each, few colours, no legend that needs study. E
 | Figure 6 | The headline: mean gap to the best known score on the hidden instances, one mark per solver, with the five finalists from their published runs (`fig_hidden_gap`) | 5.5 |
 | Figure 7 | Place of each solver among six when it joins the five finalists alone (`fig_places`). Used in the text in place of Table 6; the competition ranks are given in the sentences around it | 5.5 |
 | Figure A1 | The full prompt of a generalist session, in a box | Appendix A |
-| Figure D2 | Heat map, 30 specialists × 30 public instances (`fig_specialists_heatmap`), set on a landscape page | Appendix D |
+| Figure C2 | Heat map, 30 specialists × 30 public instances (`fig_specialists_heatmap`), set on a landscape page | Appendix C |
 | Table 1 | The two kinds of session: number, time limit, input, goal, final-solver rule, dates | 3 |
 | Table 2 | The two instance sets in numbers | 4.1 |
 | Table 3 | The sessions in numbers: length, commits, tool calls, lines, cost | 5.1 |
@@ -108,7 +108,7 @@ Figures are simple: one message each, few colours, no legend that needs study. E
 | Algorithm 1 | The design shared by the ten generalists, as pseudo-code: the i22 specialist (annealing in four threads that share the best solution) and the final descent that all ten sessions added. Written from the source files on 27 November 2026; the text below it gives what differs between the generalists | 5.2 |
 | Table 5 | Generalists and specialists on the two instance sets | 5.4 |
 | Table 6 | Hidden instances: competition rank and place among the six. Not in the text; replaced by Figure 7 | |
-| Table 7 | Runs that improve on the best known scores, per instance | Appendix E |
+| Table 7 | Runs that improve on the best known scores, per instance | Appendix D |
 
 The numbers in the text follow the figures and tables as compiled, so the numbering in the PDF differs slightly from this list (the commit-time figure is Fig. 3, the place figure Fig. 6, the gap figure Fig. 7). The appendix tables are written by `manuscript/make_tables.py` from the result files. The result figures are written by `harness/plot_main.py` to `results/main/summary/` as SVG, PNG and PDF. Except for the heat map they are drawn at their printed size (text width 372 points, text of 8 to 9 points). Generalists are blue circles and specialists orange diamonds in every figure; the finalists are grey squares. `manuscript/figures/preview.tex` shows all figures at the text width of the paper with draft captions, and `figcolors.tex` holds the colours for the preamble. The finalists' gaps in Figure 6 of this list (Fig. 7 in the PDF) are a descriptive addition to the planned analysis (EXPERIMENTS.md, "Deviations").
 
@@ -185,7 +185,7 @@ Review of the Introduction by the authors, applied on 27 November 2026:
 - The caption of Figure 1 is short; the explanation of the toy instance is in the text.
 - Keywords: "computational study" removed.
 
-Status of the authors' read-through on 27 November 2026: the title, the Introduction (Section 1), Related Work (Section 2) and the Methodology (Section 3) are read and accepted, except Section 3.4 (Measures and statistical tests), which the first author will examine further. Sections 4 to 7 and the appendices are still to be read. The abstract is a placeholder and is written last.
+Status of the authors' read-through: the title, the Introduction (Section 1), Related Work (Section 2) and the Methodology (Section 3) are read and accepted, except Section 3.4 (Measures and statistical tests), which the first author will examine further. The Experimental Setting (Section 4) was read and accepted on 28 November 2026. Sections 5 to 7 and the appendices are still to be read. The abstract is a placeholder and is written last.
 
 The subsection "Final solvers and code check" (formerly 3.4) was removed on 27 November 2026 by decision of the authors. Two of its facts are kept in Section 4.3. The subsection "Measures" was reduced to one paragraph at the start of Analysis on the same day. Analysis is now Section 3.4; earlier notes in this file and in EXPERIMENTS.md that say "Section 3.6" mean this subsection.
 
