@@ -5,8 +5,7 @@ test runs with the commit that was current at the time.
 usage: progress.py <focus>
 
 Reads the sandbox's working copy and Claude Code's session log under work/sessions/<focus>/.
-Scores here are from the agent's own (usually short) runs; the official per-commit scores
-come from score_commits.sh after the session.
+Scores here are from the agent's own (usually short) runs, not from the evaluation.
 """
 import collections
 import csv

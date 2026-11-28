@@ -152,30 +152,10 @@ def check_coding(d, problems, inst, versions):
         problems.append("summary.md: missing or empty")
 
 
-def check_lpaper(d, problems):
-    key = d.name.split(".")[0]
-    paper = read_csv(d / "output" / "paper.csv", problems)
-    if paper:
-        if len(paper) != 1 or paper[0]["key"] != key:
-            problems.append(f"paper.csv: expected one row with key {key}")
-        elif paper[0]["type"] not in CB["paper_types"]["codes"]:
-            problems.append(f"paper.csv: type '{paper[0]['type']}' not in the codebook")
-    method = read_csv(d / "output" / "method.csv", problems)
-    if paper and len(paper) == 1:
-        need = paper[0]["type"] in ("solution_method", "bounds")
-        if need and len(method) != 1:
-            problems.append("method.csv: a solution_method or bounds paper needs exactly one row")
-        if not need and method:
-            problems.append("method.csv: only solution_method and bounds papers are coded; leave it with the header only")
-    check_codes(method, "method.csv", problems)
-    if not (d / "output" / "notes.md").is_file() or not (d / "output" / "notes.md").read_text().strip():
-        problems.append("notes.md: missing or empty")
-
-
 def check(kind, d):
     d = pathlib.Path(d)
     problems = []
-    {"a1": check_a1, "ag": check_ag, "lpaper": check_lpaper}.get(kind, lambda d, p: p.append(f"no checks for kind {kind}"))(d, problems)
+    {"a1": check_a1, "ag": check_ag}.get(kind, lambda d, p: p.append(f"no checks for kind {kind}"))(d, problems)
     for p in problems:
         print(f"{d}: {p}")
     if not problems:
@@ -189,7 +169,7 @@ def merge(only_ag=False):
     if only_ag:      # the generalists get files of their own; the merged files of the specialists are not touched
         jobs = [("ag", f, "generalist_" + f) for f in ("version_features.csv", "changes.csv", "provenance.csv")]
     else:
-        jobs = [(k, f, f) for k, f in (("a1", "version_features.csv"), ("a1", "changes.csv"), ("lpaper", "paper.csv"), ("lpaper", "method.csv"))]
+        jobs = [(k, f, f) for k, f in (("a1", "version_features.csv"), ("a1", "changes.csv"))]
     for kind, fname, target in jobs:
         rows = []
         for d in sorted((ROOT / "analysis" / kind).glob("*")):

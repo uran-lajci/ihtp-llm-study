@@ -168,23 +168,6 @@ def main():
         tot = sum(r["cost_usd_estimated"] for r in dev)
         md += [f"Development sessions: {len(dev)}, estimated spend ${tot:.2f} total, ${tot / len(dev):.2f} per session", ""]
 
-    # 6. Hardware calibration.
-    cal = ROOT / "results/calibration/scores.csv"
-    if cal.exists():
-        here = load_scores(cal).get("sdu-imada", {})
-        crow = []
-        for inst in HIDDEN:
-            ours = [c for c in here.get(inst, []) if c is not None]
-            pub = [c for t, c, _ in fin[inst] if t == "SDU" and c is not None]
-            if ours and pub:
-                crow.append({"instance": inst, "sdu_here_mean": round(st.mean(ours), 1),
-                             "sdu_published_mean": round(st.mean(pub), 1),
-                             "diff_pct": round(100 * (st.mean(ours) - st.mean(pub)) / st.mean(pub), 2)})
-        write_csv(out / "calibration_sdu.csv", crow)
-        if crow:
-            md += [f"Calibration: SDU-IMADA on this hardware vs. published, mean cost difference "
-                   f"{st.mean(r['diff_pct'] for r in crow):+.2f}% over {len(crow)} instances (positive = worse here)", ""]
-
     (out / "summary.md").write_text("\n".join(md) + "\n")
     print("\n".join(md))
 

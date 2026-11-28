@@ -1,0 +1,7700 @@
+{
+  "days": 14,
+  "levels": 3,
+  "shift_types": [
+    "morning",
+    "evening",
+    "night"
+  ],
+  "grades": [
+    "small",
+    "medium",
+    "large"
+  ],
+  "weights": {
+    "bay_mixed_grade": 1,
+    "bay_worker_level": 1,
+    "worker_continuity": 1,
+    "worker_excess_effort": 10,
+    "open_rig": 30,
+    "inspector_transfer": 10,
+    "job_delay": 5,
+    "unscheduled_optional": 500
+  },
+  "holdovers": [
+    {
+      "id": "h00",
+      "kind": "B",
+      "grade": "large",
+      "days_in_bay": 2,
+      "effort_required": [
+        2,
+        1,
+        1,
+        3,
+        2,
+        1
+      ],
+      "level_required": [
+        1,
+        1,
+        1,
+        1,
+        2,
+        0
+      ],
+      "bay_id": "b01"
+    },
+    {
+      "id": "h01",
+      "kind": "A",
+      "grade": "large",
+      "days_in_bay": 2,
+      "effort_required": [
+        3,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "level_required": [
+        2,
+        2,
+        1,
+        1,
+        1,
+        0
+      ],
+      "bay_id": "b09"
+    },
+    {
+      "id": "h02",
+      "kind": "B",
+      "grade": "large",
+      "days_in_bay": 2,
+      "effort_required": [
+        3,
+        3,
+        1,
+        2,
+        2,
+        1
+      ],
+      "level_required": [
+        0,
+        2,
+        0,
+        0,
+        2,
+        1
+      ],
+      "bay_id": "b12"
+    },
+    {
+      "id": "h03",
+      "kind": "B",
+      "grade": "large",
+      "days_in_bay": 1,
+      "effort_required": [
+        3,
+        1,
+        1
+      ],
+      "level_required": [
+        0,
+        2,
+        0
+      ],
+      "bay_id": "b11"
+    },
+    {
+      "id": "h04",
+      "kind": "B",
+      "grade": "medium",
+      "days_in_bay": 2,
+      "effort_required": [
+        3,
+        2,
+        1,
+        1,
+        3,
+        1
+      ],
+      "level_required": [
+        0,
+        2,
+        0,
+        0,
+        1,
+        1
+      ],
+      "bay_id": "b07"
+    },
+    {
+      "id": "h05",
+      "kind": "B",
+      "grade": "medium",
+      "days_in_bay": 4,
+      "effort_required": [
+        1,
+        2,
+        1,
+        3,
+        1,
+        1,
+        2,
+        3,
+        1,
+        1,
+        2,
+        1
+      ],
+      "level_required": [
+        1,
+        1,
+        0,
+        2,
+        2,
+        1,
+        1,
+        2,
+        0,
+        0,
+        1,
+        0
+      ],
+      "bay_id": "b00"
+    },
+    {
+      "id": "h06",
+      "kind": "A",
+      "grade": "large",
+      "days_in_bay": 3,
+      "effort_required": [
+        3,
+        1,
+        1,
+        1,
+        2,
+        1,
+        3,
+        1,
+        1
+      ],
+      "level_required": [
+        0,
+        2,
+        0,
+        2,
+        1,
+        0,
+        1,
+        2,
+        0
+      ],
+      "bay_id": "b13"
+    },
+    {
+      "id": "h07",
+      "kind": "B",
+      "grade": "large",
+      "days_in_bay": 1,
+      "effort_required": [
+        2,
+        2,
+        1
+      ],
+      "level_required": [
+        1,
+        2,
+        1
+      ],
+      "bay_id": "b11"
+    },
+    {
+      "id": "h08",
+      "kind": "B",
+      "grade": "large",
+      "days_in_bay": 3,
+      "effort_required": [
+        1,
+        3,
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        1
+      ],
+      "level_required": [
+        2,
+        1,
+        0,
+        2,
+        1,
+        0,
+        0,
+        1,
+        0
+      ],
+      "bay_id": "b01"
+    },
+    {
+      "id": "h09",
+      "kind": "B",
+      "grade": "large",
+      "days_in_bay": 4,
+      "effort_required": [
+        1,
+        3,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        3,
+        2,
+        1
+      ],
+      "level_required": [
+        2,
+        0,
+        0,
+        2,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "bay_id": "b07"
+    },
+    {
+      "id": "h10",
+      "kind": "A",
+      "grade": "medium",
+      "days_in_bay": 7,
+      "effort_required": [
+        1,
+        3,
+        1,
+        2,
+        2,
+        1,
+        3,
+        2,
+        1,
+        1,
+        3,
+        1,
+        2,
+        1,
+        1,
+        1,
+        3,
+        1,
+        1,
+        2,
+        1
+      ],
+      "level_required": [
+        2,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        0,
+        2,
+        1,
+        0,
+        1,
+        0,
+        1,
+        2,
+        1,
+        0
+      ],
+      "bay_id": "b06"
+    },
+    {
+      "id": "h11",
+      "kind": "A",
+      "grade": "large",
+      "days_in_bay": 1,
+      "effort_required": [
+        2,
+        2,
+        1
+      ],
+      "level_required": [
+        1,
+        0,
+        0
+      ],
+      "bay_id": "b02"
+    },
+    {
+      "id": "h12",
+      "kind": "A",
+      "grade": "large",
+      "days_in_bay": 2,
+      "effort_required": [
+        2,
+        2,
+        1,
+        3,
+        2,
+        1
+      ],
+      "level_required": [
+        0,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "bay_id": "b08"
+    },
+    {
+      "id": "h13",
+      "kind": "B",
+      "grade": "medium",
+      "days_in_bay": 7,
+      "effort_required": [
+        2,
+        2,
+        1,
+        2,
+        2,
+        1,
+        2,
+        2,
+        1,
+        1,
+        2,
+        1,
+        1,
+        2,
+        1,
+        3,
+        3,
+        1,
+        2,
+        2,
+        1
+      ],
+      "level_required": [
+        2,
+        2,
+        1,
+        0,
+        0,
+        0,
+        2,
+        2,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        1,
+        1,
+        2,
+        2,
+        1
+      ],
+      "bay_id": "b00"
+    },
+    {
+      "id": "h14",
+      "kind": "B",
+      "grade": "large",
+      "days_in_bay": 4,
+      "effort_required": [
+        1,
+        3,
+        1,
+        2,
+        3,
+        1,
+        2,
+        1,
+        1,
+        3,
+        3,
+        1
+      ],
+      "level_required": [
+        1,
+        2,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        2,
+        2,
+        1
+      ],
+      "bay_id": "b12"
+    }
+  ],
+  "jobs": [
+    {
+      "id": "j000",
+      "mandatory": false,
+      "kind": "B",
+      "grade": "large",
+      "days_in_bay": 7,
+      "release_day": 2,
+      "inspection_duration": 240,
+      "inspector_id": "q0",
+      "incompatible_bay_ids": [],
+      "effort_required": [
+        3,
+        2,
+        1,
+        3,
+        2,
+        1,
+        2,
+        3,
+        2,
+        3,
+        3,
+        2,
+        2,
+        3,
+        1,
+        2,
+        1,
+        1,
+        3,
+        2,
+        2
+      ],
+      "level_required": [
+        2,
+        0,
+        0,
+        2,
+        1,
+        0,
+        0,
+        1,
+        0,
+        1,
+        2,
+        1,
+        2,
+        2,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "j001",
+      "mandatory": false,
+      "kind": "A",
+      "grade": "large",
+      "days_in_bay": 3,
+      "release_day": 7,
+      "inspection_duration": 120,
+      "inspector_id": "q1",
+      "incompatible_bay_ids": [
+        "b12"
+      ],
+      "effort_required": [
+        3,
+        2,
+        1,
+        3,
+        3,
+        1,
+        3,
+        1,
+        1
+      ],
+      "level_required": [
+        0,
+        2,
+        1,
+        1,
+        2,
+        0,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "j002",
+      "mandatory": false,
+      "kind": "B",
+      "grade": "large",
+      "days_in_bay": 7,
+      "release_day": 1,
+      "inspection_duration": 300,
+      "inspector_id": "q0",
+      "incompatible_bay_ids": [
+        "b09"
+      ],
+      "effort_required": [
+        3,
+        2,
+        2,
+        2,
+        2,
+        1,
+        3,
+        2,
+        2,
+        3,
+        3,
+        2,
+        3,
+        3,
+        2,
+        3,
+        1,
+        2,
+        2,
+        2,
+        1
+      ],
+      "level_required": [
+        2,
+        1,
+        0,
+        0,
+        0,
+        0,
+        2,
+        2,
+        1,
+        2,
+        1,
+        0,
+        2,
+        0,
+        0,
+        0,
+        2,
+        1,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "j003",
+      "mandatory": false,
+      "kind": "A",
+      "grade": "large",
+      "days_in_bay": 4,
+      "release_day": 3,
+      "inspection_duration": 120,
+      "inspector_id": "q0",
+      "incompatible_bay_ids": [
+        "b01",
+        "b05",
+        "b07",
+        "b11"
+      ],
+      "effort_required": [
+        2,
+        2,
+        2,
+        2,
+        3,
+        1,
+        2,
+        1,
+        2,
+        1,
+        3,
+        2
+      ],
+      "level_required": [
+        1,
+        2,
+        0,
+        1,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        2,
+        0
+      ]
+    },
+    {
+      "id": "j004",
+      "mandatory": false,
+      "kind": "B",
+      "grade": "large",
+      "days_in_bay": 6,
+      "release_day": 1,
+      "inspection_duration": 90,
+      "inspector_id": "q1",
+      "incompatible_bay_ids": [
+        "b00",
+        "b06"
+      ],
+      "effort_required": [
+        3,
+        2,
+        2,
+        2,
+        2,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        1,
+        2,
+        3,
+        2,
+        1,
+        3,
+        2
+      ],
+      "level_required": [
+        1,
+        2,
+        1,
+        1,
+        1,
+        0,
+        2,
+        1,
+        0,
+        1,
+        0,
+        1,
+        2,
+        2,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "j005",
+      "mandatory": true,
+      "kind": "B",
+      "grade": "large",
+      "days_in_bay": 8,
+      "release_day": 1,
+      "due_day": 13,
+      "inspection_duration": 300,
+      "inspector_id": "q0",
+      "incompatible_bay_ids": [
+        "b02",
+        "b06"
+      ],
+      "effort_required": [
+        2,
+        2,
+        1,
+        3,
+        3,
+        2,
+        2,
+        2,
+        1,
+        3,
+        3,
+        1,
+        3,
+        3,
+        2,
+        3,
+        3,
+        1,
+        2,
+        1,
+        1,
+        3,
+        1,
+        2
+      ],
+      "level_required": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        1,
+        0,
+        1,
+        2,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        2,
+        0,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "j006",
+      "mandatory": false,
+      "kind": "A",
+      "grade": "large",
+      "days_in_bay": 4,
+      "release_day": 2,
+      "inspection_duration": 180,
+      "inspector_id": "q0",
+      "incompatible_bay_ids": [],
+      "effort_required": [
+        3,
+        2,
+        2,
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        3,
+        1
+      ],
+      "level_required": [
+        0,
+        2,
+        0,
+        1,
+        1,
+        0,
+        2,
+        2,
+        1,
+        2,
+        1,
+        0
+      ]
+    },
+    {
+      "id": "j007",
+      "mandatory": false,
+      "kind": "A",
+      "grade": "large",
+      "days_in_bay": 3,
+      "release_day": 2,
+      "inspection_duration": 90,
+      "inspector_id": "q1",
+      "incompatible_bay_ids": [
+        "b05",
+        "b06",
+        "b08",
+        "b11",
+        "b12",
+        "b13"
+      ],
+      "effort_required": [
+        2,
+        3,
+        1,
+        3,
+        1,
+        2,
+        1,
+        2,
+        2
+      ],
+      "level_required": [
+        1,
+        0,
+        1,
+        1,
+        1,
+        0,
+        2,
+        1,
+        0
+      ]
+    },
+    {
+      "id": "j008",
+      "mandatory": true,
+      "kind": "A",
+      "grade": "medium",
+      "days_in_bay": 3,
+      "release_day": 2,
+      "due_day": 13,
+      "inspection_duration": 180,
+      "inspector_id": "q1",
+      "incompatible_bay_ids": [
+        "b02",
+        "b09"
+      ],
+      "effort_required": [
+        2,
+        2,
+        2,
+        2,
+        3,
+        1,
+        2,
+        1,
+        2
+      ],
+      "level_required": [
+        0,
+        2,
+        0,
+        0,
+        2,
+        0,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "j009",
+      "mandatory": false,
+      "kind": "A",
+      "grade": "large",
+      "days_in_bay": 5,
+      "release_day": 3,
+      "inspection_duration": 300,
+      "inspector_id": "q1",
+      "incompatible_bay_ids": [],
+      "effort_required": [
+        2,
+        3,
+        1,
+        3,
+        2,
+        1,
+        2,
+        3,
+        1,
+        2,
+        3,
+        2,
+        1,
+        3,
+        2
+      ],
+      "level_required": [
+        2,
+        2,
+        1,
+        1,
+        0,
+        0,
+        0,
+        2,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "j010",
+      "mandatory": false,
+      "kind": "B",
+      "grade": "large",
+      "days_in_bay": 2,
+      "release_day": 4,
+      "inspection_duration": 90,
+      "inspector_id": "q0",
+      "incompatible_bay_ids": [
+        "b04",
+        "b07",
+        "b11"
+      ],
+      "effort_required": [
+        3,
+        3,
+        2,
+        3,
+        3,
+        2
+      ],
+      "level_required": [
+        0,
+        0,
+        1,
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "id": "j011",
+      "mandatory": false,
+      "kind": "B",
+      "grade": "large",
+      "days_in_bay": 14,
+      "release_day": 1,
+      "inspection_duration": 300,
+      "inspector_id": "q1",
+      "incompatible_bay_ids": [
+        "b09",
+        "b11"
+      ],
+      "effort_required": [
+        2,
+        2,
+        1,
+        2,
+        3,
+        1,
+        2,
+        3,
+        2,
+        3,
+        2,
+        1,
+        3,
+        3,
+        2,
+        2,
+        3,
+        1,
+        2,
+        2,
+        2,
+        3,
+        2,
+        2,
+        2,
+        3,
+        1,
+        3,
+        2,
+        2,
+        2,
+        3,
+        2,
+        2,
+        2,
+        1,
+        2,
+        2,
+        2,
+        3,
+        2,
+        2
+      ],
+      "level_required": [
+        1,
+        2,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        1,
+        1,
+        2,
+        1,
+        0,
+        1,
+        2,
+        1,
+        0,
+        2,
+        1,
+        1,
+        0,
+        0,
+        0,
+        2,
+        0,
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "j012",
+      "mandatory": true,
+      "kind": "A",
+      "grade": "large",
+      "days_in_bay": 5,
+      "release_day": 1,
+      "due_day": 10,
+      "inspection_duration": 180,
+      "inspector_id": "q1",
+      "incompatible_bay_ids": [
+        "b03"
+      ],
+      "effort_required": [
+        2,
+        2,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        3,
+        3,
+        2,
+        2,
+        1,
+        2
+      ],
+      "level_required": [
+        2,
+        0,
+        0,
+        2,
+        0,
+        0,
+        2,
+        1,
+        1,
+        2,
+        0,
+        0,
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "j013",
+      "mandatory": true,
+      "kind": "B",
+      "grade": "medium",
+      "days_in_bay": 5,
+      "release_day": 2,
+      "due_day": 13,
+      "inspection_duration": 120,
+      "inspector_id": "q1",
+      "incompatible_bay_ids": [],
+      "effort_required": [
+        2,
+        2,
+        1,
+        3,
+        2,
+        1,
+        2,
+        2,
+        1,
+        3,
+        1,
+        1,
+        2,
+        1,
+        2
+      ],
+      "level_required": [
+        2,
+        0,
+        0,
+        2,
+        0,
+        0,
+        2,
+        0,
+        0,
+        2,
+        0,
+        1,
+        2,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "j014",
+      "mandatory": false,
+      "kind": "B",
+      "grade": "medium",
+      "days_in_bay": 3,
+      "release_day": 3,
+      "inspection_duration": 180,
+      "inspector_id": "q1",
+      "incompatible_bay_ids": [],
+      "effort_required": [
+        3,
+        3,
+        1,
+        3,
+        1,
+        2,
+        3,
+        3,
+        1
+      ],
+      "level_required": [
+        1,
+        1,
+        1,
+        0,
+        1,
+        0,
+        2,
+        2,
+        0
+      ]
+    },
+    {
+      "id": "j015",
+      "mandatory": false,
+      "kind": "A",
+      "grade": "large",
+      "days_in_bay": 5,
+      "release_day": 1,
+      "inspection_duration": 300,
+      "inspector_id": "q1",
+      "incompatible_bay_ids": [
+        "b12"
+      ],
+      "effort_required": [
+        2,
+        3,
+        1,
+        2,
+        3,
+        1,
+        3,
+        2,
+        2,
+        3,
+        2,
+        2,
+        2,
+        1,
+        2
+      ],
+      "level_required": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        2,
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "j016",
+      "mandatory": false,
+      "kind": "A",
+      "grade": "large",
+      "days_in_bay": 4,
+      "release_day": 3,
+      "inspection_duration": 240,
+      "inspector_id": "q1",
+      "incompatible_bay_ids": [
+        "b00",
+        "b04",
+        "b05",
+        "b09"
+      ],
+      "effort_required": [
+        2,
+        3,
+        1,
+        2,
+        2,
+        1,
+        1,
+        1,
+        2,
+        1,
+        1,
+        1
+      ],
+      "level_required": [
+        0,
+        1,
+        0,
+        2,
+        1,
+        0,
+        0,
+        1,
+        1,
+        1,
+        2,
+        0
+      ]
+    },
+    {
+      "id": "j017",
+      "mandatory": true,
+      "kind": "A",
+      "grade": "large",
+      "days_in_bay": 8,
+      "release_day": 3,
+      "due_day": 13,
+      "inspection_duration": 240,
+      "inspector_id": "q0",
+      "incompatible_bay_ids": [
+        "b08"
+      ],
+      "effort_required": [
+        2,
+        2,
+        1,
+        2,
+        2,
+        1,
+        3,
+        2,
+        2,
+        2,
+        2,
+        2,
+        3,
+        2,
+        2,
+        3,
+        2,
+        1,
+        2,
+        2,
+        2,
+        2,
+        1,
+        2
+      ],
+      "level_required": [
+        2,
+        0,
+        1,
+        0,
+        0,
+        0,
+        2,
+        0,
+        1,
+        2,
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        0
+      ]
+    },
+    {
+      "id": "j018",
+      "mandatory": false,
+      "kind": "A",
+      "grade": "medium",
+      "days_in_bay": 3,
+      "release_day": 2,
+      "inspection_duration": 180,
+      "inspector_id": "q1",
+      "incompatible_bay_ids": [
+        "b01",
+        "b12"
+      ],
+      "effort_required": [
+        2,
+        3,
+        2,
+        2,
+        3,
+        2,
+        1,
+        1,
+        2
+      ],
+      "level_required": [
+        2,
+        1,
+        1,
+        1,
+        2,
+        0,
+        2,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "j019",
+      "mandatory": false,
+      "kind": "B",
+      "grade": "large",
+      "days_in_bay": 9,
+      "release_day": 1,
+      "inspection_duration": 240,
+      "inspector_id": "q1",
+      "incompatible_bay_ids": [
+        "b00",
+        "b09"
+      ],
+      "effort_required": [
+        3,
+        2,
+        1,
+        2,
+        2,
+        2,
+        2,
+        3,
+        1,
+        2,
+        2,
+        1,
+        3,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        1,
+        3,
+        1,
+        2,
+        2,
+        1,
+        1
+      ],
+      "level_required": [
+        0,
+        1,
+        0,
+        1,
+        2,
+        0,
+        0,
+        2,
+        0,
+        1,
+        2,
+        1,
+        2,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        2,
+        0,
+        0,
+        2,
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "j020",
+      "mandatory": true,
+      "kind": "B",
+      "grade": "medium",
+      "days_in_bay": 5,
+      "release_day": 2,
+      "due_day": 13,
+      "inspection_duration": 120,
+      "inspector_id": "q1",
+      "incompatible_bay_ids": [
+        "b01"
+      ],
+      "effort_required": [
+        2,
+        2,
+        1,
+        2,
+        2,
+        2,
+        3,
+        2,
+        1,
+        2,
+        2,
+        2,
+        2,
+        3,
+        1
+      ],
+      "level_required": [
+        2,
+        1,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        1,
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "id": "j021",
+      "mandatory": true,
+      "kind": "A",
+      "grade": "large",
+      "days_in_bay": 3,
+      "release_day": 2,
+      "due_day": 13,
+      "inspection_duration": 180,
+      "inspector_id": "q0",
+      "incompatible_bay_ids": [
+        "b02",
+        "b07",
+        "b11"
+      ],
+      "effort_required": [
+        2,
+        2,
+        1,
+        2,
+        3,
+        1,
+        3,
+        3,
+        1
+      ],
+      "level_required": [
+        2,
+        2,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "id": "j022",
+      "mandatory": true,
+      "kind": "A",
+      "grade": "medium",
+      "days_in_bay": 5,
+      "release_day": 1,
+      "due_day": 8,
+      "inspection_duration": 300,
+      "inspector_id": "q1",
+      "incompatible_bay_ids": [
+        "b00",
+        "b01",
+        "b09"
+      ],
+      "effort_required": [
+        2,
+        3,
+        2,
+        3,
+        2,
+        2,
+        2,
+        3,
+        2,
+        3,
+        2,
+        2,
+        2,
+        1,
+        1
+      ],
+      "level_required": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        0,
+        1,
+        2,
+        0,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "j023",
+      "mandatory": false,
+      "kind": "A",
+      "grade": "large",
+      "days_in_bay": 6,
+      "release_day": 4,
+      "inspection_duration": 180,
+      "inspector_id": "q0",
+      "incompatible_bay_ids": [
+        "b04",
+        "b12"
+      ],
+      "effort_required": [
+        2,
+        2,
+        1,
+        2,
+        2,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        1,
+        2
+      ],
+      "level_required": [
+        0,
+        1,
+        0,
+        2,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        2,
+        0,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "j024",
+      "mandatory": false,
+      "kind": "A",
+      "grade": "large",
+      "days_in_bay": 3,
+      "release_day": 2,
+      "inspection_duration": 120,
+      "inspector_id": "q0",
+      "incompatible_bay_ids": [],
+      "effort_required": [
+        2,
+        3,
+        2,
+        2,
+        3,
+        2,
+        1,
+        1,
+        1
+      ],
+      "level_required": [
+        1,
+        0,
+        0,
+        1,
+        2,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "j025",
+      "mandatory": true,
+      "kind": "A",
+      "grade": "medium",
+      "days_in_bay": 5,
+      "release_day": 3,
+      "due_day": 11,
+      "inspection_duration": 240,
+      "inspector_id": "q1",
+      "incompatible_bay_ids": [
+        "b01"
+      ],
+      "effort_required": [
+        3,
+        2,
+        2,
+        2,
+        3,
+        2,
+        2,
+        2,
+        1,
+        2,
+        1,
+        2,
+        1,
+        3,
+        2
+      ],
+      "level_required": [
+        2,
+        0,
+        1,
+        2,
+        1,
+        1,
+        2,
+        2,
+        0,
+        2,
+        1,
+        1,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "j026",
+      "mandatory": false,
+      "kind": "A",
+      "grade": "large",
+      "days_in_bay": 8,
+      "release_day": 1,
+      "inspection_duration": 180,
+      "inspector_id": "q0",
+      "incompatible_bay_ids": [],
+      "effort_required": [
+        2,
+        3,
+        1,
+        2,
+        2,
+        1,
+        2,
+        2,
+        2,
+        2,
+        3,
+        1,
+        2,
+        2,
+        1,
+        3,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2
+      ],
+      "level_required": [
+        1,
+        1,
+        0,
+        0,
+        2,
+        0,
+        2,
+        2,
+        0,
+        1,
+        1,
+        0,
+        2,
+        0,
+        0,
+        2,
+        1,
+        1,
+        1,
+        2,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "j027",
+      "mandatory": false,
+      "kind": "B",
+      "grade": "large",
+      "days_in_bay": 5,
+      "release_day": 2,
+      "inspection_duration": 180,
+      "inspector_id": "q0",
+      "incompatible_bay_ids": [
+        "b04",
+        "b05",
+        "b11"
+      ],
+      "effort_required": [
+        3,
+        2,
+        1,
+        2,
+        3,
+        2,
+        2,
+        3,
+        1,
+        3,
+        2,
+        1,
+        3,
+        1,
+        2
+      ],
+      "level_required": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        1,
+        2,
+        1,
+        0,
+        2,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "j028",
+      "mandatory": true,
+      "kind": "A",
+      "grade": "large",
+      "days_in_bay": 4,
+      "release_day": 3,
+      "due_day": 13,
+      "inspection_duration": 120,
+      "inspector_id": "q0",
+      "incompatible_bay_ids": [
+        "b05"
+      ],
+      "effort_required": [
+        2,
+        3,
+        1,
+        2,
+        3,
+        2,
+        2,
+        2,
+        2,
+        2,
+        3,
+        1
+      ],
+      "level_required": [
+        1,
+        2,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        2,
+        0
+      ]
+    },
+    {
+      "id": "j029",
+      "mandatory": true,
+      "kind": "A",
+      "grade": "large",
+      "days_in_bay": 5,
+      "release_day": 6,
+      "due_day": 13,
+      "inspection_duration": 180,
+      "inspector_id": "q1",
+      "incompatible_bay_ids": [
+        "b10",
+        "b11"
+      ],
+      "effort_required": [
+        2,
+        3,
+        2,
+        2,
+        2,
+        2,
+        3,
+        3,
+        1,
+        2,
+        1,
+        2,
+        2,
+        3,
+        1
+      ],
+      "level_required": [
+        1,
+        0,
+        0,
+        2,
+        0,
+        0,
+        1,
+        1,
+        0,
+        2,
+        0,
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "j030",
+      "mandatory": true,
+      "kind": "A",
+      "grade": "large",
+      "days_in_bay": 6,
+      "release_day": 7,
+      "due_day": 11,
+      "inspection_duration": 180,
+      "inspector_id": "q0",
+      "incompatible_bay_ids": [
+        "b12"
+      ],
+      "effort_required": [
+        2,
+        3,
+        1,
+        2,
+        3,
+        2,
+        2,
+        2,
+        2,
+        3,
+        2,
+        2,
+        2,
+        2,
+        2,
+        1,
+        1,
+        2
+      ],
+      "level_required": [
+        0,
+        2,
+        1,
+        1,
+        2,
+        0,
+        1,
+        0,
+        0,
+        1,
+        2,
+        1,
+        2,
+        2,
+        0,
+        2,
+        1,
+        0
+      ]
+    },
+    {
+      "id": "j031",
+      "mandatory": false,
+      "kind": "B",
+      "grade": "large",
+      "days_in_bay": 4,
+      "release_day": 2,
+      "inspection_duration": 120,
+      "inspector_id": "q0",
+      "incompatible_bay_ids": [
+        "b08"
+      ],
+      "effort_required": [
+        3,
+        3,
+        2,
+        2,
+        2,
+        1,
+        2,
+        3,
+        1,
+        2,
+        2,
+        2
+      ],
+      "level_required": [
+        1,
+        0,
+        1,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "id": "j032",
+      "mandatory": false,
+      "kind": "B",
+      "grade": "large",
+      "days_in_bay": 3,
+      "release_day": 9,
+      "inspection_duration": 120,
+      "inspector_id": "q1",
+      "incompatible_bay_ids": [
+        "b07"
+      ],
+      "effort_required": [
+        2,
+        2,
+        1,
+        3,
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "level_required": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "id": "j033",
+      "mandatory": true,
+      "kind": "A",
+      "grade": "large",
+      "days_in_bay": 2,
+      "release_day": 13,
+      "due_day": 13,
+      "inspection_duration": 120,
+      "inspector_id": "q0",
+      "incompatible_bay_ids": [
+        "b00",
+        "b11"
+      ],
+      "effort_required": [
+        2,
+        2,
+        1,
+        2,
+        3,
+        1
+      ],
+      "level_required": [
+        2,
+        1,
+        1,
+        2,
+        2,
+        0
+      ]
+    },
+    {
+      "id": "j034",
+      "mandatory": false,
+      "kind": "B",
+      "grade": "large",
+      "days_in_bay": 8,
+      "release_day": 2,
+      "inspection_duration": 240,
+      "inspector_id": "q1",
+      "incompatible_bay_ids": [
+        "b05"
+      ],
+      "effort_required": [
+        3,
+        2,
+        2,
+        2,
+        2,
+        1,
+        3,
+        3,
+        1,
+        2,
+        3,
+        2,
+        3,
+        2,
+        2,
+        2,
+        2,
+        1,
+        3,
+        2,
+        2,
+        3,
+        2,
+        2
+      ],
+      "level_required": [
+        2,
+        0,
+        0,
+        2,
+        2,
+        0,
+        0,
+        0,
+        1,
+        1,
+        2,
+        0,
+        2,
+        0,
+        1,
+        2,
+        1,
+        0,
+        0,
+        0,
+        1,
+        2,
+        1,
+        0
+      ]
+    },
+    {
+      "id": "j035",
+      "mandatory": false,
+      "kind": "B",
+      "grade": "large",
+      "days_in_bay": 8,
+      "release_day": 3,
+      "inspection_duration": 240,
+      "inspector_id": "q1",
+      "incompatible_bay_ids": [
+        "b00",
+        "b05"
+      ],
+      "effort_required": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        1,
+        2,
+        2,
+        1,
+        2,
+        2,
+        2,
+        2,
+        3,
+        2,
+        2,
+        3,
+        1,
+        2,
+        3,
+        1,
+        3,
+        1,
+        2
+      ],
+      "level_required": [
+        0,
+        1,
+        1,
+        0,
+        0,
+        1,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        2,
+        1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "id": "j036",
+      "mandatory": false,
+      "kind": "A",
+      "grade": "large",
+      "days_in_bay": 3,
+      "release_day": 2,
+      "inspection_duration": 90,
+      "inspector_id": "q0",
+      "incompatible_bay_ids": [],
+      "effort_required": [
+        2,
+        3,
+        2,
+        3,
+        1,
+        1,
+        2,
+        2,
+        2
+      ],
+      "level_required": [
+        1,
+        0,
+        1,
+        2,
+        0,
+        1,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "j037",
+      "mandatory": true,
+      "kind": "A",
+      "grade": "large",
+      "days_in_bay": 6,
+      "release_day": 7,
+      "due_day": 11,
+      "inspection_duration": 90,
+      "inspector_id": "q1",
+      "incompatible_bay_ids": [
+        "b00",
+        "b01"
+      ],
+      "effort_required": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        1,
+        2,
+        2,
+        1,
+        2,
+        2,
+        1,
+        3,
+        1,
+        1
+      ],
+      "level_required": [
+        2,
+        2,
+        0,
+        2,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        2,
+        1,
+        1,
+        2,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "j038",
+      "mandatory": true,
+      "kind": "B",
+      "grade": "large",
+      "days_in_bay": 9,
+      "release_day": 2,
+      "due_day": 11,
+      "inspection_duration": 180,
+      "inspector_id": "q0",
+      "incompatible_bay_ids": [
+        "b06",
+        "b12",
+        "b14"
+      ],
+      "effort_required": [
+        2,
+        3,
+        2,
+        3,
+        2,
+        2,
+        3,
+        2,
+        1,
+        3,
+        2,
+        1,
+        3,
+        2,
+        1,
+        3,
+        3,
+        2,
+        3,
+        3,
+        1,
+        3,
+        2,
+        2,
+        1,
+        3,
+        2
+      ],
+      "level_required": [
+        1,
+        1,
+        0,
+        0,
+        2,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        2,
+        1,
+        0,
+        1,
+        2,
+        0,
+        1,
+        0,
+        0,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "j039",
+      "mandatory": false,
+      "kind": "A",
+      "grade": "large",
+      "days_in_bay": 6,
+      "release_day": 6,
+      "inspection_duration": 300,
+      "inspector_id": "q1",
+      "incompatible_bay_ids": [
+        "b07"
+      ],
+      "effort_required": [
+        2,
+        3,
+        1,
+        2,
+        2,
+        2,
+        2,
+        3,
+        2,
+        2,
+        3,
+        2,
+        2,
+        1,
+        2,
+        2,
+        1,
+        1
+      ],
+      "level_required": [
+        2,
+        0,
+        0,
+        0,
+        2,
+        1,
+        2,
+        2,
+        1,
+        1,
+        0,
+        0,
+        2,
+        2,
+        1,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "j040",
+      "mandatory": false,
+      "kind": "A",
+      "grade": "large",
+      "days_in_bay": 4,
+      "release_day": 4,
+      "inspection_duration": 240,
+      "inspector_id": "q0",
+      "incompatible_bay_ids": [
+        "b02"
+      ],
+      "effort_required": [
+        3,
+        2,
+        1,
+        2,
+        2,
+        2,
+        3,
+        1,
+        2,
+        1,
+        2,
+        2
+      ],
+      "level_required": [
+        2,
+        1,
+        1,
+        1,
+        1,
+        0,
+        2,
+        2,
+        1,
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "id": "j041",
+      "mandatory": false,
+      "kind": "B",
+      "grade": "large",
+      "days_in_bay": 6,
+      "release_day": 4,
+      "inspection_duration": 180,
+      "inspector_id": "q0",
+      "incompatible_bay_ids": [
+        "b04"
+      ],
+      "effort_required": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        3,
+        3,
+        2,
+        3,
+        2,
+        1,
+        1,
+        2,
+        2,
+        1,
+        1,
+        1
+      ],
+      "level_required": [
+        1,
+        0,
+        1,
+        0,
+        2,
+        1,
+        1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "j042",
+      "mandatory": false,
+      "kind": "B",
+      "grade": "large",
+      "days_in_bay": 2,
+      "release_day": 1,
+      "inspection_duration": 120,
+      "inspector_id": "q1",
+      "incompatible_bay_ids": [
+        "b11"
+      ],
+      "effort_required": [
+        3,
+        3,
+        1,
+        1,
+        2,
+        2
+      ],
+      "level_required": [
+        1,
+        2,
+        1,
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "id": "j043",
+      "mandatory": true,
+      "kind": "B",
+      "grade": "medium",
+      "days_in_bay": 6,
+      "release_day": 7,
+      "due_day": 13,
+      "inspection_duration": 300,
+      "inspector_id": "q1",
+      "incompatible_bay_ids": [
+        "b13"
+      ],
+      "effort_required": [
+        2,
+        2,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        1,
+        3,
+        2,
+        1,
+        2,
+        1,
+        1,
+        3,
+        2,
+        1
+      ],
+      "level_required": [
+        2,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        2,
+        1,
+        2,
+        2,
+        1,
+        2,
+        0,
+        0,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "j044",
+      "mandatory": false,
+      "kind": "B",
+      "grade": "large",
+      "days_in_bay": 6,
+      "release_day": 2,
+      "inspection_duration": 240,
+      "inspector_id": "q1",
+      "incompatible_bay_ids": [
+        "b03",
+        "b05"
+      ],
+      "effort_required": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        1,
+        2,
+        3,
+        2,
+        2,
+        3,
+        2,
+        3,
+        3,
+        2,
+        2,
+        1,
+        2
+      ],
+      "level_required": [
+        0,
+        0,
+        1,
+        2,
+        0,
+        0,
+        0,
+        2,
+        1,
+        2,
+        0,
+        1,
+        0,
+        2,
+        0,
+        0,
+        2,
+        0
+      ]
+    },
+    {
+      "id": "j045",
+      "mandatory": false,
+      "kind": "A",
+      "grade": "large",
+      "days_in_bay": 7,
+      "release_day": 1,
+      "inspection_duration": 240,
+      "inspector_id": "q0",
+      "incompatible_bay_ids": [
+        "b11"
+      ],
+      "effort_required": [
+        3,
+        3,
+        2,
+        2,
+        2,
+        1,
+        3,
+        2,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        1,
+        1,
+        3,
+        2
+      ],
+      "level_required": [
+        1,
+        0,
+        1,
+        2,
+        2,
+        1,
+        1,
+        2,
+        0,
+        2,
+        2,
+        1,
+        0,
+        2,
+        0,
+        0,
+        2,
+        0,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "j046",
+      "mandatory": false,
+      "kind": "A",
+      "grade": "large",
+      "days_in_bay": 6,
+      "release_day": 4,
+      "inspection_duration": 180,
+      "inspector_id": "q0",
+      "incompatible_bay_ids": [
+        "b08",
+        "b13"
+      ],
+      "effort_required": [
+        2,
+        3,
+        1,
+        2,
+        3,
+        2,
+        3,
+        2,
+        1,
+        2,
+        1,
+        1,
+        1,
+        2,
+        2,
+        1,
+        1,
+        1
+      ],
+      "level_required": [
+        1,
+        2,
+        0,
+        1,
+        0,
+        1,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        2,
+        2,
+        1,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "j047",
+      "mandatory": false,
+      "kind": "A",
+      "grade": "large",
+      "days_in_bay": 5,
+      "release_day": 6,
+      "inspection_duration": 300,
+      "inspector_id": "q1",
+      "incompatible_bay_ids": [],
+      "effort_required": [
+        2,
+        3,
+        2,
+        3,
+        3,
+        2,
+        2,
+        2,
+        1,
+        2,
+        2,
+        1,
+        1,
+        3,
+        2
+      ],
+      "level_required": [
+        1,
+        2,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        1,
+        0,
+        2,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "j048",
+      "mandatory": false,
+      "kind": "B",
+      "grade": "large",
+      "days_in_bay": 3,
+      "release_day": 9,
+      "inspection_duration": 120,
+      "inspector_id": "q0",
+      "incompatible_bay_ids": [
+        "b08"
+      ],
+      "effort_required": [
+        3,
+        3,
+        2,
+        1,
+        1,
+        1,
+        1,
+        2,
+        1
+      ],
+      "level_required": [
+        1,
+        1,
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "id": "j049",
+      "mandatory": false,
+      "kind": "B",
+      "grade": "large",
+      "days_in_bay": 3,
+      "release_day": 6,
+      "inspection_duration": 120,
+      "inspector_id": "q1",
+      "incompatible_bay_ids": [
+        "b12"
+      ],
+      "effort_required": [
+        2,
+        2,
+        1,
+        3,
+        2,
+        1,
+        3,
+        3,
+        2
+      ],
+      "level_required": [
+        1,
+        2,
+        0,
+        2,
+        2,
+        0,
+        0,
+        2,
+        1
+      ]
+    },
+    {
+      "id": "j050",
+      "mandatory": false,
+      "kind": "A",
+      "grade": "large",
+      "days_in_bay": 4,
+      "release_day": 3,
+      "inspection_duration": 120,
+      "inspector_id": "q1",
+      "incompatible_bay_ids": [
+        "b00",
+        "b04",
+        "b09"
+      ],
+      "effort_required": [
+        3,
+        2,
+        2,
+        2,
+        2,
+        1,
+        3,
+        2,
+        1,
+        3,
+        3,
+        2
+      ],
+      "level_required": [
+        2,
+        2,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        2,
+        2,
+        0
+      ]
+    },
+    {
+      "id": "j051",
+      "mandatory": false,
+      "kind": "A",
+      "grade": "large",
+      "days_in_bay": 3,
+      "release_day": 3,
+      "inspection_duration": 180,
+      "inspector_id": "q1",
+      "incompatible_bay_ids": [
+        "b04",
+        "b07",
+        "b08",
+        "b11"
+      ],
+      "effort_required": [
+        3,
+        2,
+        2,
+        2,
+        2,
+        2,
+        3,
+        2,
+        2
+      ],
+      "level_required": [
+        0,
+        1,
+        0,
+        0,
+        2,
+        0,
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "id": "j052",
+      "mandatory": false,
+      "kind": "A",
+      "grade": "large",
+      "days_in_bay": 4,
+      "release_day": 4,
+      "inspection_duration": 240,
+      "inspector_id": "q0",
+      "incompatible_bay_ids": [
+        "b03",
+        "b12"
+      ],
+      "effort_required": [
+        2,
+        2,
+        2,
+        3,
+        2,
+        1,
+        2,
+        1,
+        2,
+        2,
+        2,
+        2
+      ],
+      "level_required": [
+        2,
+        2,
+        0,
+        1,
+        1,
+        0,
+        2,
+        2,
+        0,
+        2,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "j053",
+      "mandatory": false,
+      "kind": "A",
+      "grade": "large",
+      "days_in_bay": 5,
+      "release_day": 8,
+      "inspection_duration": 300,
+      "inspector_id": "q1",
+      "incompatible_bay_ids": [
+        "b03",
+        "b13"
+      ],
+      "effort_required": [
+        2,
+        2,
+        1,
+        3,
+        2,
+        1,
+        2,
+        2,
+        2,
+        2,
+        3,
+        1,
+        3,
+        2,
+        2
+      ],
+      "level_required": [
+        0,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        1,
+        2,
+        1,
+        2,
+        2,
+        0
+      ]
+    },
+    {
+      "id": "j054",
+      "mandatory": true,
+      "kind": "A",
+      "grade": "large",
+      "days_in_bay": 8,
+      "release_day": 8,
+      "due_day": 13,
+      "inspection_duration": 300,
+      "inspector_id": "q0",
+      "incompatible_bay_ids": [
+        "b13"
+      ],
+      "effort_required": [
+        3,
+        3,
+        1,
+        2,
+        2,
+        1,
+        2,
+        3,
+        2,
+        2,
+        2,
+        1,
+        3,
+        2,
+        2,
+        3,
+        1,
+        1,
+        2,
+        1,
+        1,
+        2,
+        3,
+        2
+      ],
+      "level_required": [
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        0,
+        1,
+        1,
+        0,
+        0,
+        2,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "id": "j055",
+      "mandatory": false,
+      "kind": "B",
+      "grade": "large",
+      "days_in_bay": 6,
+      "release_day": 3,
+      "inspection_duration": 180,
+      "inspector_id": "q1",
+      "incompatible_bay_ids": [
+        "b10"
+      ],
+      "effort_required": [
+        2,
+        2,
+        1,
+        2,
+        3,
+        2,
+        2,
+        3,
+        2,
+        3,
+        3,
+        1,
+        1,
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "level_required": [
+        1,
+        1,
+        1,
+        2,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        2,
+        1,
+        0,
+        1,
+        0,
+        1,
+        2,
+        0
+      ]
+    },
+    {
+      "id": "j056",
+      "mandatory": false,
+      "kind": "A",
+      "grade": "large",
+      "days_in_bay": 6,
+      "release_day": 3,
+      "inspection_duration": 180,
+      "inspector_id": "q0",
+      "incompatible_bay_ids": [],
+      "effort_required": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        1,
+        2,
+        2,
+        1,
+        2,
+        3,
+        1,
+        2,
+        2,
+        1,
+        3,
+        2,
+        2
+      ],
+      "level_required": [
+        1,
+        1,
+        1,
+        2,
+        2,
+        0,
+        0,
+        1,
+        1,
+        1,
+        0,
+        1,
+        2,
+        2,
+        0,
+        1,
+        2,
+        0
+      ]
+    },
+    {
+      "id": "j057",
+      "mandatory": false,
+      "kind": "B",
+      "grade": "medium",
+      "days_in_bay": 9,
+      "release_day": 7,
+      "inspection_duration": 300,
+      "inspector_id": "q1",
+      "incompatible_bay_ids": [
+        "b04",
+        "b06",
+        "b07"
+      ],
+      "effort_required": [
+        2,
+        2,
+        1,
+        3,
+        3,
+        1,
+        2,
+        2,
+        1,
+        3,
+        2,
+        1,
+        2,
+        2,
+        1,
+        3,
+        2,
+        1,
+        2,
+        2,
+        1,
+        2,
+        3,
+        2,
+        2,
+        2,
+        1
+      ],
+      "level_required": [
+        0,
+        1,
+        1,
+        2,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        2,
+        0,
+        0,
+        2,
+        0
+      ]
+    },
+    {
+      "id": "j058",
+      "mandatory": false,
+      "kind": "B",
+      "grade": "large",
+      "days_in_bay": 5,
+      "release_day": 8,
+      "inspection_duration": 120,
+      "inspector_id": "q1",
+      "incompatible_bay_ids": [
+        "b14"
+      ],
+      "effort_required": [
+        2,
+        2,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        2
+      ],
+      "level_required": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        2,
+        0,
+        0,
+        2,
+        2,
+        0,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "j059",
+      "mandatory": true,
+      "kind": "A",
+      "grade": "large",
+      "days_in_bay": 4,
+      "release_day": 9,
+      "due_day": 11,
+      "inspection_duration": 240,
+      "inspector_id": "q0",
+      "incompatible_bay_ids": [
+        "b00",
+        "b02",
+        "b03",
+        "b09"
+      ],
+      "effort_required": [
+        2,
+        2,
+        2,
+        2,
+        1,
+        1,
+        2,
+        1,
+        1,
+        2,
+        1,
+        2
+      ],
+      "level_required": [
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "j060",
+      "mandatory": false,
+      "kind": "A",
+      "grade": "large",
+      "days_in_bay": 4,
+      "release_day": 7,
+      "inspection_duration": 240,
+      "inspector_id": "q0",
+      "incompatible_bay_ids": [
+        "b06"
+      ],
+      "effort_required": [
+        3,
+        2,
+        2,
+        2,
+        2,
+        1,
+        2,
+        3,
+        2,
+        1,
+        3,
+        2
+      ],
+      "level_required": [
+        0,
+        2,
+        0,
+        1,
+        2,
+        0,
+        1,
+        1,
+        1,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "j061",
+      "mandatory": false,
+      "kind": "A",
+      "grade": "medium",
+      "days_in_bay": 2,
+      "release_day": 11,
+      "inspection_duration": 90,
+      "inspector_id": "q1",
+      "incompatible_bay_ids": [
+        "b01",
+        "b04"
+      ],
+      "effort_required": [
+        3,
+        2,
+        2,
+        2,
+        3,
+        1
+      ],
+      "level_required": [
+        1,
+        1,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "j062",
+      "mandatory": false,
+      "kind": "B",
+      "grade": "large",
+      "days_in_bay": 2,
+      "release_day": 7,
+      "inspection_duration": 120,
+      "inspector_id": "q0",
+      "incompatible_bay_ids": [
+        "b00"
+      ],
+      "effort_required": [
+        2,
+        2,
+        2,
+        1,
+        3,
+        2
+      ],
+      "level_required": [
+        2,
+        2,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "j063",
+      "mandatory": false,
+      "kind": "A",
+      "grade": "large",
+      "days_in_bay": 5,
+      "release_day": 6,
+      "inspection_duration": 240,
+      "inspector_id": "q0",
+      "incompatible_bay_ids": [],
+      "effort_required": [
+        2,
+        3,
+        2,
+        2,
+        3,
+        2,
+        3,
+        3,
+        1,
+        3,
+        1,
+        2,
+        2,
+        3,
+        1
+      ],
+      "level_required": [
+        2,
+        0,
+        0,
+        0,
+        1,
+        1,
+        2,
+        1,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "j064",
+      "mandatory": false,
+      "kind": "A",
+      "grade": "large",
+      "days_in_bay": 2,
+      "release_day": 4,
+      "inspection_duration": 120,
+      "inspector_id": "q0",
+      "incompatible_bay_ids": [
+        "b01",
+        "b11"
+      ],
+      "effort_required": [
+        3,
+        3,
+        1,
+        3,
+        3,
+        1
+      ],
+      "level_required": [
+        0,
+        2,
+        1,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "j065",
+      "mandatory": false,
+      "kind": "A",
+      "grade": "large",
+      "days_in_bay": 4,
+      "release_day": 6,
+      "inspection_duration": 240,
+      "inspector_id": "q1",
+      "incompatible_bay_ids": [
+        "b12"
+      ],
+      "effort_required": [
+        2,
+        3,
+        2,
+        2,
+        3,
+        1,
+        2,
+        2,
+        1,
+        3,
+        3,
+        1
+      ],
+      "level_required": [
+        0,
+        1,
+        1,
+        1,
+        0,
+        0,
+        1,
+        0,
+        1,
+        2,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "j066",
+      "mandatory": false,
+      "kind": "B",
+      "grade": "large",
+      "days_in_bay": 4,
+      "release_day": 7,
+      "inspection_duration": 120,
+      "inspector_id": "q0",
+      "incompatible_bay_ids": [
+        "b04",
+        "b08",
+        "b09"
+      ],
+      "effort_required": [
+        2,
+        2,
+        2,
+        3,
+        2,
+        1,
+        2,
+        2,
+        2,
+        1,
+        2,
+        2
+      ],
+      "level_required": [
+        1,
+        2,
+        0,
+        2,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        2,
+        1
+      ]
+    },
+    {
+      "id": "j067",
+      "mandatory": false,
+      "kind": "B",
+      "grade": "large",
+      "days_in_bay": 6,
+      "release_day": 2,
+      "inspection_duration": 300,
+      "inspector_id": "q1",
+      "incompatible_bay_ids": [
+        "b00",
+        "b01"
+      ],
+      "effort_required": [
+        3,
+        3,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        1,
+        3,
+        1,
+        1
+      ],
+      "level_required": [
+        1,
+        1,
+        1,
+        2,
+        0,
+        0,
+        1,
+        2,
+        1,
+        2,
+        2,
+        0,
+        1,
+        2,
+        1,
+        2,
+        2,
+        1
+      ]
+    },
+    {
+      "id": "j068",
+      "mandatory": false,
+      "kind": "A",
+      "grade": "large",
+      "days_in_bay": 6,
+      "release_day": 4,
+      "inspection_duration": 240,
+      "inspector_id": "q0",
+      "incompatible_bay_ids": [
+        "b08",
+        "b10"
+      ],
+      "effort_required": [
+        2,
+        3,
+        1,
+        3,
+        2,
+        1,
+        2,
+        2,
+        1,
+        2,
+        2,
+        1,
+        3,
+        3,
+        2,
+        3,
+        2,
+        2
+      ],
+      "level_required": [
+        2,
+        0,
+        0,
+        2,
+        0,
+        1,
+        0,
+        0,
+        0,
+        2,
+        0,
+        1,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "j069",
+      "mandatory": false,
+      "kind": "A",
+      "grade": "large",
+      "days_in_bay": 4,
+      "release_day": 8,
+      "inspection_duration": 180,
+      "inspector_id": "q1",
+      "incompatible_bay_ids": [
+        "b12",
+        "b13"
+      ],
+      "effort_required": [
+        3,
+        3,
+        1,
+        2,
+        2,
+        1,
+        3,
+        3,
+        2,
+        3,
+        2,
+        2
+      ],
+      "level_required": [
+        0,
+        2,
+        1,
+        1,
+        2,
+        1,
+        1,
+        2,
+        1,
+        2,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "j070",
+      "mandatory": false,
+      "kind": "B",
+      "grade": "large",
+      "days_in_bay": 4,
+      "release_day": 3,
+      "inspection_duration": 180,
+      "inspector_id": "q1",
+      "incompatible_bay_ids": [
+        "b04",
+        "b13"
+      ],
+      "effort_required": [
+        2,
+        2,
+        2,
+        3,
+        3,
+        1,
+        2,
+        2,
+        2,
+        3,
+        1,
+        1
+      ],
+      "level_required": [
+        2,
+        1,
+        1,
+        1,
+        0,
+        0,
+        2,
+        2,
+        0,
+        0,
+        2,
+        0
+      ]
+    },
+    {
+      "id": "j071",
+      "mandatory": false,
+      "kind": "B",
+      "grade": "large",
+      "days_in_bay": 4,
+      "release_day": 11,
+      "inspection_duration": 120,
+      "inspector_id": "q1",
+      "incompatible_bay_ids": [
+        "b05"
+      ],
+      "effort_required": [
+        2,
+        3,
+        1,
+        2,
+        2,
+        2,
+        2,
+        1,
+        1,
+        3,
+        1,
+        1
+      ],
+      "level_required": [
+        0,
+        2,
+        1,
+        2,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "j072",
+      "mandatory": true,
+      "kind": "B",
+      "grade": "medium",
+      "days_in_bay": 2,
+      "release_day": 11,
+      "due_day": 13,
+      "inspection_duration": 90,
+      "inspector_id": "q1",
+      "incompatible_bay_ids": [
+        "b12",
+        "b13"
+      ],
+      "effort_required": [
+        2,
+        1,
+        2,
+        3,
+        2,
+        2
+      ],
+      "level_required": [
+        1,
+        2,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "j073",
+      "mandatory": false,
+      "kind": "B",
+      "grade": "medium",
+      "days_in_bay": 4,
+      "release_day": 4,
+      "inspection_duration": 240,
+      "inspector_id": "q0",
+      "incompatible_bay_ids": [
+        "b00",
+        "b08"
+      ],
+      "effort_required": [
+        2,
+        3,
+        2,
+        2,
+        3,
+        2,
+        2,
+        3,
+        2,
+        1,
+        3,
+        2
+      ],
+      "level_required": [
+        0,
+        2,
+        0,
+        2,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "j074",
+      "mandatory": false,
+      "kind": "A",
+      "grade": "large",
+      "days_in_bay": 6,
+      "release_day": 3,
+      "inspection_duration": 120,
+      "inspector_id": "q0",
+      "incompatible_bay_ids": [],
+      "effort_required": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        3,
+        2,
+        1,
+        3,
+        3,
+        1,
+        1,
+        1,
+        1
+      ],
+      "level_required": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        2,
+        2,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "id": "j075",
+      "mandatory": false,
+      "kind": "A",
+      "grade": "large",
+      "days_in_bay": 3,
+      "release_day": 7,
+      "inspection_duration": 120,
+      "inspector_id": "q0",
+      "incompatible_bay_ids": [
+        "b07",
+        "b13"
+      ],
+      "effort_required": [
+        2,
+        3,
+        2,
+        2,
+        2,
+        1,
+        3,
+        3,
+        2
+      ],
+      "level_required": [
+        1,
+        1,
+        0,
+        1,
+        1,
+        0,
+        2,
+        2,
+        0
+      ]
+    },
+    {
+      "id": "j076",
+      "mandatory": false,
+      "kind": "A",
+      "grade": "large",
+      "days_in_bay": 4,
+      "release_day": 3,
+      "inspection_duration": 180,
+      "inspector_id": "q1",
+      "incompatible_bay_ids": [
+        "b05",
+        "b07"
+      ],
+      "effort_required": [
+        2,
+        2,
+        2,
+        2,
+        3,
+        1,
+        2,
+        2,
+        2,
+        3,
+        1,
+        2
+      ],
+      "level_required": [
+        0,
+        1,
+        0,
+        0,
+        2,
+        0,
+        1,
+        1,
+        0,
+        1,
+        2,
+        0
+      ]
+    },
+    {
+      "id": "j077",
+      "mandatory": true,
+      "kind": "A",
+      "grade": "large",
+      "days_in_bay": 5,
+      "release_day": 4,
+      "due_day": 13,
+      "inspection_duration": 180,
+      "inspector_id": "q0",
+      "incompatible_bay_ids": [
+        "b08"
+      ],
+      "effort_required": [
+        2,
+        3,
+        1,
+        3,
+        3,
+        2,
+        2,
+        2,
+        2,
+        2,
+        3,
+        1,
+        3,
+        3,
+        1
+      ],
+      "level_required": [
+        1,
+        0,
+        0,
+        1,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "id": "j078",
+      "mandatory": false,
+      "kind": "B",
+      "grade": "small",
+      "days_in_bay": 5,
+      "release_day": 6,
+      "inspection_duration": 240,
+      "inspector_id": "q0",
+      "incompatible_bay_ids": [
+        "b01",
+        "b14"
+      ],
+      "effort_required": [
+        2,
+        2,
+        1,
+        2,
+        2,
+        1,
+        3,
+        3,
+        1,
+        2,
+        3,
+        1,
+        3,
+        2,
+        2
+      ],
+      "level_required": [
+        0,
+        1,
+        1,
+        2,
+        0,
+        0,
+        2,
+        2,
+        0,
+        1,
+        2,
+        0,
+        1,
+        2,
+        0
+      ]
+    },
+    {
+      "id": "j079",
+      "mandatory": true,
+      "kind": "A",
+      "grade": "large",
+      "days_in_bay": 3,
+      "release_day": 3,
+      "due_day": 11,
+      "inspection_duration": 120,
+      "inspector_id": "q0",
+      "incompatible_bay_ids": [
+        "b09"
+      ],
+      "effort_required": [
+        3,
+        3,
+        2,
+        2,
+        3,
+        2,
+        2,
+        1,
+        2
+      ],
+      "level_required": [
+        2,
+        2,
+        1,
+        1,
+        2,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "j080",
+      "mandatory": false,
+      "kind": "B",
+      "grade": "large",
+      "days_in_bay": 5,
+      "release_day": 3,
+      "inspection_duration": 240,
+      "inspector_id": "q1",
+      "incompatible_bay_ids": [
+        "b06"
+      ],
+      "effort_required": [
+        2,
+        2,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        3,
+        3,
+        2,
+        3,
+        3,
+        1
+      ],
+      "level_required": [
+        0,
+        2,
+        1,
+        2,
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        2,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "j081",
+      "mandatory": false,
+      "kind": "B",
+      "grade": "large",
+      "days_in_bay": 6,
+      "release_day": 6,
+      "inspection_duration": 300,
+      "inspector_id": "q1",
+      "incompatible_bay_ids": [
+        "b03",
+        "b14"
+      ],
+      "effort_required": [
+        2,
+        2,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        1,
+        2,
+        2,
+        2,
+        2,
+        1,
+        2
+      ],
+      "level_required": [
+        0,
+        0,
+        0,
+        0,
+        2,
+        1,
+        2,
+        1,
+        0,
+        2,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        2,
+        0
+      ]
+    },
+    {
+      "id": "j082",
+      "mandatory": false,
+      "kind": "B",
+      "grade": "medium",
+      "days_in_bay": 7,
+      "release_day": 1,
+      "inspection_duration": 300,
+      "inspector_id": "q1",
+      "incompatible_bay_ids": [],
+      "effort_required": [
+        3,
+        3,
+        1,
+        3,
+        3,
+        2,
+        2,
+        2,
+        1,
+        3,
+        2,
+        2,
+        3,
+        3,
+        2,
+        2,
+        2,
+        1,
+        2,
+        2,
+        2
+      ],
+      "level_required": [
+        1,
+        0,
+        0,
+        2,
+        1,
+        0,
+        0,
+        1,
+        0,
+        1,
+        2,
+        1,
+        0,
+        2,
+        1,
+        1,
+        0,
+        0,
+        2,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "j083",
+      "mandatory": false,
+      "kind": "A",
+      "grade": "large",
+      "days_in_bay": 5,
+      "release_day": 3,
+      "inspection_duration": 180,
+      "inspector_id": "q1",
+      "incompatible_bay_ids": [],
+      "effort_required": [
+        2,
+        2,
+        2,
+        2,
+        3,
+        1,
+        2,
+        2,
+        2,
+        3,
+        2,
+        1,
+        1,
+        1,
+        2
+      ],
+      "level_required": [
+        1,
+        2,
+        0,
+        1,
+        2,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "j084",
+      "mandatory": true,
+      "kind": "B",
+      "grade": "medium",
+      "days_in_bay": 2,
+      "release_day": 4,
+      "due_day": 11,
+      "inspection_duration": 120,
+      "inspector_id": "q0",
+      "incompatible_bay_ids": [
+        "b01",
+        "b08"
+      ],
+      "effort_required": [
+        2,
+        3,
+        1,
+        1,
+        1,
+        2
+      ],
+      "level_required": [
+        1,
+        0,
+        0,
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "id": "j085",
+      "mandatory": true,
+      "kind": "B",
+      "grade": "large",
+      "days_in_bay": 6,
+      "release_day": 6,
+      "due_day": 13,
+      "inspection_duration": 240,
+      "inspector_id": "q0",
+      "incompatible_bay_ids": [
+        "b05"
+      ],
+      "effort_required": [
+        2,
+        2,
+        1,
+        3,
+        2,
+        2,
+        2,
+        2,
+        1,
+        2,
+        2,
+        1,
+        3,
+        1,
+        2,
+        1,
+        2,
+        2
+      ],
+      "level_required": [
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        2,
+        1,
+        1,
+        2,
+        0,
+        2,
+        1,
+        0,
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "id": "j086",
+      "mandatory": false,
+      "kind": "A",
+      "grade": "large",
+      "days_in_bay": 5,
+      "release_day": 8,
+      "inspection_duration": 180,
+      "inspector_id": "q1",
+      "incompatible_bay_ids": [
+        "b02"
+      ],
+      "effort_required": [
+        2,
+        3,
+        2,
+        2,
+        2,
+        2,
+        3,
+        2,
+        2,
+        3,
+        1,
+        1,
+        1,
+        1,
+        2
+      ],
+      "level_required": [
+        0,
+        2,
+        1,
+        1,
+        2,
+        0,
+        0,
+        2,
+        0,
+        2,
+        0,
+        1,
+        0,
+        2,
+        0
+      ]
+    },
+    {
+      "id": "j087",
+      "mandatory": false,
+      "kind": "A",
+      "grade": "large",
+      "days_in_bay": 3,
+      "release_day": 3,
+      "inspection_duration": 180,
+      "inspector_id": "q1",
+      "incompatible_bay_ids": [],
+      "effort_required": [
+        2,
+        3,
+        2,
+        2,
+        3,
+        2,
+        1,
+        3,
+        2
+      ],
+      "level_required": [
+        2,
+        2,
+        1,
+        2,
+        1,
+        1,
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "id": "j088",
+      "mandatory": false,
+      "kind": "A",
+      "grade": "medium",
+      "days_in_bay": 8,
+      "release_day": 4,
+      "inspection_duration": 180,
+      "inspector_id": "q0",
+      "incompatible_bay_ids": [
+        "b01",
+        "b07",
+        "b12"
+      ],
+      "effort_required": [
+        3,
+        2,
+        2,
+        2,
+        2,
+        1,
+        2,
+        2,
+        2,
+        3,
+        3,
+        2,
+        2,
+        2,
+        2,
+        2,
+        3,
+        1,
+        2,
+        2,
+        1,
+        1,
+        3,
+        1
+      ],
+      "level_required": [
+        1,
+        2,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        0,
+        1,
+        1,
+        1,
+        0,
+        0,
+        2,
+        1,
+        2,
+        1,
+        0,
+        2,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "j089",
+      "mandatory": false,
+      "kind": "A",
+      "grade": "large",
+      "days_in_bay": 6,
+      "release_day": 4,
+      "inspection_duration": 90,
+      "inspector_id": "q0",
+      "incompatible_bay_ids": [],
+      "effort_required": [
+        2,
+        2,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        3,
+        2,
+        3,
+        2,
+        1,
+        2,
+        3,
+        2
+      ],
+      "level_required": [
+        2,
+        1,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        2,
+        1,
+        0,
+        1,
+        2,
+        1,
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "id": "j090",
+      "mandatory": false,
+      "kind": "B",
+      "grade": "large",
+      "days_in_bay": 3,
+      "release_day": 3,
+      "inspection_duration": 120,
+      "inspector_id": "q1",
+      "incompatible_bay_ids": [
+        "b02",
+        "b05",
+        "b12"
+      ],
+      "effort_required": [
+        2,
+        3,
+        1,
+        3,
+        1,
+        2,
+        1,
+        2,
+        1
+      ],
+      "level_required": [
+        2,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "j091",
+      "mandatory": false,
+      "kind": "B",
+      "grade": "large",
+      "days_in_bay": 6,
+      "release_day": 11,
+      "inspection_duration": 120,
+      "inspector_id": "q1",
+      "incompatible_bay_ids": [
+        "b01"
+      ],
+      "effort_required": [
+        3,
+        2,
+        2,
+        3,
+        2,
+        2,
+        2,
+        3,
+        1,
+        3,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        1,
+        2
+      ],
+      "level_required": [
+        2,
+        2,
+        0,
+        2,
+        2,
+        0,
+        1,
+        2,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        0,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "j092",
+      "mandatory": true,
+      "kind": "B",
+      "grade": "large",
+      "days_in_bay": 5,
+      "release_day": 7,
+      "due_day": 12,
+      "inspection_duration": 240,
+      "inspector_id": "q0",
+      "incompatible_bay_ids": [
+        "b08"
+      ],
+      "effort_required": [
+        2,
+        2,
+        1,
+        2,
+        2,
+        1,
+        2,
+        2,
+        2,
+        1,
+        1,
+        2,
+        1,
+        2,
+        1
+      ],
+      "level_required": [
+        1,
+        0,
+        0,
+        2,
+        0,
+        0,
+        1,
+        2,
+        1,
+        1,
+        2,
+        1,
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "id": "j093",
+      "mandatory": false,
+      "kind": "A",
+      "grade": "large",
+      "days_in_bay": 5,
+      "release_day": 2,
+      "inspection_duration": 240,
+      "inspector_id": "q0",
+      "incompatible_bay_ids": [
+        "b10",
+        "b11"
+      ],
+      "effort_required": [
+        3,
+        3,
+        2,
+        3,
+        3,
+        2,
+        2,
+        3,
+        2,
+        3,
+        1,
+        2,
+        3,
+        2,
+        2
+      ],
+      "level_required": [
+        2,
+        1,
+        0,
+        2,
+        1,
+        0,
+        0,
+        2,
+        1,
+        1,
+        2,
+        0,
+        2,
+        2,
+        1
+      ]
+    },
+    {
+      "id": "j094",
+      "mandatory": false,
+      "kind": "B",
+      "grade": "medium",
+      "days_in_bay": 3,
+      "release_day": 8,
+      "inspection_duration": 120,
+      "inspector_id": "q0",
+      "incompatible_bay_ids": [
+        "b10",
+        "b11"
+      ],
+      "effort_required": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        1,
+        3,
+        1
+      ],
+      "level_required": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        2,
+        1
+      ]
+    },
+    {
+      "id": "j095",
+      "mandatory": false,
+      "kind": "B",
+      "grade": "medium",
+      "days_in_bay": 8,
+      "release_day": 10,
+      "inspection_duration": 300,
+      "inspector_id": "q0",
+      "incompatible_bay_ids": [
+        "b03",
+        "b10"
+      ],
+      "effort_required": [
+        3,
+        2,
+        2,
+        3,
+        2,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        3,
+        1,
+        3,
+        2,
+        2,
+        2,
+        3,
+        1,
+        1,
+        2,
+        2
+      ],
+      "level_required": [
+        2,
+        0,
+        0,
+        0,
+        2,
+        0,
+        1,
+        0,
+        0,
+        2,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "j096",
+      "mandatory": true,
+      "kind": "A",
+      "grade": "large",
+      "days_in_bay": 4,
+      "release_day": 3,
+      "due_day": 11,
+      "inspection_duration": 90,
+      "inspector_id": "q1",
+      "incompatible_bay_ids": [],
+      "effort_required": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        1,
+        2,
+        1,
+        2,
+        2,
+        3,
+        2
+      ],
+      "level_required": [
+        2,
+        1,
+        0,
+        1,
+        2,
+        0,
+        2,
+        0,
+        0,
+        2,
+        2,
+        1
+      ]
+    },
+    {
+      "id": "j097",
+      "mandatory": false,
+      "kind": "A",
+      "grade": "large",
+      "days_in_bay": 2,
+      "release_day": 8,
+      "inspection_duration": 90,
+      "inspector_id": "q0",
+      "incompatible_bay_ids": [
+        "b01",
+        "b09",
+        "b10"
+      ],
+      "effort_required": [
+        2,
+        2,
+        1,
+        2,
+        3,
+        2
+      ],
+      "level_required": [
+        2,
+        2,
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "j098",
+      "mandatory": false,
+      "kind": "B",
+      "grade": "large",
+      "days_in_bay": 3,
+      "release_day": 10,
+      "inspection_duration": 180,
+      "inspector_id": "q1",
+      "incompatible_bay_ids": [
+        "b01",
+        "b03",
+        "b06",
+        "b12"
+      ],
+      "effort_required": [
+        2,
+        3,
+        1,
+        2,
+        2,
+        2,
+        2,
+        1,
+        1
+      ],
+      "level_required": [
+        0,
+        2,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "id": "j099",
+      "mandatory": true,
+      "kind": "B",
+      "grade": "large",
+      "days_in_bay": 2,
+      "release_day": 4,
+      "due_day": 11,
+      "inspection_duration": 120,
+      "inspector_id": "q0",
+      "incompatible_bay_ids": [],
+      "effort_required": [
+        3,
+        1,
+        1,
+        2,
+        3,
+        2
+      ],
+      "level_required": [
+        1,
+        1,
+        0,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "j100",
+      "mandatory": false,
+      "kind": "A",
+      "grade": "large",
+      "days_in_bay": 2,
+      "release_day": 3,
+      "inspection_duration": 120,
+      "inspector_id": "q1",
+      "incompatible_bay_ids": [],
+      "effort_required": [
+        3,
+        1,
+        1,
+        3,
+        1,
+        2
+      ],
+      "level_required": [
+        2,
+        2,
+        0,
+        0,
+        2,
+        0
+      ]
+    },
+    {
+      "id": "j101",
+      "mandatory": false,
+      "kind": "B",
+      "grade": "large",
+      "days_in_bay": 2,
+      "release_day": 9,
+      "inspection_duration": 120,
+      "inspector_id": "q0",
+      "incompatible_bay_ids": [],
+      "effort_required": [
+        1,
+        1,
+        2,
+        1,
+        1,
+        2
+      ],
+      "level_required": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "id": "j102",
+      "mandatory": false,
+      "kind": "A",
+      "grade": "medium",
+      "days_in_bay": 4,
+      "release_day": 2,
+      "inspection_duration": 120,
+      "inspector_id": "q0",
+      "incompatible_bay_ids": [
+        "b00",
+        "b03"
+      ],
+      "effort_required": [
+        3,
+        3,
+        2,
+        2,
+        2,
+        2,
+        2,
+        3,
+        1,
+        2,
+        2,
+        2
+      ],
+      "level_required": [
+        1,
+        2,
+        1,
+        2,
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "j103",
+      "mandatory": false,
+      "kind": "A",
+      "grade": "large",
+      "days_in_bay": 6,
+      "release_day": 1,
+      "inspection_duration": 300,
+      "inspector_id": "q1",
+      "incompatible_bay_ids": [
+        "b05"
+      ],
+      "effort_required": [
+        3,
+        2,
+        2,
+        2,
+        2,
+        1,
+        2,
+        3,
+        1,
+        3,
+        2,
+        2,
+        2,
+        3,
+        1,
+        3,
+        1,
+        2
+      ],
+      "level_required": [
+        1,
+        2,
+        0,
+        2,
+        0,
+        0,
+        2,
+        2,
+        1,
+        2,
+        0,
+        1,
+        1,
+        2,
+        0,
+        0,
+        2,
+        0
+      ]
+    },
+    {
+      "id": "j104",
+      "mandatory": true,
+      "kind": "B",
+      "grade": "large",
+      "days_in_bay": 3,
+      "release_day": 8,
+      "due_day": 13,
+      "inspection_duration": 90,
+      "inspector_id": "q1",
+      "incompatible_bay_ids": [],
+      "effort_required": [
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        2
+      ],
+      "level_required": [
+        1,
+        2,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "j105",
+      "mandatory": false,
+      "kind": "B",
+      "grade": "large",
+      "days_in_bay": 7,
+      "release_day": 3,
+      "inspection_duration": 120,
+      "inspector_id": "q1",
+      "incompatible_bay_ids": [
+        "b02",
+        "b13"
+      ],
+      "effort_required": [
+        2,
+        3,
+        1,
+        2,
+        3,
+        2,
+        2,
+        2,
+        1,
+        3,
+        2,
+        1,
+        2,
+        3,
+        2,
+        3,
+        2,
+        1,
+        2,
+        3,
+        1
+      ],
+      "level_required": [
+        2,
+        2,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        1,
+        2,
+        1,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0
+      ]
+    },
+    {
+      "id": "j106",
+      "mandatory": false,
+      "kind": "B",
+      "grade": "large",
+      "days_in_bay": 4,
+      "release_day": 1,
+      "inspection_duration": 90,
+      "inspector_id": "q1",
+      "incompatible_bay_ids": [
+        "b08"
+      ],
+      "effort_required": [
+        2,
+        2,
+        1,
+        2,
+        1,
+        1,
+        2,
+        1,
+        1,
+        2,
+        1,
+        2
+      ],
+      "level_required": [
+        2,
+        1,
+        0,
+        2,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        2,
+        0
+      ]
+    },
+    {
+      "id": "j107",
+      "mandatory": false,
+      "kind": "B",
+      "grade": "medium",
+      "days_in_bay": 4,
+      "release_day": 1,
+      "inspection_duration": 240,
+      "inspector_id": "q1",
+      "incompatible_bay_ids": [
+        "b01",
+        "b04",
+        "b10"
+      ],
+      "effort_required": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        1,
+        2,
+        3,
+        2,
+        3,
+        3,
+        1
+      ],
+      "level_required": [
+        2,
+        0,
+        0,
+        2,
+        2,
+        0,
+        2,
+        1,
+        0,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "j108",
+      "mandatory": false,
+      "kind": "A",
+      "grade": "large",
+      "days_in_bay": 8,
+      "release_day": 1,
+      "inspection_duration": 300,
+      "inspector_id": "q0",
+      "incompatible_bay_ids": [],
+      "effort_required": [
+        2,
+        2,
+        1,
+        2,
+        3,
+        1,
+        3,
+        2,
+        2,
+        2,
+        2,
+        1,
+        3,
+        2,
+        1,
+        2,
+        2,
+        2,
+        2,
+        3,
+        1,
+        3,
+        3,
+        1
+      ],
+      "level_required": [
+        0,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        1,
+        0,
+        1,
+        2,
+        1,
+        1,
+        2,
+        1,
+        0,
+        2,
+        0,
+        1,
+        2,
+        0,
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "id": "j109",
+      "mandatory": false,
+      "kind": "B",
+      "grade": "large",
+      "days_in_bay": 7,
+      "release_day": 6,
+      "inspection_duration": 300,
+      "inspector_id": "q1",
+      "incompatible_bay_ids": [
+        "b01",
+        "b08"
+      ],
+      "effort_required": [
+        2,
+        3,
+        2,
+        2,
+        3,
+        1,
+        3,
+        2,
+        1,
+        3,
+        2,
+        1,
+        2,
+        2,
+        2,
+        3,
+        3,
+        1,
+        1,
+        3,
+        2
+      ],
+      "level_required": [
+        0,
+        0,
+        0,
+        1,
+        2,
+        0,
+        2,
+        1,
+        0,
+        2,
+        2,
+        0,
+        0,
+        2,
+        0,
+        2,
+        1,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "j110",
+      "mandatory": false,
+      "kind": "A",
+      "grade": "large",
+      "days_in_bay": 5,
+      "release_day": 2,
+      "inspection_duration": 240,
+      "inspector_id": "q1",
+      "incompatible_bay_ids": [
+        "b13",
+        "b14"
+      ],
+      "effort_required": [
+        3,
+        3,
+        1,
+        3,
+        3,
+        2,
+        3,
+        2,
+        2,
+        3,
+        1,
+        1,
+        2,
+        3,
+        1
+      ],
+      "level_required": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        2,
+        1,
+        0,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "j111",
+      "mandatory": true,
+      "kind": "B",
+      "grade": "large",
+      "days_in_bay": 4,
+      "release_day": 8,
+      "due_day": 12,
+      "inspection_duration": 180,
+      "inspector_id": "q0",
+      "incompatible_bay_ids": [
+        "b02"
+      ],
+      "effort_required": [
+        2,
+        2,
+        1,
+        3,
+        2,
+        1,
+        2,
+        2,
+        2,
+        3,
+        2,
+        1
+      ],
+      "level_required": [
+        0,
+        2,
+        0,
+        1,
+        0,
+        0,
+        1,
+        1,
+        1,
+        2,
+        0,
+        1
+      ]
+    }
+  ],
+  "inspectors": [
+    {
+      "id": "q0",
+      "max_inspection_time": [
+        0,
+        360,
+        360,
+        480,
+        480,
+        0,
+        360,
+        480,
+        480,
+        360,
+        360,
+        480,
+        600,
+        480
+      ]
+    },
+    {
+      "id": "q1",
+      "max_inspection_time": [
+        0,
+        480,
+        480,
+        480,
+        0,
+        0,
+        480,
+        480,
+        480,
+        360,
+        360,
+        360,
+        0,
+        480
+      ]
+    }
+  ],
+  "rigs": [
+    {
+      "id": "g0",
+      "availability": [
+        600,
+        600,
+        600,
+        600,
+        600,
+        480,
+        600,
+        600,
+        0,
+        720,
+        600,
+        600,
+        600,
+        600
+      ]
+    },
+    {
+      "id": "g1",
+      "availability": [
+        0,
+        600,
+        600,
+        720,
+        600,
+        480,
+        480,
+        480,
+        0,
+        600,
+        0,
+        720,
+        0,
+        720
+      ]
+    },
+    {
+      "id": "g2",
+      "availability": [
+        720,
+        720,
+        720,
+        0,
+        600,
+        720,
+        720,
+        600,
+        720,
+        600,
+        0,
+        720,
+        720,
+        720
+      ]
+    }
+  ],
+  "bays": [
+    {
+      "id": "b00",
+      "capacity": 2
+    },
+    {
+      "id": "b01",
+      "capacity": 3
+    },
+    {
+      "id": "b02",
+      "capacity": 4
+    },
+    {
+      "id": "b03",
+      "capacity": 2
+    },
+    {
+      "id": "b04",
+      "capacity": 4
+    },
+    {
+      "id": "b05",
+      "capacity": 4
+    },
+    {
+      "id": "b06",
+      "capacity": 4
+    },
+    {
+      "id": "b07",
+      "capacity": 3
+    },
+    {
+      "id": "b08",
+      "capacity": 4
+    },
+    {
+      "id": "b09",
+      "capacity": 4
+    },
+    {
+      "id": "b10",
+      "capacity": 2
+    },
+    {
+      "id": "b11",
+      "capacity": 2
+    },
+    {
+      "id": "b12",
+      "capacity": 4
+    },
+    {
+      "id": "b13",
+      "capacity": 2
+    },
+    {
+      "id": "b14",
+      "capacity": 3
+    }
+  ],
+  "workers": [
+    {
+      "id": "w000",
+      "level": 2,
+      "working_shifts": [
+        {
+          "day": 0,
+          "shift": "evening",
+          "max_load": 15
+        },
+        {
+          "day": 1,
+          "shift": "evening",
+          "max_load": 15
+        },
+        {
+          "day": 2,
+          "shift": "night",
+          "max_load": 15
+        },
+        {
+          "day": 3,
+          "shift": "night",
+          "max_load": 5
+        },
+        {
+          "day": 4,
+          "shift": "night",
+          "max_load": 15
+        },
+        {
+          "day": 5,
+          "shift": "night",
+          "max_load": 15
+        },
+        {
+          "day": 6,
+          "shift": "night",
+          "max_load": 15
+        },
+        {
+          "day": 8,
+          "shift": "morning",
+          "max_load": 15
+        },
+        {
+          "day": 9,
+          "shift": "night",
+          "max_load": 15
+        },
+        {
+          "day": 10,
+          "shift": "night",
+          "max_load": 15
+        },
+        {
+          "day": 12,
+          "shift": "night",
+          "max_load": 15
+        }
+      ]
+    },
+    {
+      "id": "w001",
+      "level": 1,
+      "working_shifts": [
+        {
+          "day": 0,
+          "shift": "evening",
+          "max_load": 12
+        },
+        {
+          "day": 1,
+          "shift": "night",
+          "max_load": 12
+        },
+        {
+          "day": 2,
+          "shift": "night",
+          "max_load": 12
+        },
+        {
+          "day": 3,
+          "shift": "night",
+          "max_load": 12
+        },
+        {
+          "day": 5,
+          "shift": "morning",
+          "max_load": 12
+        },
+        {
+          "day": 6,
+          "shift": "night",
+          "max_load": 12
+        },
+        {
+          "day": 8,
+          "shift": "evening",
+          "max_load": 12
+        },
+        {
+          "day": 9,
+          "shift": "evening",
+          "max_load": 12
+        },
+        {
+          "day": 11,
+          "shift": "morning",
+          "max_load": 12
+        },
+        {
+          "day": 12,
+          "shift": "evening",
+          "max_load": 12
+        }
+      ]
+    },
+    {
+      "id": "w002",
+      "level": 2,
+      "working_shifts": [
+        {
+          "day": 0,
+          "shift": "morning",
+          "max_load": 15
+        },
+        {
+          "day": 1,
+          "shift": "morning",
+          "max_load": 15
+        },
+        {
+          "day": 2,
+          "shift": "morning",
+          "max_load": 15
+        },
+        {
+          "day": 3,
+          "shift": "morning",
+          "max_load": 15
+        },
+        {
+          "day": 4,
+          "shift": "evening",
+          "max_load": 5
+        },
+        {
+          "day": 5,
+          "shift": "evening",
+          "max_load": 15
+        },
+        {
+          "day": 6,
+          "shift": "evening",
+          "max_load": 15
+        },
+        {
+          "day": 8,
+          "shift": "morning",
+          "max_load": 5
+        },
+        {
+          "day": 9,
+          "shift": "morning",
+          "max_load": 5
+        },
+        {
+          "day": 10,
+          "shift": "evening",
+          "max_load": 5
+        },
+        {
+          "day": 11,
+          "shift": "night",
+          "max_load": 15
+        },
+        {
+          "day": 13,
+          "shift": "morning",
+          "max_load": 15
+        }
+      ]
+    },
+    {
+      "id": "w003",
+      "level": 2,
+      "working_shifts": [
+        {
+          "day": 0,
+          "shift": "evening",
+          "max_load": 15
+        },
+        {
+          "day": 2,
+          "shift": "morning",
+          "max_load": 15
+        },
+        {
+          "day": 3,
+          "shift": "morning",
+          "max_load": 15
+        },
+        {
+          "day": 4,
+          "shift": "morning",
+          "max_load": 15
+        },
+        {
+          "day": 5,
+          "shift": "morning",
+          "max_load": 5
+        },
+        {
+          "day": 6,
+          "shift": "morning",
+          "max_load": 15
+        },
+        {
+          "day": 7,
+          "shift": "night",
+          "max_load": 15
+        },
+        {
+          "day": 9,
+          "shift": "morning",
+          "max_load": 5
+        },
+        {
+          "day": 10,
+          "shift": "night",
+          "max_load": 15
+        },
+        {
+          "day": 12,
+          "shift": "morning",
+          "max_load": 5
+        },
+        {
+          "day": 13,
+          "shift": "evening",
+          "max_load": 15
+        }
+      ]
+    },
+    {
+      "id": "w004",
+      "level": 0,
+      "working_shifts": [
+        {
+          "day": 0,
+          "shift": "night",
+          "max_load": 10
+        },
+        {
+          "day": 1,
+          "shift": "night",
+          "max_load": 10
+        },
+        {
+          "day": 3,
+          "shift": "morning",
+          "max_load": 10
+        },
+        {
+          "day": 4,
+          "shift": "morning",
+          "max_load": 10
+        },
+        {
+          "day": 5,
+          "shift": "morning",
+          "max_load": 10
+        },
+        {
+          "day": 6,
+          "shift": "morning",
+          "max_load": 10
+        },
+        {
+          "day": 7,
+          "shift": "morning",
+          "max_load": 10
+        },
+        {
+          "day": 8,
+          "shift": "evening",
+          "max_load": 10
+        },
+        {
+          "day": 9,
+          "shift": "night",
+          "max_load": 10
+        },
+        {
+          "day": 10,
+          "shift": "night",
+          "max_load": 10
+        },
+        {
+          "day": 11,
+          "shift": "night",
+          "max_load": 10
+        },
+        {
+          "day": 13,
+          "shift": "morning",
+          "max_load": 10
+        }
+      ]
+    },
+    {
+      "id": "w005",
+      "level": 1,
+      "working_shifts": [
+        {
+          "day": 0,
+          "shift": "night",
+          "max_load": 12
+        },
+        {
+          "day": 2,
+          "shift": "morning",
+          "max_load": 12
+        },
+        {
+          "day": 3,
+          "shift": "evening",
+          "max_load": 12
+        },
+        {
+          "day": 4,
+          "shift": "evening",
+          "max_load": 12
+        },
+        {
+          "day": 5,
+          "shift": "evening",
+          "max_load": 12
+        },
+        {
+          "day": 6,
+          "shift": "evening",
+          "max_load": 12
+        },
+        {
+          "day": 7,
+          "shift": "evening",
+          "max_load": 12
+        },
+        {
+          "day": 8,
+          "shift": "evening",
+          "max_load": 12
+        },
+        {
+          "day": 9,
+          "shift": "evening",
+          "max_load": 12
+        },
+        {
+          "day": 10,
+          "shift": "night",
+          "max_load": 12
+        },
+        {
+          "day": 11,
+          "shift": "night",
+          "max_load": 12
+        },
+        {
+          "day": 12,
+          "shift": "night",
+          "max_load": 12
+        },
+        {
+          "day": 13,
+          "shift": "night",
+          "max_load": 12
+        }
+      ]
+    },
+    {
+      "id": "w006",
+      "level": 1,
+      "working_shifts": [
+        {
+          "day": 0,
+          "shift": "evening",
+          "max_load": 12
+        },
+        {
+          "day": 1,
+          "shift": "evening",
+          "max_load": 12
+        },
+        {
+          "day": 2,
+          "shift": "night",
+          "max_load": 12
+        },
+        {
+          "day": 3,
+          "shift": "night",
+          "max_load": 12
+        },
+        {
+          "day": 4,
+          "shift": "night",
+          "max_load": 12
+        },
+        {
+          "day": 6,
+          "shift": "morning",
+          "max_load": 12
+        },
+        {
+          "day": 7,
+          "shift": "morning",
+          "max_load": 12
+        },
+        {
+          "day": 8,
+          "shift": "morning",
+          "max_load": 12
+        },
+        {
+          "day": 9,
+          "shift": "night",
+          "max_load": 12
+        },
+        {
+          "day": 10,
+          "shift": "night",
+          "max_load": 12
+        },
+        {
+          "day": 12,
+          "shift": "morning",
+          "max_load": 12
+        },
+        {
+          "day": 13,
+          "shift": "evening",
+          "max_load": 12
+        }
+      ]
+    },
+    {
+      "id": "w007",
+      "level": 1,
+      "working_shifts": [
+        {
+          "day": 0,
+          "shift": "evening",
+          "max_load": 12
+        },
+        {
+          "day": 1,
+          "shift": "evening",
+          "max_load": 12
+        },
+        {
+          "day": 2,
+          "shift": "evening",
+          "max_load": 12
+        },
+        {
+          "day": 3,
+          "shift": "night",
+          "max_load": 12
+        },
+        {
+          "day": 4,
+          "shift": "night",
+          "max_load": 12
+        },
+        {
+          "day": 5,
+          "shift": "night",
+          "max_load": 12
+        },
+        {
+          "day": 8,
+          "shift": "morning",
+          "max_load": 12
+        },
+        {
+          "day": 9,
+          "shift": "morning",
+          "max_load": 12
+        },
+        {
+          "day": 11,
+          "shift": "morning",
+          "max_load": 12
+        },
+        {
+          "day": 12,
+          "shift": "evening",
+          "max_load": 12
+        },
+        {
+          "day": 13,
+          "shift": "night",
+          "max_load": 12
+        }
+      ]
+    },
+    {
+      "id": "w008",
+      "level": 2,
+      "working_shifts": [
+        {
+          "day": 0,
+          "shift": "evening",
+          "max_load": 5
+        },
+        {
+          "day": 1,
+          "shift": "evening",
+          "max_load": 15
+        },
+        {
+          "day": 2,
+          "shift": "night",
+          "max_load": 5
+        },
+        {
+          "day": 3,
+          "shift": "night",
+          "max_load": 5
+        },
+        {
+          "day": 5,
+          "shift": "morning",
+          "max_load": 15
+        },
+        {
+          "day": 6,
+          "shift": "morning",
+          "max_load": 15
+        },
+        {
+          "day": 7,
+          "shift": "evening",
+          "max_load": 5
+        },
+        {
+          "day": 8,
+          "shift": "evening",
+          "max_load": 5
+        },
+        {
+          "day": 9,
+          "shift": "evening",
+          "max_load": 15
+        },
+        {
+          "day": 11,
+          "shift": "evening",
+          "max_load": 15
+        },
+        {
+          "day": 12,
+          "shift": "evening",
+          "max_load": 5
+        },
+        {
+          "day": 13,
+          "shift": "evening",
+          "max_load": 15
+        }
+      ]
+    },
+    {
+      "id": "w009",
+      "level": 0,
+      "working_shifts": [
+        {
+          "day": 0,
+          "shift": "evening",
+          "max_load": 10
+        },
+        {
+          "day": 2,
+          "shift": "morning",
+          "max_load": 10
+        },
+        {
+          "day": 3,
+          "shift": "night",
+          "max_load": 10
+        },
+        {
+          "day": 4,
+          "shift": "night",
+          "max_load": 10
+        },
+        {
+          "day": 5,
+          "shift": "night",
+          "max_load": 10
+        },
+        {
+          "day": 7,
+          "shift": "evening",
+          "max_load": 10
+        },
+        {
+          "day": 8,
+          "shift": "night",
+          "max_load": 10
+        },
+        {
+          "day": 10,
+          "shift": "evening",
+          "max_load": 10
+        },
+        {
+          "day": 11,
+          "shift": "evening",
+          "max_load": 10
+        },
+        {
+          "day": 12,
+          "shift": "evening",
+          "max_load": 10
+        },
+        {
+          "day": 13,
+          "shift": "evening",
+          "max_load": 10
+        }
+      ]
+    },
+    {
+      "id": "w010",
+      "level": 2,
+      "working_shifts": [
+        {
+          "day": 0,
+          "shift": "evening",
+          "max_load": 5
+        },
+        {
+          "day": 2,
+          "shift": "morning",
+          "max_load": 15
+        },
+        {
+          "day": 4,
+          "shift": "morning",
+          "max_load": 15
+        },
+        {
+          "day": 5,
+          "shift": "morning",
+          "max_load": 15
+        },
+        {
+          "day": 6,
+          "shift": "evening",
+          "max_load": 15
+        },
+        {
+          "day": 7,
+          "shift": "night",
+          "max_load": 15
+        },
+        {
+          "day": 8,
+          "shift": "night",
+          "max_load": 15
+        },
+        {
+          "day": 9,
+          "shift": "night",
+          "max_load": 5
+        },
+        {
+          "day": 10,
+          "shift": "night",
+          "max_load": 15
+        },
+        {
+          "day": 11,
+          "shift": "night",
+          "max_load": 15
+        },
+        {
+          "day": 12,
+          "shift": "night",
+          "max_load": 15
+        },
+        {
+          "day": 13,
+          "shift": "night",
+          "max_load": 5
+        }
+      ]
+    },
+    {
+      "id": "w011",
+      "level": 0,
+      "working_shifts": [
+        {
+          "day": 0,
+          "shift": "evening",
+          "max_load": 10
+        },
+        {
+          "day": 2,
+          "shift": "morning",
+          "max_load": 10
+        },
+        {
+          "day": 3,
+          "shift": "evening",
+          "max_load": 10
+        },
+        {
+          "day": 4,
+          "shift": "evening",
+          "max_load": 10
+        },
+        {
+          "day": 5,
+          "shift": "night",
+          "max_load": 10
+        },
+        {
+          "day": 7,
+          "shift": "morning",
+          "max_load": 10
+        },
+        {
+          "day": 8,
+          "shift": "night",
+          "max_load": 10
+        },
+        {
+          "day": 9,
+          "shift": "night",
+          "max_load": 10
+        },
+        {
+          "day": 11,
+          "shift": "morning",
+          "max_load": 10
+        },
+        {
+          "day": 12,
+          "shift": "night",
+          "max_load": 10
+        }
+      ]
+    },
+    {
+      "id": "w012",
+      "level": 0,
+      "working_shifts": [
+        {
+          "day": 0,
+          "shift": "night",
+          "max_load": 10
+        },
+        {
+          "day": 1,
+          "shift": "night",
+          "max_load": 10
+        },
+        {
+          "day": 3,
+          "shift": "morning",
+          "max_load": 10
+        },
+        {
+          "day": 4,
+          "shift": "morning",
+          "max_load": 10
+        },
+        {
+          "day": 5,
+          "shift": "evening",
+          "max_load": 10
+        },
+        {
+          "day": 6,
+          "shift": "evening",
+          "max_load": 10
+        },
+        {
+          "day": 7,
+          "shift": "evening",
+          "max_load": 10
+        },
+        {
+          "day": 8,
+          "shift": "evening",
+          "max_load": 10
+        },
+        {
+          "day": 9,
+          "shift": "night",
+          "max_load": 10
+        },
+        {
+          "day": 11,
+          "shift": "morning",
+          "max_load": 10
+        },
+        {
+          "day": 12,
+          "shift": "evening",
+          "max_load": 10
+        }
+      ]
+    },
+    {
+      "id": "w013",
+      "level": 0,
+      "working_shifts": [
+        {
+          "day": 0,
+          "shift": "morning",
+          "max_load": 10
+        },
+        {
+          "day": 1,
+          "shift": "evening",
+          "max_load": 10
+        },
+        {
+          "day": 2,
+          "shift": "evening",
+          "max_load": 10
+        },
+        {
+          "day": 3,
+          "shift": "night",
+          "max_load": 10
+        },
+        {
+          "day": 5,
+          "shift": "morning",
+          "max_load": 10
+        },
+        {
+          "day": 6,
+          "shift": "morning",
+          "max_load": 10
+        },
+        {
+          "day": 7,
+          "shift": "night",
+          "max_load": 10
+        },
+        {
+          "day": 8,
+          "shift": "night",
+          "max_load": 10
+        },
+        {
+          "day": 10,
+          "shift": "morning",
+          "max_load": 10
+        },
+        {
+          "day": 11,
+          "shift": "morning",
+          "max_load": 10
+        },
+        {
+          "day": 12,
+          "shift": "evening",
+          "max_load": 10
+        }
+      ]
+    },
+    {
+      "id": "w014",
+      "level": 1,
+      "working_shifts": [
+        {
+          "day": 0,
+          "shift": "night",
+          "max_load": 12
+        },
+        {
+          "day": 2,
+          "shift": "evening",
+          "max_load": 12
+        },
+        {
+          "day": 3,
+          "shift": "evening",
+          "max_load": 12
+        },
+        {
+          "day": 4,
+          "shift": "evening",
+          "max_load": 12
+        },
+        {
+          "day": 5,
+          "shift": "night",
+          "max_load": 12
+        },
+        {
+          "day": 6,
+          "shift": "night",
+          "max_load": 12
+        },
+        {
+          "day": 7,
+          "shift": "night",
+          "max_load": 12
+        },
+        {
+          "day": 8,
+          "shift": "night",
+          "max_load": 12
+        },
+        {
+          "day": 10,
+          "shift": "evening",
+          "max_load": 12
+        },
+        {
+          "day": 11,
+          "shift": "evening",
+          "max_load": 12
+        },
+        {
+          "day": 12,
+          "shift": "evening",
+          "max_load": 12
+        },
+        {
+          "day": 13,
+          "shift": "evening",
+          "max_load": 12
+        }
+      ]
+    },
+    {
+      "id": "w015",
+      "level": 0,
+      "working_shifts": [
+        {
+          "day": 0,
+          "shift": "morning",
+          "max_load": 10
+        },
+        {
+          "day": 1,
+          "shift": "morning",
+          "max_load": 10
+        },
+        {
+          "day": 2,
+          "shift": "night",
+          "max_load": 10
+        },
+        {
+          "day": 3,
+          "shift": "night",
+          "max_load": 10
+        },
+        {
+          "day": 4,
+          "shift": "night",
+          "max_load": 10
+        },
+        {
+          "day": 5,
+          "shift": "night",
+          "max_load": 10
+        },
+        {
+          "day": 6,
+          "shift": "night",
+          "max_load": 10
+        },
+        {
+          "day": 8,
+          "shift": "morning",
+          "max_load": 10
+        },
+        {
+          "day": 9,
+          "shift": "evening",
+          "max_load": 10
+        },
+        {
+          "day": 10,
+          "shift": "evening",
+          "max_load": 10
+        },
+        {
+          "day": 11,
+          "shift": "evening",
+          "max_load": 10
+        },
+        {
+          "day": 12,
+          "shift": "evening",
+          "max_load": 10
+        },
+        {
+          "day": 13,
+          "shift": "evening",
+          "max_load": 10
+        }
+      ]
+    },
+    {
+      "id": "w016",
+      "level": 1,
+      "working_shifts": [
+        {
+          "day": 0,
+          "shift": "night",
+          "max_load": 12
+        },
+        {
+          "day": 1,
+          "shift": "night",
+          "max_load": 12
+        },
+        {
+          "day": 2,
+          "shift": "night",
+          "max_load": 12
+        },
+        {
+          "day": 4,
+          "shift": "evening",
+          "max_load": 12
+        },
+        {
+          "day": 5,
+          "shift": "evening",
+          "max_load": 12
+        },
+        {
+          "day": 7,
+          "shift": "morning",
+          "max_load": 12
+        },
+        {
+          "day": 8,
+          "shift": "evening",
+          "max_load": 12
+        },
+        {
+          "day": 10,
+          "shift": "morning",
+          "max_load": 12
+        },
+        {
+          "day": 11,
+          "shift": "morning",
+          "max_load": 12
+        },
+        {
+          "day": 12,
+          "shift": "morning",
+          "max_load": 12
+        },
+        {
+          "day": 13,
+          "shift": "evening",
+          "max_load": 12
+        }
+      ]
+    },
+    {
+      "id": "w017",
+      "level": 1,
+      "working_shifts": [
+        {
+          "day": 0,
+          "shift": "morning",
+          "max_load": 12
+        },
+        {
+          "day": 1,
+          "shift": "evening",
+          "max_load": 12
+        },
+        {
+          "day": 2,
+          "shift": "evening",
+          "max_load": 12
+        },
+        {
+          "day": 4,
+          "shift": "morning",
+          "max_load": 12
+        },
+        {
+          "day": 5,
+          "shift": "morning",
+          "max_load": 12
+        },
+        {
+          "day": 6,
+          "shift": "night",
+          "max_load": 12
+        },
+        {
+          "day": 8,
+          "shift": "morning",
+          "max_load": 12
+        },
+        {
+          "day": 9,
+          "shift": "evening",
+          "max_load": 12
+        },
+        {
+          "day": 11,
+          "shift": "morning",
+          "max_load": 12
+        },
+        {
+          "day": 13,
+          "shift": "morning",
+          "max_load": 12
+        }
+      ]
+    },
+    {
+      "id": "w018",
+      "level": 0,
+      "working_shifts": [
+        {
+          "day": 0,
+          "shift": "night",
+          "max_load": 10
+        },
+        {
+          "day": 2,
+          "shift": "evening",
+          "max_load": 10
+        },
+        {
+          "day": 3,
+          "shift": "evening",
+          "max_load": 10
+        },
+        {
+          "day": 4,
+          "shift": "evening",
+          "max_load": 10
+        },
+        {
+          "day": 6,
+          "shift": "morning",
+          "max_load": 10
+        },
+        {
+          "day": 7,
+          "shift": "evening",
+          "max_load": 10
+        },
+        {
+          "day": 8,
+          "shift": "night",
+          "max_load": 10
+        },
+        {
+          "day": 10,
+          "shift": "evening",
+          "max_load": 10
+        },
+        {
+          "day": 11,
+          "shift": "evening",
+          "max_load": 10
+        },
+        {
+          "day": 12,
+          "shift": "night",
+          "max_load": 10
+        }
+      ]
+    },
+    {
+      "id": "w019",
+      "level": 1,
+      "working_shifts": [
+        {
+          "day": 0,
+          "shift": "morning",
+          "max_load": 12
+        },
+        {
+          "day": 1,
+          "shift": "morning",
+          "max_load": 12
+        },
+        {
+          "day": 2,
+          "shift": "evening",
+          "max_load": 12
+        },
+        {
+          "day": 3,
+          "shift": "evening",
+          "max_load": 12
+        },
+        {
+          "day": 4,
+          "shift": "evening",
+          "max_load": 12
+        },
+        {
+          "day": 6,
+          "shift": "morning",
+          "max_load": 12
+        },
+        {
+          "day": 7,
+          "shift": "morning",
+          "max_load": 12
+        },
+        {
+          "day": 8,
+          "shift": "evening",
+          "max_load": 12
+        },
+        {
+          "day": 9,
+          "shift": "evening",
+          "max_load": 12
+        },
+        {
+          "day": 11,
+          "shift": "morning",
+          "max_load": 12
+        },
+        {
+          "day": 12,
+          "shift": "night",
+          "max_load": 12
+        },
+        {
+          "day": 13,
+          "shift": "night",
+          "max_load": 12
+        }
+      ]
+    },
+    {
+      "id": "w020",
+      "level": 0,
+      "working_shifts": [
+        {
+          "day": 0,
+          "shift": "night",
+          "max_load": 10
+        },
+        {
+          "day": 1,
+          "shift": "night",
+          "max_load": 10
+        },
+        {
+          "day": 2,
+          "shift": "night",
+          "max_load": 10
+        },
+        {
+          "day": 4,
+          "shift": "morning",
+          "max_load": 10
+        },
+        {
+          "day": 5,
+          "shift": "morning",
+          "max_load": 10
+        },
+        {
+          "day": 6,
+          "shift": "morning",
+          "max_load": 10
+        },
+        {
+          "day": 7,
+          "shift": "morning",
+          "max_load": 10
+        },
+        {
+          "day": 8,
+          "shift": "evening",
+          "max_load": 10
+        },
+        {
+          "day": 9,
+          "shift": "night",
+          "max_load": 10
+        },
+        {
+          "day": 11,
+          "shift": "evening",
+          "max_load": 10
+        },
+        {
+          "day": 12,
+          "shift": "evening",
+          "max_load": 10
+        },
+        {
+          "day": 13,
+          "shift": "evening",
+          "max_load": 10
+        }
+      ]
+    },
+    {
+      "id": "w021",
+      "level": 1,
+      "working_shifts": [
+        {
+          "day": 0,
+          "shift": "morning",
+          "max_load": 12
+        },
+        {
+          "day": 1,
+          "shift": "night",
+          "max_load": 12
+        },
+        {
+          "day": 3,
+          "shift": "morning",
+          "max_load": 12
+        },
+        {
+          "day": 4,
+          "shift": "evening",
+          "max_load": 12
+        },
+        {
+          "day": 5,
+          "shift": "evening",
+          "max_load": 12
+        },
+        {
+          "day": 6,
+          "shift": "evening",
+          "max_load": 12
+        },
+        {
+          "day": 7,
+          "shift": "evening",
+          "max_load": 12
+        },
+        {
+          "day": 8,
+          "shift": "evening",
+          "max_load": 12
+        },
+        {
+          "day": 10,
+          "shift": "morning",
+          "max_load": 12
+        },
+        {
+          "day": 11,
+          "shift": "evening",
+          "max_load": 12
+        },
+        {
+          "day": 13,
+          "shift": "night",
+          "max_load": 12
+        }
+      ]
+    },
+    {
+      "id": "w022",
+      "level": 0,
+      "working_shifts": [
+        {
+          "day": 0,
+          "shift": "morning",
+          "max_load": 10
+        },
+        {
+          "day": 1,
+          "shift": "evening",
+          "max_load": 10
+        },
+        {
+          "day": 2,
+          "shift": "evening",
+          "max_load": 10
+        },
+        {
+          "day": 4,
+          "shift": "morning",
+          "max_load": 10
+        },
+        {
+          "day": 5,
+          "shift": "morning",
+          "max_load": 10
+        },
+        {
+          "day": 6,
+          "shift": "evening",
+          "max_load": 10
+        },
+        {
+          "day": 7,
+          "shift": "evening",
+          "max_load": 10
+        },
+        {
+          "day": 8,
+          "shift": "night",
+          "max_load": 10
+        },
+        {
+          "day": 10,
+          "shift": "morning",
+          "max_load": 10
+        },
+        {
+          "day": 11,
+          "shift": "evening",
+          "max_load": 10
+        },
+        {
+          "day": 13,
+          "shift": "morning",
+          "max_load": 10
+        }
+      ]
+    },
+    {
+      "id": "w023",
+      "level": 0,
+      "working_shifts": [
+        {
+          "day": 1,
+          "shift": "morning",
+          "max_load": 10
+        },
+        {
+          "day": 2,
+          "shift": "evening",
+          "max_load": 10
+        },
+        {
+          "day": 3,
+          "shift": "evening",
+          "max_load": 10
+        },
+        {
+          "day": 4,
+          "shift": "evening",
+          "max_load": 10
+        },
+        {
+          "day": 6,
+          "shift": "evening",
+          "max_load": 10
+        },
+        {
+          "day": 7,
+          "shift": "night",
+          "max_load": 10
+        },
+        {
+          "day": 9,
+          "shift": "morning",
+          "max_load": 10
+        },
+        {
+          "day": 10,
+          "shift": "evening",
+          "max_load": 10
+        },
+        {
+          "day": 11,
+          "shift": "night",
+          "max_load": 10
+        },
+        {
+          "day": 13,
+          "shift": "night",
+          "max_load": 10
+        }
+      ]
+    },
+    {
+      "id": "w024",
+      "level": 1,
+      "working_shifts": [
+        {
+          "day": 0,
+          "shift": "morning",
+          "max_load": 12
+        },
+        {
+          "day": 1,
+          "shift": "evening",
+          "max_load": 12
+        },
+        {
+          "day": 2,
+          "shift": "evening",
+          "max_load": 12
+        },
+        {
+          "day": 3,
+          "shift": "evening",
+          "max_load": 12
+        },
+        {
+          "day": 4,
+          "shift": "night",
+          "max_load": 12
+        },
+        {
+          "day": 6,
+          "shift": "evening",
+          "max_load": 12
+        },
+        {
+          "day": 7,
+          "shift": "evening",
+          "max_load": 12
+        },
+        {
+          "day": 9,
+          "shift": "morning",
+          "max_load": 12
+        },
+        {
+          "day": 10,
+          "shift": "morning",
+          "max_load": 12
+        },
+        {
+          "day": 11,
+          "shift": "evening",
+          "max_load": 12
+        },
+        {
+          "day": 13,
+          "shift": "morning",
+          "max_load": 12
+        }
+      ]
+    },
+    {
+      "id": "w025",
+      "level": 0,
+      "working_shifts": [
+        {
+          "day": 1,
+          "shift": "night",
+          "max_load": 10
+        },
+        {
+          "day": 3,
+          "shift": "morning",
+          "max_load": 10
+        },
+        {
+          "day": 4,
+          "shift": "morning",
+          "max_load": 10
+        },
+        {
+          "day": 5,
+          "shift": "evening",
+          "max_load": 10
+        },
+        {
+          "day": 6,
+          "shift": "night",
+          "max_load": 10
+        },
+        {
+          "day": 8,
+          "shift": "morning",
+          "max_load": 10
+        },
+        {
+          "day": 9,
+          "shift": "morning",
+          "max_load": 10
+        },
+        {
+          "day": 10,
+          "shift": "evening",
+          "max_load": 10
+        },
+        {
+          "day": 12,
+          "shift": "morning",
+          "max_load": 10
+        },
+        {
+          "day": 13,
+          "shift": "morning",
+          "max_load": 10
+        }
+      ]
+    },
+    {
+      "id": "w026",
+      "level": 1,
+      "working_shifts": [
+        {
+          "day": 1,
+          "shift": "morning",
+          "max_load": 12
+        },
+        {
+          "day": 3,
+          "shift": "morning",
+          "max_load": 12
+        },
+        {
+          "day": 5,
+          "shift": "evening",
+          "max_load": 12
+        },
+        {
+          "day": 7,
+          "shift": "morning",
+          "max_load": 12
+        },
+        {
+          "day": 8,
+          "shift": "morning",
+          "max_load": 12
+        },
+        {
+          "day": 9,
+          "shift": "morning",
+          "max_load": 12
+        },
+        {
+          "day": 10,
+          "shift": "morning",
+          "max_load": 12
+        },
+        {
+          "day": 11,
+          "shift": "night",
+          "max_load": 12
+        },
+        {
+          "day": 13,
+          "shift": "night",
+          "max_load": 12
+        }
+      ]
+    },
+    {
+      "id": "w027",
+      "level": 1,
+      "working_shifts": [
+        {
+          "day": 2,
+          "shift": "morning",
+          "max_load": 12
+        },
+        {
+          "day": 3,
+          "shift": "evening",
+          "max_load": 12
+        },
+        {
+          "day": 5,
+          "shift": "evening",
+          "max_load": 12
+        },
+        {
+          "day": 7,
+          "shift": "morning",
+          "max_load": 12
+        },
+        {
+          "day": 9,
+          "shift": "morning",
+          "max_load": 12
+        },
+        {
+          "day": 10,
+          "shift": "evening",
+          "max_load": 12
+        },
+        {
+          "day": 12,
+          "shift": "morning",
+          "max_load": 12
+        }
+      ]
+    },
+    {
+      "id": "w028",
+      "level": 1,
+      "working_shifts": [
+        {
+          "day": 1,
+          "shift": "morning",
+          "max_load": 12
+        },
+        {
+          "day": 2,
+          "shift": "morning",
+          "max_load": 12
+        },
+        {
+          "day": 3,
+          "shift": "morning",
+          "max_load": 12
+        },
+        {
+          "day": 7,
+          "shift": "evening",
+          "max_load": 12
+        },
+        {
+          "day": 9,
+          "shift": "morning",
+          "max_load": 12
+        },
+        {
+          "day": 10,
+          "shift": "evening",
+          "max_load": 12
+        },
+        {
+          "day": 12,
+          "shift": "morning",
+          "max_load": 12
+        }
+      ]
+    },
+    {
+      "id": "w029",
+      "level": 1,
+      "working_shifts": [
+        {
+          "day": 1,
+          "shift": "morning",
+          "max_load": 12
+        },
+        {
+          "day": 7,
+          "shift": "night",
+          "max_load": 12
+        },
+        {
+          "day": 9,
+          "shift": "evening",
+          "max_load": 12
+        },
+        {
+          "day": 12,
+          "shift": "morning",
+          "max_load": 12
+        },
+        {
+          "day": 13,
+          "shift": "morning",
+          "max_load": 12
+        }
+      ]
+    },
+    {
+      "id": "w030",
+      "level": 2,
+      "working_shifts": [
+        {
+          "day": 1,
+          "shift": "morning",
+          "max_load": 5
+        },
+        {
+          "day": 8,
+          "shift": "morning",
+          "max_load": 15
+        },
+        {
+          "day": 9,
+          "shift": "evening",
+          "max_load": 15
+        },
+        {
+          "day": 12,
+          "shift": "morning",
+          "max_load": 15
+        }
+      ]
+    },
+    {
+      "id": "w031",
+      "level": 0,
+      "working_shifts": [
+        {
+          "day": 1,
+          "shift": "morning",
+          "max_load": 10
+        },
+        {
+          "day": 10,
+          "shift": "morning",
+          "max_load": 10
+        },
+        {
+          "day": 13,
+          "shift": "morning",
+          "max_load": 10
+        }
+      ]
+    },
+    {
+      "id": "w032",
+      "level": 0,
+      "working_shifts": [
+        {
+          "day": 10,
+          "shift": "morning",
+          "max_load": 10
+        }
+      ]
+    },
+    {
+      "id": "w033",
+      "level": 1,
+      "working_shifts": [
+        {
+          "day": 10,
+          "shift": "morning",
+          "max_load": 12
+        }
+      ]
+    }
+  ]
+}

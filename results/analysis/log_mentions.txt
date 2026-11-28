@@ -1,0 +1,13 @@
+Mentions in the readable text of the 40 development session logs (30 specialist, 10 generalist)
+
+simulated annealing: 29 of 30 specialist logs, 10 of 10 generalist logs
+local search: 2 of 30 specialist logs, 2 of 10 generalist logs  (i08 i19 g05 g09)
+tabu search: 0 of 30 specialist logs, 0 of 10 generalist logs
+genetic, evolutionary or memetic: 0 of 30 specialist logs, 0 of 10 generalist logs
+metaheuristic: 0 of 30 specialist logs, 0 of 10 generalist logs
+MILP or integer programming: 0 of 30 specialist logs, 0 of 10 generalist logs
+constraint programming: 0 of 30 specialist logs, 0 of 10 generalist logs
+branch and bound: 0 of 30 specialist logs, 0 of 10 generalist logs
+a commercial or open solver: 0 of 30 specialist logs, 0 of 10 generalist logs
+literature or papers: 2 of 30 specialist logs, 0 of 10 generalist logs  (i02 i18)
+finalists, winner or state of the art: 0 of 30 specialist logs, 0 of 10 generalist logs

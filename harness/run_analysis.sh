@@ -1,12 +1,10 @@
 #!/bin/bash
-# Run one analysis session (EXPERIMENTS.md, A1, AG, A2 and L): the study's agent, in the same sandbox
-# as the development sessions, codes a development session or a paper with the shared codebook.
+# Run one analysis session (EXPERIMENTS.md, A1, AG and A2): the study's agent, in the same sandbox
+# as the development sessions, codes a development session with the shared codebook.
 #
 #   harness/run_analysis.sh a1 i30            one specialist session; writes analysis/a1/i30/
 #   harness/run_analysis.sh ag g03            one generalist session; writes analysis/ag/g03/
-#   harness/run_analysis.sh lpaper <key>      one paper (keys in literature/papers_index.csv)
 #   harness/run_analysis.sh a2 all            all 30 sessions together (needs every A1 output)
-#   harness/run_analysis.sh lsynth all        literature vs agent (needs the L outputs and A2)
 #   harness/run_analysis.sh --rep 2 a1 i07    repeat for the agreement check; writes analysis/a1/i07.r2/
 #   IHTP_CODEBOOK=<file> harness/run_analysis.sh ...   use another codebook file (repeats use the one the originals saw)
 #   IHTP_PREPARE_ONLY=1 harness/run_analysis.sh ...    build the workspace under work/analysis/ and stop; no session is started
@@ -18,7 +16,7 @@ source "$(dirname "$0")/common.sh"
 
 REP=""
 [[ "${1:-}" == "--rep" ]] && { REP=".r$2"; shift 2; }
-KIND="${1:?usage: run_analysis.sh [--rep N] a1|ag|a2|lpaper|lsynth <id>}"
+KIND="${1:?usage: run_analysis.sh [--rep N] a1|ag|a2 <id>}"
 ID="${2:?missing id}"
 OUT="$STUDY_ROOT/analysis/$KIND/$ID$REP"
 RUN="$WORK/analysis/$KIND/$ID$REP"
@@ -103,14 +101,6 @@ EOF
       diff -u "${VS[k-1]}" "${VS[k]}" --label "$a.cpp" --label "$b.cpp" >"$W/versions/diffs/$a-$b.diff" || true
     done
     problem ;;
-  lpaper)
-    FILE=$(python3 -c 'import csv,sys; print(next((r["file"] for r in csv.DictReader(open(sys.argv[1])) if r["key"] == sys.argv[2]), ""))' \
-      "$STUDY_ROOT/literature/papers_index.csv" "$ID")
-    [[ -n "$FILE" ]] || die "unknown paper key $ID (see literature/papers_index.csv)"
-    mkdir -p "$W/paper"
-    cp "$PAPERS_DIR/$FILE" "$W/paper/paper.pdf"
-    pdftotext -layout "$W/paper/paper.pdf" "$W/paper/paper.txt"
-    problem ;;
   a2)
     mkdir -p "$W/sessions" "$W/solvers" "$W/instances"
     for F in $INSTANCE_IDS; do
@@ -119,18 +109,6 @@ EOF
       cp "$STUDY_ROOT/solvers/$F.cpp" "$W/solvers/"
     done
     cp "$TEMPLATE/instances"/*.json "$W/instances/" ;;
-  lsynth)
-    mkdir -p "$W/literature" "$W/llm/solvers"
-    while IFS=$'\t' read -r KEY FILE; do
-      [[ -d "$STUDY_ROOT/analysis/lpaper/$KEY/output" ]] || die "L output missing for $KEY"
-      cp -r "$STUDY_ROOT/analysis/lpaper/$KEY/output" "$W/literature/$KEY"
-      pdftotext -layout "$PAPERS_DIR/$FILE" "$W/literature/$KEY/paper.txt"
-    done < <(python3 -c 'import csv,sys; [print(r["key"], r["file"], sep="\t") for r in csv.DictReader(open(sys.argv[1]))]' \
-               "$STUDY_ROOT/literature/papers_index.csv")
-    [[ -d "$STUDY_ROOT/analysis/a2/all/output" ]] || die "A2 output missing"
-    cp "$STUDY_ROOT/analysis/a2/all/output"/* "$W/llm/"
-    cp "$STUDY_ROOT/results/analysis/version_features.csv" "$W/llm/"
-    cp "$STUDY_ROOT/solvers"/i??.cpp "$W/llm/solvers/" ;;
   *) die "unknown kind $KIND" ;;
 esac
 if [[ "${IHTP_PREPARE_ONLY:-0}" == 1 ]]; then
@@ -199,7 +177,7 @@ python3 "$HARNESS/session_stats.py" --transcript "$OUT/transcript.jsonl" --egres
   --focus "$KIND/$ID$REP" --start "$START" --stop "$STOP" --exit-code "$RC" --commits 0 \
   --config "$STUDY_ROOT/config/versions.txt" --out "$OUT/session.json" --budget-cap "$MAX_BUDGET_USD" \
   --session-logs $(find "$OUT/claude_logs" -name '*.jsonl' | sort)
-if [[ "$KIND" == a1 || "$KIND" == ag || "$KIND" == lpaper ]]; then
+if [[ "$KIND" == a1 || "$KIND" == ag ]]; then
   python3 "$HARNESS/check_analysis.py" check "$KIND" "$OUT" || log "output does not pass the codebook check (see above)"
 fi
 log "analysis $KIND $ID$REP: record in $OUT"

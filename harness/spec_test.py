@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Spec: does a specialist do better on its focus instance than its general strength predicts?
 
-Input: the 30 x 30 score table (E4 plus the E3 runs of each specialist on its own instance), one row
+Input: a 30 x 30 score table of the specialists on the public instances, one row
 per run with the columns solver, instance, seed, feasible, cost; and the best known scores.
 
 For each instance the 30 specialists are ranked by their median cost over the seeds, with an
@@ -10,7 +10,7 @@ specialists' ranks on their focus instances and the number of own specialists ra
 distribution shuffles the focus instances among the specialists; each specialist keeps all its
 results, so its general strength is kept.
 
-Writes results/summary/spec_test.md (see EXPERIMENTS.md, Spec).
+Writes results/main/summary/spec_test.md (see EXPERIMENTS.md, Q2).
 
 usage: spec_test.py [-s SCORES] [-b BEST_KNOWN] [-o OUTPUT] [-n PERMUTATIONS] [--seed SEED]
 """
@@ -28,7 +28,7 @@ INFEASIBLE = float('inf')
 def main(
     scores_path: str = 'general_reference/scores.csv',
     best_known_path: str = 'baselines/upper_bounds_20261029.csv',
-    output_path: str = 'results/summary/spec_test.md',
+    output_path: str = 'results/main/summary/spec_test.md',
     permutations: int = 100_000,
     seed: int = 20261107,
 ) -> None:
@@ -109,7 +109,7 @@ if __name__ == '__main__':
     parser = ArgumentParser()
     parser.add_argument('-s', '--scores', type=str, default='general_reference/scores.csv')
     parser.add_argument('-b', '--best_known', type=str, default='baselines/upper_bounds_20261029.csv')
-    parser.add_argument('-o', '--output', type=str, default='results/summary/spec_test.md')
+    parser.add_argument('-o', '--output', type=str, default='results/main/summary/spec_test.md')
     parser.add_argument('-n', '--permutations', type=int, default=100_000)
     parser.add_argument('--seed', type=int, default=20261107)
 

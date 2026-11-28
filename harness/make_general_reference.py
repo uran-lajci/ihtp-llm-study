@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
 """Reference files for the generalisation sessions (G), from the final solvers and E3/E4.
 
+Record of how general_reference/ was built. Its inputs, the runs on the earlier server (results/e3/ and
+results/e4/), were taken out of the repository on 28 November 2026 and are in the git history up to commit
+f35f6bef9, so this script cannot be run again from a fresh clone. general_reference/ itself is kept.
+
 run_session.sh --general copies general_reference/ into the session workspace as reference/:
   solvers/iNN.cpp   the final solver of specialist session iNN (solvers/iNN.cpp, the version run in E4)
   scores.csv        one row per run of every reference solver on every public instance, seeds 1-10,

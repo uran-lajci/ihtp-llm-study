@@ -5,7 +5,7 @@
 #   harness/build_versions.sh --one iNN vKK
 #
 # Binaries go to work/eval/versions/iNN/vKK/ihtp. A version whose binary was built from the
-# same source is skipped. Writes results/e3/builds.csv (instance, version, built, sha256).
+# same source is skipped. Building all versions writes work/builds/builds.csv (instance, version, built, sha256).
 # A version that does not build is a result: it is recorded, not fixed.
 source "$(dirname "$0")/common.sh"
 
@@ -31,7 +31,7 @@ fi
 
 JOBS="${1:-8}"
 check_eval_env
-OUT="$STUDY_ROOT/results/e3"
+OUT="$WORK/builds"
 mkdir -p "$OUT"
 log "building $(($(wc -l <"$STUDY_ROOT/solver_versions/versions.csv") - 1)) versions, $JOBS at a time"
 python3 -c 'import csv,sys; [print(r["instance"], r["version"]) for r in csv.DictReader(open(sys.argv[1]))]' \

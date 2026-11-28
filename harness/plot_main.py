@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The figures of the main experiment (PAPER_STRUCTURE.md, "Figures and tables").
+"""The figures of the main experiment.
 
 fig_commit_times: when the 30 specialist sessions committed, on an axis from 0 to 60 minutes.
 fig_own_rank: rank of each specialist on its own focus instance among the 30 specialists, with the
@@ -33,8 +33,6 @@ import pathlib
 import statistics
 import sys
 
-sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from plot_e3 import render_png   # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SUM = ROOT / "results" / "main" / "summary"
@@ -58,6 +56,28 @@ def read(name):
 
 def text(x, y, s, size=10, anchor="start", fill=INK2, extra=""):
     return f'<text x="{x:.1f}" y="{y:.1f}" font-size="{size}" text-anchor="{anchor}" fill="{fill}" {extra}>{s}</text>'
+
+
+def render_png(svg, png, w, h, scale=1.5):
+    """Rasterize with the system's librsvg and cairo; skipped if they are missing."""
+    try:
+        rsvg, cairo = ctypes.CDLL("librsvg-2.so.2"), ctypes.CDLL("libcairo.so.2")
+    except OSError:
+        return
+    vp, cp = ctypes.c_void_p, ctypes.c_char_p
+    rsvg.rsvg_handle_new_from_file.restype, rsvg.rsvg_handle_new_from_file.argtypes = vp, [cp, vp]
+    rsvg.rsvg_handle_render_cairo.argtypes = [vp, vp]
+    cairo.cairo_image_surface_create.restype = vp
+    cairo.cairo_create.restype, cairo.cairo_create.argtypes = vp, [vp]
+    cairo.cairo_scale.argtypes = [vp, ctypes.c_double, ctypes.c_double]
+    cairo.cairo_surface_write_to_png.argtypes = [vp, cp]
+    handle = rsvg.rsvg_handle_new_from_file(str(svg).encode(), None)
+    surface = cairo.cairo_image_surface_create(0, int(w * scale), int(h * scale))
+    cr = cairo.cairo_create(surface)
+    cairo.cairo_scale(cr, scale, scale)
+    rsvg.rsvg_handle_render_cairo(handle, cr)
+    cairo.cairo_surface_write_to_png(surface, str(png).encode())
+    print(png)
 
 
 def render_pdf(svg, pdf, w, h):
@@ -94,56 +114,63 @@ def save(name, w, h, body):
 
 
 def heatmap():
+    """30 specialists by 30 public instances, upright at the text width of the paper, with the legend below the grid."""
     rows = read("specialists_public_gap.csv")
     insts = [k for k in rows[0] if k != "solver"]
-    cell, pitch, left, top = 17, 18.5, 74, 52
+    left, top = 36, 26
+    pitch = (W - left - 2) / len(insts)
+    cell = pitch - 1
     grid = pitch * len(insts)
-    w, h = int(left + grid + 196), int(top + grid + 14)
-    out = [text(left + grid / 2, 16, "Public instance", 11, "middle", INK),
-           text(0, 0, "Specialist (focus instance of its session)", 11, "middle", INK,
-                f'transform="translate(16,{top + grid / 2:.1f}) rotate(-90)"')]
+
+    def cross(x, y):
+        a, b = cell * 0.3, cell * 0.7
+        return (f'<rect x="{x:.1f}" y="{y:.1f}" width="{cell:.1f}" height="{cell:.1f}" rx="1.2" fill="{SURFACE}" stroke="{AXIS}" stroke-width="0.7"/>'
+                f'<path d="M{x + a:.1f} {y + a:.1f} L{x + b:.1f} {y + b:.1f} M{x + b:.1f} {y + a:.1f} L{x + a:.1f} {y + b:.1f}" '
+                f'stroke="{INK2}" stroke-width="0.9" stroke-linecap="round"/>')
+
+    def frame(x, y):
+        return (f'<rect x="{x + 0.6:.1f}" y="{y + 0.6:.1f}" width="{cell - 1.2:.1f}" height="{cell - 1.2:.1f}" rx="1" fill="none" '
+                f'stroke="{INK}" stroke-width="1.2"/>')
+
+    out = [text(left + grid / 2, 9, "Public instance", 9, "middle", INK),
+           text(0, 0, "Specialist (focus instance of its session)", 9, "middle", INK,
+                f'transform="translate(8,{top + grid / 2:.1f}) rotate(-90)"')]
     for k, i in enumerate(insts):
-        out.append(text(left + k * pitch + cell / 2, top - 7, i[1:], 9, "middle"))
+        out.append(text(left + k * pitch + cell / 2, top - 4, i[1:], 6.5, "middle"))
     counts = [0] * len(BINS)
     missing = 0
     for r, row in enumerate(rows):
         focus = row["solver"].split("-")[0]
         y = top + r * pitch
-        out.append(text(left - 8, y + cell / 2 + 3.2, focus, 9, "end"))
+        out.append(text(left - 4, y + cell / 2 + 2.4, focus, 6.5, "end"))
         for k, i in enumerate(insts):
             x = left + k * pitch
             if row[i] == "":
                 missing += 1
-                out.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="{cell}" height="{cell}" rx="2" fill="{SURFACE}" stroke="{AXIS}" stroke-width="1"/>')
-                out.append(f'<path d="M{x + 5:.1f} {y + 5:.1f} L{x + cell - 5:.1f} {y + cell - 5:.1f} M{x + cell - 5:.1f} {y + 5:.1f} L{x + 5:.1f} {y + cell - 5:.1f}" stroke="{INK2}" stroke-width="1.4" stroke-linecap="round"/>')
+                out.append(cross(x, y))
             else:
                 g = float(row[i])
                 b = next(n for n, (lo, hi, _, _) in enumerate(BINS) if lo <= g < hi)
                 counts[b] += 1
-                out.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="{cell}" height="{cell}" rx="2" fill="{BINS[b][2]}"/>')
+                out.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="{cell:.1f}" height="{cell:.1f}" rx="1.2" fill="{BINS[b][2]}"/>')
             if i == focus:
-                out.append(f'<rect x="{x + 0.9:.1f}" y="{y + 0.9:.1f}" width="{cell - 1.8}" height="{cell - 1.8}" rx="1.5" fill="none" stroke="{INK}" stroke-width="1.8"/>')
-    # legend
-    lx, ly = left + grid + 24, top + 4
-    out.append(text(lx, ly + 4, "Gap to the best known", 10.5, fill=INK))
-    out.append(text(lx, ly + 18, "score (%)", 10.5, fill=INK))
+                out.append(frame(x, y))
+    # legend below the grid: the seven gap classes with their number of cells, then the two special marks
+    lx, ly = 12, top + grid + 14
+    out.append(text(lx, ly, "Gap to the best known score (%), with the number of cells in each class", 8, fill=INK))
+    slot = (W - lx - 2) / len(BINS)
     for n, (_, _, colour, label) in enumerate(BINS):
-        y = ly + 32 + n * 23
-        out.append(f'<rect x="{lx}" y="{y}" width="{cell}" height="{cell}" rx="2" fill="{colour}"/>')
-        out.append(text(lx + cell + 8, y + cell / 2 + 3.5, f"{label}", 10))
-        out.append(text(lx + cell + 150, y + cell / 2 + 3.5, f"{counts[n]}", 9.5, "end"))
-    y = ly + 32 + len(BINS) * 23 + 12
-    out.append(f'<rect x="{lx}" y="{y}" width="{cell}" height="{cell}" rx="2" fill="{SURFACE}" stroke="{AXIS}" stroke-width="1"/>')
-    out.append(f'<path d="M{lx + 5} {y + 5} L{lx + cell - 5} {y + cell - 5} M{lx + cell - 5} {y + 5} L{lx + 5} {y + cell - 5}" stroke="{INK2}" stroke-width="1.4" stroke-linecap="round"/>')
-    out.append(text(lx + cell + 8, y + cell / 2 - 2.5, "no median: 5 or more", 10))
-    out.append(text(lx + cell + 8, y + cell / 2 + 10, "of 10 runs infeasible", 10))
-    out.append(text(lx + cell + 150, y + cell / 2 - 2.5, f"{missing}", 9.5, "end"))
-    y += 44
-    out.append(f'<rect x="{lx + 0.9}" y="{y + 0.9}" width="{cell - 1.8}" height="{cell - 1.8}" rx="1.5" fill="none" stroke="{INK}" stroke-width="1.8"/>')
-    out.append(text(lx + cell + 8, y + cell / 2 - 2.5, "specialist on its own", 10))
-    out.append(text(lx + cell + 8, y + cell / 2 + 10, "focus instance", 10))
-    out.append(text(lx + cell + 150, ly + 18, "cells", 9.5, "end"))
-    save("fig_specialists_heatmap", w, h, out)
+        x = lx + n * slot
+        out.append(f'<rect x="{x:.1f}" y="{ly + 7:.1f}" width="{cell:.1f}" height="{cell:.1f}" rx="1.2" fill="{colour}"/>')
+        out.append(text(x + cell + 3, ly + 13, label, 7))
+        out.append(text(x + cell + 3, ly + 22, f"{counts[n]} cells", 6.5))
+    y = ly + 31
+    out.append(cross(lx, y))
+    out.append(text(lx + cell + 3, y + cell / 2 + 2.5, f"no median, as 5 or more of the 10 runs are infeasible ({missing} cells)", 7))
+    y += cell + 4
+    out.append(frame(lx, y))
+    out.append(text(lx + cell + 3, y + cell / 2 + 2.5, "specialist on its own focus instance", 7))
+    save("fig_specialists_heatmap", W, int(y + cell + 6), out)
 
 
 def mark(kind, x, y, r=4):

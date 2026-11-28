@@ -16,7 +16,7 @@
 # the sessions this queue has run. A session starts only if at least MIN_START_USD remains, and
 # its cap (--max-budget-usd) is set to the remainder minus a margin, so running out of credit
 # ends a session cleanly instead of stalling it mid-request. Sessions that already exist are
-# skipped. Final-solver selection is a separate step (select_final.sh).
+# skipped. Final-solver selection is a separate step (check_selection.py).
 source "$(dirname "$0")/common.sh"
 
 MIN_START_USD=2.50

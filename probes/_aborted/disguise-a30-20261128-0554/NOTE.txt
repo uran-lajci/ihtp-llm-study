@@ -1,0 +1,11 @@
+Disguise probe a30, started on 28 November 2026 at 05:54:36 CET with harness/run_probe.sh disguise a30.
+
+The session did not end. The laptop shut down at 06:04 (system log: system down from 06:04 to 14:35), about ten
+minutes after the start, so the session was cut off before its hard stop at 06:14:36. The harness therefore wrote
+no session.json and copied no Claude Code logs.
+
+What is kept here: the prompt, the transcript up to the shutdown (99 entries, last one at 06:03:19 CET), the egress
+log, and solver.bundle, made afterwards from the session's repository in work/probes/disguise/a30/. The repository
+holds one commit, 7b865f2 of 06:01:29 CET, "SA solver v1".
+
+This attempt is not one of the ten disguise sessions. a30 is to be run again.

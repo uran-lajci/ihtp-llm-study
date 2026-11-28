@@ -19,8 +19,6 @@ The contribution is evidence on from-scratch algorithm design by a coding agent:
 | [EXPERIMENTS.md](EXPERIMENTS.md) | The questions, the experiment and the analysis |
 | [METHOD.md](METHOD.md) | How the solvers were created: the sessions, the prompts and what the agent did |
 | [SETUP.md](SETUP.md) | The six evaluation servers and the commands to run on them |
-| [PAPER_STRUCTURE.md](PAPER_STRUCTURE.md) | Outline of the paper |
-| [CLAUDE.md](CLAUDE.md) | Rules for Claude Code sessions that work in this repository |
 
 ## Agent and environment
 
@@ -58,7 +56,7 @@ Each sandbox receives only a fresh copy of `workspace_template/`. The hidden ins
 
 ```
 ihtp-llm-study/
-├── README.md, EXPERIMENTS.md, METHOD.md, SETUP.md, PAPER_STRUCTURE.md, CLAUDE.md
+├── README.md, STUDY.md, EXPERIMENTS.md, METHOD.md, SETUP.md
 ├── config/
 │   ├── versions.txt              # model, effort, versions, limits, seeds, prices
 │   ├── solver_versions.csv       # every committed version of the 40 sessions
@@ -95,7 +93,6 @@ ihtp-llm-study/
 │   ├── analyze.py                # reproduces the published ranking of the finalists
 │   ├── spec_test.py              # permutation test of specialisation
 │   └── common.sh                 # shared settings and functions
-│                                 # other scripts belong to the earlier plan and are not used
 ├── sessions/
 │   ├── i01/ … i30/               # the 30 specialist sessions
 │   ├── g01/ … g10/               # the 10 generalist sessions
@@ -114,8 +111,7 @@ ihtp-llm-study/
 ├── results/
 │   ├── main/<SERVER>/            # the experiment: run.log, builds.csv, records/, solutions/, speed_check.csv
 │   ├── main/scores.csv, check.md # the merged table of all runs and the merge checks
-│   ├── analysis/                 # merged codings of the specialists
-│   └── e3/, e4/, summary/, note/, final_on_focus/   # runs on the earlier server; not results of the paper
+│   └── analysis/                 # merged codings of the solvers
 └── work/                         # scratch space (sandboxes, builds); not part of the record
 ```
 
@@ -140,7 +136,7 @@ The sessions, the prompts and what the agent did in them are described in [METHO
 
 The solver of a session is defined by the rule stated in its prompt: the last commit that builds and produces a feasible solution in a 600-second run with seed 1, on the focus instance for a specialist session and on all 30 public instances for a generalist session. The candidates are the last commits. The seed-1 runs on the public instances are the first block of the experiment and decide the rule (`harness/check_selection.py`). A candidate that fails is replaced by the commit before it, which is tested the same way. If no commit of a session qualifies, the session has no solver and counts as infeasible on every instance. The number of sessions without a solver and the versions passed over are reported.
 
-The final solvers are then checked for solutions or instance-specific data. `check_code.py` flags instance names, file paths, long numeric tables, long string literals, non-standard includes, and process or network calls. A person reviews every final solver against a fixed checklist and records a PASS or FAIL verdict. A solver with a FAIL verdict is excluded and counts as infeasible everywhere. The hidden instances are not run until the selection and every review are complete.
+The final solvers are then checked for solutions or instance-specific data. `check_code.py` flags instance names, file paths, long numeric tables, long string literals, non-standard includes, and process or network calls. Every final solver is reviewed against a fixed checklist, with a PASS or FAIL verdict; the reviews were made by Claude Code (`results/main/code_review/`). A solver with a FAIL verdict is excluded and counts as infeasible everywhere. The hidden instances are not run until the selection and every review are complete.
 
 ## Solver runs
 

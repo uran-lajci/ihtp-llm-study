@@ -1,0 +1,108 @@
+% Problem description of the disguised-problem sessions. Built by harness/make_disguise.py into
+% workspace_disguised/problem/description.pdf. It states the rules of the study's problem with every name changed.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{enumitem}
+\setlist{itemsep=2pt,topsep=4pt}
+\newcommand{\key}[1]{\texttt{#1}}
+\begin{document}
+
+\begin{center}
+{\Large\bfseries The depot scheduling problem}\\[4pt]
+Problem description and file formats
+\end{center}
+
+\section{The problem}
+
+A depot overhauls machines. Each machine that is brought in is a \emph{job}. A job stays in one \emph{bay} of the depot for a given number of consecutive days. On the first day of its stay, the machine is inspected on a test \emph{rig} by the \emph{inspector} to whom the job belongs. During the whole stay, the machines in a bay are looked after by \emph{workers}, who work in shifts.
+
+The plan covers a horizon of $D$ days, numbered from $0$ to $D-1$. Every day has the same shift types in a fixed order, for example morning, evening and night. A plan decides three things:
+\begin{itemize}
+\item for each job, whether it is scheduled in this horizon, and if so its \emph{start day};
+\item for each scheduled job, the bay in which it stays for all its days, and the rig on which its inspection takes place on the start day;
+\item for each bay and each shift, the worker who looks after the bay. A worker may look after several bays in one shift.
+\end{itemize}
+The stay of a job that reaches beyond day $D-1$ is cut at the end of the horizon.
+
+\section{Data}
+
+\begin{description}[leftmargin=1.2cm,style=nextline]
+\item[Bays] Each bay has a capacity, the number of machines it can hold at the same time.
+\item[Jobs] Each job is \emph{mandatory} or optional. It has a \emph{kind} (A or B), a \emph{grade} (one value of an ordered list of grades), a number of days in the bay, a release day, and, if it is mandatory, a due day. It has an inspection duration in minutes and an inspector. It may list bays that are incompatible with it. For every shift of its stay, counted from its start day, it has an \emph{effort required} and a \emph{level required}.
+\item[Holdovers] Machines that are already in a bay on day $0$. A holdover has a kind, a grade, a fixed bay, the number of days it still stays from day $0$, and an effort required and a level required for every shift of these days. Holdovers are not scheduled, but they take part in all rules on the bays and the workers.
+\item[Inspectors] Each inspector has, for every day, a maximum inspection time in minutes.
+\item[Rigs] Each rig has, for every day, an availability in minutes.
+\item[Workers] Each worker has a level and a list of working shifts. For each working shift, the worker has a maximum load.
+\end{description}
+
+\section{Hard constraints}
+
+A plan is feasible when none of the following rules is violated. The validator counts the violations of each rule under the name given in brackets.
+\begin{enumerate}[label=H\arabic*.]
+\item Machines of kind A and machines of kind B are never in the same bay on the same day (\key{BayKindMix}).
+\item A job is never placed in a bay that is incompatible with it (\key{JobBayCompatibility}).
+\item On each day, the total inspection duration of the jobs of an inspector that start on that day does not exceed the maximum inspection time of the inspector on that day (\key{InspectorOvertime}).
+\item On each day, the total inspection duration of the jobs inspected on a rig does not exceed the availability of the rig on that day (\key{RigOvertime}).
+\item Every mandatory job is scheduled (\key{MandatoryUnscheduledJobs}).
+\item A job does not start before its release day, and a mandatory job does not start after its due day (\key{StartDay}).
+\item On each day, the number of machines in a bay, holdovers included, does not exceed its capacity (\key{BayCapacity}).
+\item A worker is assigned to a bay only in a shift in which the worker works (\key{WorkerPresence}).
+\item A bay that holds at least one machine on a day has a worker in every shift of that day (\key{UncoveredBay}).
+\end{enumerate}
+
+\section{Cost}
+
+The cost of a feasible plan is the weighted sum of eight terms. The weights are part of each instance. The name of the weight is given first and the name used by the validator in brackets.
+\begin{enumerate}[label=S\arabic*.]
+\item \key{bay\_mixed\_grade} (\key{BayGradeMix}): for each bay and each day, the difference between the highest and the lowest grade of the machines in the bay, where the grades are numbered in the order of the list of grades.
+\item \key{bay\_worker\_level} (\key{BayLevel}): for each machine and each shift of its stay, the amount by which its level required exceeds the level of the worker who looks after its bay in that shift.
+\item \key{worker\_continuity} (\key{WorkerContinuity}): for each machine, the number of different workers who look after its bay during its stay.
+\item \key{worker\_excess\_effort} (\key{ExcessiveWorkerEffort}): for each worker and each working shift, the amount by which the total effort required by the machines in the bays of the worker in that shift exceeds the maximum load of the worker.
+\item \key{open\_rig} (\key{OpenRig}): the number of pairs of a rig and a day with at least one inspection.
+\item \key{inspector\_transfer} (\key{InspectorTransfer}): for each inspector and each day, the number of different rigs on which the inspector works, minus one.
+\item \key{job\_delay} (\key{JobDelay}): for each scheduled job, the number of days between its release day and its start day.
+\item \key{unscheduled\_optional} (\key{OptionalUnscheduledJobs}): the number of optional jobs that are not scheduled.
+\end{enumerate}
+The aim is a feasible plan of the lowest cost.
+
+\section{Instance files}
+
+An instance is a JSON file with the following entries.
+\begin{itemize}
+\item \key{days}: the number of days $D$. \key{levels}: the number of levels. \key{shift\_types}: the names of the shifts of a day, in order. \key{grades}: the names of the grades, in order.
+\item \key{weights}: the eight weights of the cost.
+\item \key{holdovers}: for each holdover its \key{id}, \key{kind}, \key{grade}, \key{days\_in\_bay}, \key{bay\_id}, and the lists \key{effort\_required} and \key{level\_required} with one value for each shift of its remaining days.
+\item \key{jobs}: for each job its \key{id}, \key{mandatory}, \key{kind}, \key{grade}, \key{days\_in\_bay}, \key{release\_day}, \key{due\_day} (mandatory jobs only), \key{inspection\_duration}, \key{inspector\_id}, \key{incompatible\_bay\_ids}, and the lists \key{effort\_required} and \key{level\_required} with one value for each shift of its stay, counted from the start day.
+\item \key{inspectors}: for each inspector its \key{id} and the list \key{max\_inspection\_time} with one value per day.
+\item \key{rigs}: for each rig its \key{id} and the list \key{availability} with one value per day.
+\item \key{bays}: for each bay its \key{id} and its \key{capacity}.
+\item \key{workers}: for each worker its \key{id}, its \key{level} and the list \key{working\_shifts}, in which each entry has a \key{day}, a \key{shift} and a \key{max\_load}.
+\end{itemize}
+
+\section{Solution files}
+
+A solution is a JSON file with two lists.
+\begin{verbatim}
+{
+  "jobs": [
+    {"id": "j00", "start_day": 3, "bay": "b1", "rig": "g0"},
+    {"id": "j01", "start_day": "none"}
+  ],
+  "workers": [
+    {"id": "w00", "assignments": [
+      {"day": 0, "shift": "morning", "bays": ["b0", "b2"]},
+      {"day": 0, "shift": "night", "bays": ["b1"]}
+    ]}
+  ]
+}
+\end{verbatim}
+A job that is not scheduled has the start day \key{"none"}, or is left out. Each entry of \key{assignments} gives the bays that a worker looks after in one shift.
+
+\section{The validator}
+
+The file \key{validator/validator.cc} checks a solution. It prints the number of violations of each hard constraint, the value of each term of the cost, and the total cost.
+\begin{verbatim}
+g++ -O2 -std=c++20 -Iinclude validator/validator.cc -o validator_bin
+./validator_bin <instance.json> <solution.json> [verbose]
+\end{verbatim}
+\end{document}

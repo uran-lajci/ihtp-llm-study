@@ -24,12 +24,17 @@ API_ALLOWED_HOSTS="api.anthropic.com:443"   # the only egress the session has, v
 GENERAL_SECONDS=14400             # wall-clock budget per session (4 h)
 GENERAL_BUDGET_USD=40             # --max-budget-usd per session; run_queue.sh starts a session only if all of it is available
 
-# Analysis sessions (A1, A2, L): same agent and sandbox as the development sessions
+# Analysis sessions (A1, AG, A2): same agent and sandbox as the development sessions
 ANALYSIS_SECONDS=1800             # wall-clock budget per analysis session
 ANALYSIS_BUDGET_USD=5             # --max-budget-usd per analysis session
-PAPERS_DIR="$HOME/Documents/ihtp-llm/papers"   # the literature PDFs (not in the repository); keys in literature/papers_index.csv
 
-# Solver runs (final-solver selection, evaluation, calibration)
+# Probe sessions (harness/run_probe.sh), added on 28 November 2026: same agent and sandbox as the development sessions
+PROBE_SECONDS=1200                # a disguise session is stopped after 20 minutes; its prompt states one hour (SESSION_SECONDS)
+PROBE_BUDGET_USD=4                # --max-budget-usd per disguise session
+RECALL_SECONDS=600                # wall-clock budget of a recall session (one answer, no tools)
+RECALL_BUDGET_USD=2               # --max-budget-usd per recall session
+
+# Solver runs (final-solver selection, evaluation)
 TIME_LIMIT=600                    # seconds, passed to the solver
 GRACE_SECONDS=5                   # hard kill at TIME_LIMIT + GRACE_SECONDS; runs past TIME_LIMIT are flagged
 RUN_MEMORY=8G                     # memory cap per solver run
@@ -47,9 +52,6 @@ ORDER_SEED=20261110               # shuffles the run order within each seed
 # the run (48 s = 2% of 4 cores x 600 s). Disturbed runs are kept and redone (run_main.sh --redo-disturbed).
 DISTURBED_CPU_SECONDS=48
 
-# Calibration solver (SDU-IMADA, open source, 2nd in IHTC-2024)
-SDU_REPO=https://github.com/Arthod/ihtc2024-imada-submission
-SDU_COMMIT=7a3ed16d20dc1d07fa52dd70e3dd0d20dc662bba
 
 # Prices for estimating the cost of sessions that end without a result event (USD per million tokens).
 # Claude Opus 5.5 first-party API rates; cache writes at 1.25x (5 min) and 2x (1 h) of input.

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Evidence for the manual code review of a solver version (results/note/code_review/).
+"""Evidence for the code review of a solver version (results/main/code_review/).
 
 Lists what the reviewer must look at for the four checklist items:
   1. embedded solutions: integer tables with 10 or more entries, string literals that look like

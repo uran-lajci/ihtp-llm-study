@@ -1,9 +1,6 @@
 work/
 __pycache__/
 .env
-# Paper analysis sessions: the logs contain the papers' text; only the codings are committed
-analysis/lpaper/*/transcript.jsonl
-analysis/lpaper/*/claude_logs/
 # Packed server results copied to the laptop (unpacked into results/main/<SERVER>/)
 ihtp-main-*.tar.gz
 
@@ -13,3 +10,8 @@ HealthPlanify
 ihtc2024_generator
 ihtc2024.github.io
 manuscript
+
+# Working files of the authors, kept out of the repository
+CLAUDE.md
+PAPER_STRUCTURE.md
+analysis/lpaper/

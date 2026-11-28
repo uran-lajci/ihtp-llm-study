@@ -1,6 +1,6 @@
 # How the solvers were created and improved
 
-This document describes how the 40 IHTP solvers in this repository came about: the setting the agent worked in, what it did during a session, what counts as a version and as the final solver, and how the solvers are measured. Sections 1 and 2 are about the 30 specialist sessions, section 4 about the 10 generalist sessions. The experiment built on them is in [EXPERIMENTS.md](EXPERIMENTS.md); the full set-up (sandbox, data sources, deviations) is in [README.md](README.md).
+This document describes how the 40 IHTP solvers in this repository came about: the setting the agent worked in, what it did during a session, what counts as a version and as the final solver, and how the solvers are measured. Sections 1 and 2 are about the 30 specialist sessions, section 4 about the 10 generalist sessions. The experiment built on them is in [EXPERIMENTS.md](EXPERIMENTS.md); the full set-up (sandbox, data sources, deviations) is in [STUDY.md](STUDY.md).
 
 The solvers are not the contribution of this study. They were written entirely by the agent. The study is about what the agent wrote: which methods it chose without being told, whether a solver built on one instance is specialised to it, and whether a second stage can merge 30 specialised solvers into a better general one.
 
@@ -146,7 +146,7 @@ The build, run and commit requirements are those of the specialist prompt, with 
 | Lines of the final source file | 626 | 739 | 914 | |
 | API cost (USD) | 5.20 | 7.84 | 14.20 | 88.37 |
 
-Every session ended on the agent's own decision before the four-hour limit. Of the 1,442 tool calls, 1,421 were Bash commands and 21 were file reads. Each final generalist is a single C++ source file. The ten sessions used 143.1 M input tokens read from the prompt cache, 9.0 M written to it and 0.73 M output tokens in 1,422 API calls. Two interrupted attempts of g06 are listed in [README.md](README.md#deviations-during-the-development-sessions).
+Every session ended on the agent's own decision before the four-hour limit. Of the 1,442 tool calls, 1,421 were Bash commands and 21 were file reads. Each final generalist is a single C++ source file. The ten sessions used 143.1 M input tokens read from the prompt cache, 9.0 M written to it and 0.73 M output tokens in 1,422 API calls. Two interrupted attempts of g06 are listed in [STUDY.md](STUDY.md#deviations-during-the-development-sessions).
 
 The ten sessions share one prompt and one input, so they are also the study's repeated runs of the same task: their spread shows how much the outcome of a session varies.
 
@@ -167,7 +167,7 @@ The agent's own test results inside a session are short runs on the laptop and s
 
 ## 6. Deviations and limitations
 
-- **Deviations.** Interrupted or rerun sessions (i28 twice, i26, i06, g06 twice) and the changes made after the first session are listed in [README.md](README.md#deviations-during-the-development-sessions). The evaluation servers use the g++ of their system instead of the g++ 13.3.0 of the sessions; the version is recorded with every build.
+- **Deviations.** Interrupted or rerun sessions (i28 twice, i26, i06, g06 twice) and the changes made after the first session are listed in [STUDY.md](STUDY.md#deviations-during-the-development-sessions). The evaluation servers use the g++ of their system instead of the g++ 13.3.0 of the sessions; the version is recorded with every build.
 - **Training data.** The agent had no internet, but Opus 5.5's training data (cutoff June 2026) probably includes the IHTC-2024 papers and open-source finalist code. The study describes what the agent produces in this setting and does not claim that it invented its methods.
 - **One model, one prompt per kind of session.** All sessions use one model and effort level. The 30 specialist sessions each ran once. The 10 generalist sessions are repeated runs of one task and give an estimate of how much outcomes vary between sessions.
 - **No control for the second stage.** A generalist had four hours instead of one, the 30 specialists and their scores as input, and a different goal. There are no sessions that separate these three differences.
