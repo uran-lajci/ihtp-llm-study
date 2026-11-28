@@ -1,6 +1,0 @@
-construct: cost 101265 hard 32 t=0.4
-thread 3: iters 341640192 final 277273 best 9223372036854775807
-thread 1: iters 354096128 final 276749 best 9223372036854775807
-thread 2: iters 344299520 final 275276 best 9223372036854775807
-thread 0: iters 322345984 final 276650 best 9223372036854775807
-no feasible solution found

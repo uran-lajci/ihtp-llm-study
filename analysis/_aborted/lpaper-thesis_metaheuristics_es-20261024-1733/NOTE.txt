@@ -1,6 +1,0 @@
-Second attempt (rerun of the 17:29 session), started 24 Oct 2026 17:33 CEST. Failed the same way:
-"API Error: Connection dropped (ECONNRESET)", no tool call, $0. Cause found afterwards: the egress
-proxy could not bind its Unix socket, because the socket path for this paper key was 108 characters,
-above the Linux limit of 107. The proxy never started (egress.log is empty), so the agent had no way
-to reach the API. Fixed in harness/run_analysis.sh (socket in a short temporary directory). Not part
-of the results.

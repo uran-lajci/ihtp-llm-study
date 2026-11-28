@@ -1,9 +1,0 @@
-final hard 0 soft 77049
-final hard 0 soft 76741
-final hard 0 soft 76356
-final hard 0 soft 76502
-thread 0 cost 76738 iters 621167360
-thread 1 cost 77045 iters 619976704
-thread 2 cost 76354 iters 616602368
-thread 3 cost 76495 iters 584722944
-best 76354

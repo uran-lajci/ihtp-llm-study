@@ -1,9 +1,0 @@
-prepolish 1963
-prepolish 1937
-prepolish 1907
-prepolish 1905
-worker 0 cost 1905 iters 550065152
-worker 1 cost 1907 iters 545047552
-worker 2 cost 1963 iters 545168384
-worker 3 cost 1937 iters 544786432
-best 1905

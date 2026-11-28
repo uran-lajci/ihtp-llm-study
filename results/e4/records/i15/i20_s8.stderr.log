@@ -1,5 +1,0 @@
-thread 0: iters 816095744 best 9223372036854775807 cur soft 30949 hard 60
-thread 2: iters 806341888 best 9223372036854775807 cur soft 32579 hard 120
-thread 1: iters 788937984 best 9223372036854775807 cur soft 31654 hard 60
-thread 3: iters 751408128 best 9223372036854775807 cur soft 30722 hard 120
-no feasible solution found

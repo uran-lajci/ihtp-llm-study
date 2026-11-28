@@ -1,5 +1,0 @@
-thread 0 iters 506819328 best 30563 feas 1 cur soft 30563 hard 0
-thread 1 iters 535853312 best 9223372036854775807 feas 0 cur soft 30658 hard 60
-thread 2 iters 480610816 best 31230 feas 1 cur soft 31230 hard 0
-thread 3 iters 544679680 best 32091 feas 1 cur soft 32091 hard 0
-best 30563 recheck soft 30563 hard 0

@@ -1,9 +1,0 @@
-phase1 surrogate 1450 real 3834
-phase1 surrogate 1431 real 3693
-after nurse-only 2001
-after nurse-only 1992
-thread 0 best 1931 iters 354837248 final 1951 check 1951
-thread 1 best 1946 iters 170218496 final 1948 check 1948
-thread 2 best 1951 iters 477449472 final 1988 check 1988
-thread 3 best 1955 iters 173432064 final 1974 check 1974
-best 1931

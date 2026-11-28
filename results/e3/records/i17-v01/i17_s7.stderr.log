@@ -1,7 +1,0 @@
-init hard=0 soft=57995 t=0.3
-iters=833928192 best=42080
-thread 0 cost 42080
-thread 1 cost 42565
-thread 2 cost 42045
-thread 3 cost 42565
-final cost 42045 time 594.0
