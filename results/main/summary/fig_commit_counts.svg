@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="372" height="120" viewBox="0 0 372 120" font-family="DejaVu Sans, Arial, Helvetica, sans-serif">
+<rect width="372" height="120" fill="#ffffff"/>
+<line x1="27.0" y1="87.0" x2="366.0" y2="87.0" stroke="#c2c2c2" stroke-width="1"/>
+<text x="23.0" y="89.8" font-size="8" text-anchor="end" fill="#666666" >0</text>
+<line x1="27.0" y1="49.5" x2="366.0" y2="49.5" stroke="#e7e7e7" stroke-width="1"/>
+<text x="23.0" y="52.3" font-size="8" text-anchor="end" fill="#666666" >5</text>
+<line x1="27.0" y1="12.0" x2="366.0" y2="12.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="23.0" y="14.8" font-size="8" text-anchor="end" fill="#666666" >10</text>
+<rect x="31.6" y="27.0" width="8.1" height="60.0" fill="#257de0"/>
+<text x="35.6" y="24.0" font-size="7" text-anchor="middle" fill="#191919" >8</text>
+<text x="35.6" y="98.0" font-size="8" text-anchor="middle" fill="#666666" >i01</text>
+<rect x="42.8" y="34.5" width="8.1" height="52.5" fill="#257de0"/>
+<text x="46.8" y="31.5" font-size="7" text-anchor="middle" fill="#191919" >7</text>
+<rect x="54.0" y="27.0" width="8.1" height="60.0" fill="#257de0"/>
+<text x="58.0" y="24.0" font-size="7" text-anchor="middle" fill="#191919" >8</text>
+<rect x="65.2" y="42.0" width="8.1" height="45.0" fill="#257de0"/>
+<text x="69.2" y="39.0" font-size="7" text-anchor="middle" fill="#191919" >6</text>
+<rect x="76.4" y="49.5" width="8.1" height="37.5" fill="#257de0"/>
+<text x="80.4" y="46.5" font-size="7" text-anchor="middle" fill="#191919" >5</text>
+<text x="80.4" y="98.0" font-size="8" text-anchor="middle" fill="#666666" >i05</text>
+<rect x="87.6" y="27.0" width="8.1" height="60.0" fill="#257de0"/>
+<text x="91.6" y="24.0" font-size="7" text-anchor="middle" fill="#191919" >8</text>
+<rect x="98.8" y="42.0" width="8.1" height="45.0" fill="#257de0"/>
+<text x="102.8" y="39.0" font-size="7" text-anchor="middle" fill="#191919" >6</text>
+<rect x="110.0" y="42.0" width="8.1" height="45.0" fill="#257de0"/>
+<text x="114.0" y="39.0" font-size="7" text-anchor="middle" fill="#191919" >6</text>
+<rect x="121.2" y="34.5" width="8.1" height="52.5" fill="#257de0"/>
+<text x="125.2" y="31.5" font-size="7" text-anchor="middle" fill="#191919" >7</text>
+<rect x="132.4" y="49.5" width="8.1" height="37.5" fill="#257de0"/>
+<text x="136.4" y="46.5" font-size="7" text-anchor="middle" fill="#191919" >5</text>
+<text x="136.4" y="98.0" font-size="8" text-anchor="middle" fill="#666666" >i10</text>
+<rect x="143.6" y="19.5" width="8.1" height="67.5" fill="#257de0"/>
+<text x="147.6" y="16.5" font-size="7" text-anchor="middle" fill="#191919" >9</text>
+<rect x="154.8" y="34.5" width="8.1" height="52.5" fill="#257de0"/>
+<text x="158.8" y="31.5" font-size="7" text-anchor="middle" fill="#191919" >7</text>
+<rect x="166.0" y="42.0" width="8.1" height="45.0" fill="#257de0"/>
+<text x="170.0" y="39.0" font-size="7" text-anchor="middle" fill="#191919" >6</text>
+<rect x="177.2" y="34.5" width="8.1" height="52.5" fill="#257de0"/>
+<text x="181.2" y="31.5" font-size="7" text-anchor="middle" fill="#191919" >7</text>
+<rect x="188.4" y="49.5" width="8.1" height="37.5" fill="#257de0"/>
+<text x="192.4" y="46.5" font-size="7" text-anchor="middle" fill="#191919" >5</text>
+<text x="192.4" y="98.0" font-size="8" text-anchor="middle" fill="#666666" >i15</text>
+<rect x="199.6" y="27.0" width="8.1" height="60.0" fill="#257de0"/>
+<text x="203.6" y="24.0" font-size="7" text-anchor="middle" fill="#191919" >8</text>
+<rect x="210.8" y="27.0" width="8.1" height="60.0" fill="#257de0"/>
+<text x="214.8" y="24.0" font-size="7" text-anchor="middle" fill="#191919" >8</text>
+<rect x="222.0" y="19.5" width="8.1" height="67.5" fill="#257de0"/>
+<text x="226.0" y="16.5" font-size="7" text-anchor="middle" fill="#191919" >9</text>
+<rect x="233.2" y="12.0" width="8.1" height="75.0" fill="#257de0"/>
+<text x="237.2" y="9.0" font-size="7" text-anchor="middle" fill="#191919" >10</text>
+<rect x="244.4" y="49.5" width="8.1" height="37.5" fill="#257de0"/>
+<text x="248.4" y="46.5" font-size="7" text-anchor="middle" fill="#191919" >5</text>
+<text x="248.4" y="98.0" font-size="8" text-anchor="middle" fill="#666666" >i20</text>
+<rect x="255.6" y="42.0" width="8.1" height="45.0" fill="#257de0"/>
+<text x="259.6" y="39.0" font-size="7" text-anchor="middle" fill="#191919" >6</text>
+<rect x="266.8" y="49.5" width="8.1" height="37.5" fill="#257de0"/>
+<text x="270.8" y="46.5" font-size="7" text-anchor="middle" fill="#191919" >5</text>
+<rect x="278.0" y="49.5" width="8.1" height="37.5" fill="#257de0"/>
+<text x="282.0" y="46.5" font-size="7" text-anchor="middle" fill="#191919" >5</text>
+<rect x="289.2" y="19.5" width="8.1" height="67.5" fill="#257de0"/>
+<text x="293.2" y="16.5" font-size="7" text-anchor="middle" fill="#191919" >9</text>
+<rect x="300.4" y="34.5" width="8.1" height="52.5" fill="#257de0"/>
+<text x="304.4" y="31.5" font-size="7" text-anchor="middle" fill="#191919" >7</text>
+<text x="304.4" y="98.0" font-size="8" text-anchor="middle" fill="#666666" >i25</text>
+<rect x="311.6" y="49.5" width="8.1" height="37.5" fill="#257de0"/>
+<text x="315.6" y="46.5" font-size="7" text-anchor="middle" fill="#191919" >5</text>
+<rect x="322.8" y="34.5" width="8.1" height="52.5" fill="#257de0"/>
+<text x="326.8" y="31.5" font-size="7" text-anchor="middle" fill="#191919" >7</text>
+<rect x="334.0" y="12.0" width="8.1" height="75.0" fill="#257de0"/>
+<text x="338.0" y="9.0" font-size="7" text-anchor="middle" fill="#191919" >10</text>
+<rect x="345.2" y="12.0" width="8.1" height="75.0" fill="#257de0"/>
+<text x="349.2" y="9.0" font-size="7" text-anchor="middle" fill="#191919" >10</text>
+<rect x="356.4" y="27.0" width="8.1" height="60.0" fill="#257de0"/>
+<text x="360.4" y="24.0" font-size="7" text-anchor="middle" fill="#191919" >8</text>
+<text x="360.4" y="98.0" font-size="8" text-anchor="middle" fill="#666666" >i30</text>
+<text x="198.0" y="113.0" font-size="9" text-anchor="middle" fill="#191919" >Specialist session</text>
+<text x="0.0" y="0.0" font-size="9" text-anchor="middle" fill="#191919" transform="translate(8,49.5) rotate(-90)">Commits</text>
+</svg>

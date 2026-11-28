@@ -54,7 +54,7 @@ The paper is a computational study by Uran Lajçi and Kadri Sylejmani. It is wri
 - Figures are simple: one message each, no clutter.
 - Authors: Uran Lajçi (with ç; Faculty of Electrical and Computer Engineering, University of Prishtina, and Care Software) and Kadri Sylejmani (Faculty of Electrical and Computer Engineering, University of Prishtina, and Center for Artificial Intelligence, University of Prishtina).
 - The codings of the solvers and the review of the 40 sources were made by Claude Code and not checked by a person. The paper says that Claude Code made them. It does not mention the check by a person that was planned and not made, nor that no person checked them; that fact is recorded in EXPERIMENTS.md only. Do not propose a human check again.
-- Acknowledgements: the Center for Artificial Intelligence for the credits to run the language models, the University of Prishtina for the servers. No DOI for the repository.
+- No Acknowledgements section. The funding statement names the Center for Artificial Intelligence for the credits to run the language models and thanks the Faculty of Electrical and Computer Engineering of the University of Prishtina for the servers. No DOI for the repository.
 - No publication fee: the subscription route of the journal.
 - Best known scores "by others" are the snapshot `baselines/upper_bounds_20261029.csv`. The organisers' live table contains solutions from this study since 2 November 2026. The paper is written as if those 17 solutions had not been sent: it cites the table with its date, does not mention the submission, and reports new best solutions from the main experiment only.
 

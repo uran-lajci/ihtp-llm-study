@@ -80,7 +80,7 @@ The paper has four research questions. They group the six questions of EXPERIMEN
 | 5.5 | Unseen instances and the state of the art (RQ4) | Public against hidden mean rank; feasibility; each solver as a sixth entrant among the finalists; gap to the best known scores; runs that improve on the best known scores as a secondary result | `results/main/summary/`, `baselines/` |
 | 6 | Limitations | See below | |
 | 7 | Conclusion and Future Work | What the study shows about the agent, what it does not show, what a practitioner can take from it, and what should be studied next | |
-| | Acknowledgements, Declarations | Texts below | |
+| | Declarations | Texts below | |
 | | Appendices | A the full prompt of the generalist sessions (added 27 November 2026); B all 40 solvers; C the heat map; D the runs that improve on the best known scores | `sessions/g01/prompt.md`, `manuscript/make_tables.py` |
 
 The evaluation runs themselves (dates, feasible runs, disturbed runs) are reported in one paragraph at the start of Section 5.
@@ -94,11 +94,13 @@ Figures are simple: one message each, few colours, no legend that needs study. E
 | Figure 1 | A toy instance of the IHTP and one solution: six patients, two rooms, one operating theatre, five days, with the nurse of each room in each shift. The solution is checked with the official validator (no violation, cost 525). Files: `manuscript/figures/fig_toy.tex` and `fig_toy_patients.tex`, written by `make_toy.py` | 1 |
 | (removed) | The overview figure of the method was taken out on 27 November 2026 by decision of the authors; the first paragraph of Section 3 gives the overview in words. The file `manuscript/figures/fig_method.tex` is kept but not used. The figures after it were renumbered | 3 |
 | Figure 2 | The specialist prompt in a box. To write with the text | 3.2 |
-| Figure 3 | When the 30 specialist sessions committed: one line per session, one dot per commit, on an axis from 0 to 60 minutes (`fig_commit_times`) | 5.1 |
-| Figure 4 | Rank of each specialist on its own focus instance, with the chance level of 15.5 and the observed mean of 10.2 (`fig_own_rank`) | 5.3 |
-| Figure 5 | Mean rank of each of the 40 solvers on the public against the hidden instances (`fig_public_hidden`) | 5.5 |
-| Figure 6 | The headline: mean gap to the best known score on the hidden instances, one mark per solver, with the five finalists from their published runs (`fig_hidden_gap`) | 5.5 |
-| Figure 7 | Place of each solver among six when it joins the five finalists alone (`fig_places`). Used in the text in place of Table 6; the competition ranks are given in the sentences around it | 5.5 |
+| (removed) | The figure with one line per specialist session and one dot per commit (`fig_commit_times`) was taken out on 28 November 2026 by decision of the authors, in favour of the two figures below. The script still draws it | 5.1 |
+| Figure 3 | Mean time of the first to the tenth commit over the specialist sessions, with the earliest and latest time and the number of sessions that have such a commit (`fig_commit_mean`). Added 28 November 2026 | 5.1 |
+| Figure 4 | Number of commits of each of the 30 specialist sessions, as bars (`fig_commit_counts`). Added 28 November 2026 | 5.1 |
+| Figure 5 | Rank of each specialist on its own focus instance, as one bar per specialist with the value above it, the chance level of 15.5 as a dashed line and the observed mean of 10.2 as a solid line (`fig_own_rank_bars`). On 28 November 2026 this replaced the dot plot of the same data (`fig_own_rank`), which the script still draws | 5.3 |
+| Figure 6 | Mean rank of each of the 40 solvers on the public against the hidden instances (`fig_public_hidden`) | 5.5 |
+| Figure 7 | The headline: mean gap to the best known score on the hidden instances, one mark per solver, with the five finalists from their published runs (`fig_hidden_gap`) | 5.5 |
+| Figure 8 | Place of each solver among six when it joins the five finalists alone (`fig_places`). Used in the text in place of Table 6; the competition ranks are given in the sentences around it | 5.5 |
 | Figure A1 | The full prompt of a generalist session, in a box | Appendix A |
 | Figure C2 | Heat map, 30 specialists × 30 public instances (`fig_specialists_heatmap`), set on a landscape page | Appendix C |
 | Table 1 | The two kinds of session: number, time limit, input, goal, final-solver rule, dates | 3 |
@@ -107,10 +109,10 @@ Figures are simple: one message each, few colours, no legend that needs study. E
 | Table 4 | Design of the 30 specialists: what all share, what varies, how many | 5.2 |
 | Algorithm 1 | The design shared by the ten generalists, as pseudo-code: the i22 specialist (annealing in four threads that share the best solution) and the final descent that all ten sessions added. Written from the source files on 27 November 2026; the text below it gives what differs between the generalists | 5.2 |
 | Table 5 | Generalists and specialists on the two instance sets | 5.4 |
-| Table 6 | Hidden instances: competition rank and place among the six. Not in the text; replaced by Figure 7 | |
+| Table 6 | Hidden instances: competition rank and place among the six. Not in the text; replaced by Figure 8 | |
 | Table 7 | Runs that improve on the best known scores, per instance | Appendix D |
 
-The numbers in the text follow the figures and tables as compiled, so the numbering in the PDF differs slightly from this list (the commit-time figure is Fig. 3, the place figure Fig. 6, the gap figure Fig. 7). The appendix tables are written by `manuscript/make_tables.py` from the result files. The result figures are written by `harness/plot_main.py` to `results/main/summary/` as SVG, PNG and PDF. Except for the heat map they are drawn at their printed size (text width 372 points, text of 8 to 9 points). Generalists are blue circles and specialists orange diamonds in every figure; the finalists are grey squares. `manuscript/figures/preview.tex` shows all figures at the text width of the paper with draft captions, and `figcolors.tex` holds the colours for the preamble. The finalists' gaps in Figure 6 of this list (Fig. 7 in the PDF) are a descriptive addition to the planned analysis (EXPERIMENTS.md, "Deviations").
+The numbers in the text follow the figures and tables as compiled, so the numbering in the PDF differs slightly from this list (the place figure is Fig. 7 and the gap figure Fig. 8). The appendix tables are written by `manuscript/make_tables.py` from the result files. The result figures are written by `harness/plot_main.py` to `results/main/summary/` as SVG, PNG and PDF. Except for the heat map they are drawn at their printed size (text width 372 points, text of 8 to 9 points). Generalists are blue circles and specialists orange diamonds in every figure; the finalists are grey squares. `manuscript/figures/preview.tex` shows all figures at the text width of the paper with draft captions, and `figcolors.tex` holds the colours for the preamble. The finalists' gaps in Figure 7 of this list (Fig. 8 in the PDF) are a descriptive addition to the planned analysis (EXPERIMENTS.md, "Deviations").
 
 ## What the paper still does not contain
 
@@ -130,19 +132,19 @@ The numbers in the text follow the figures and tables as compiled, so the number
 - **Shared servers.** Other load was measured, runs above a fixed limit were redone, and two runs side by side slowed each other by at most 3.8%.
 - **One method.** The agent wrote simulated annealing in every session. The study says nothing about problems on which that is a poor choice.
 
-## Acknowledgements and declarations
+## Declarations
 
-**Acknowledgements.** We thank the Center for Artificial Intelligence of the University of Prishtina for the credits with which the language models were run, and the University of Prishtina for the servers on which the experiments were run.
+There is no Acknowledgements section: by decision of the authors on 28 November 2026 the thanks are part of the funding statement. Each declaration has its own run-in heading (`\bmhead`).
 
-**Funding.** The credits for the language models were provided by the Center for Artificial Intelligence of the University of Prishtina. The servers for the experiments were provided by the University of Prishtina.
+**Funding.** We thank the Center for Artificial Intelligence of the University of Prishtina, which provided the credits for running the language models, and the Faculty of Electrical and Computer Engineering of the same university, which provided the servers on which the experiments were run.
 
 **Competing interests.** The authors have no competing interests to declare.
 
 **Data and code availability.** The repository of the study holds the prompts, the full logs of the 40 development sessions, every committed version of every solver, the harness, the record and the solution file of each of the 24,000 runs, the analysis scripts and their output: https://github.com/uran-lajci/ihtp-llm-study. The competition files are available from the organisers. No archived copy with a DOI is made.
 
-**Use of AI tools.** Wording for now; Uran checks it against the journal's policy at the end.
+**Use of AI tools.** Wording of 28 November 2026, shortened by the authors; Uran checks it against the journal's policy at the end. It no longer says that the solvers were written by Claude Code (that is the study itself), that Claude Fable 5.2 was also used for the harness, the analysis scripts and the figures, or that no AI tool is an author.
 
-> The 40 solvers studied in this paper were written by Claude Code with the model Claude Opus 5.5; they are the subject of the study. The codings of the solvers (Section 3.4) and the review of their source code (Section 4.3) were also made by Claude Code. Claude Code with the model Claude Fable 5.2 was used to write the evaluation harness and the analysis scripts, and to draft and edit the text and the figures of this article. The authors directed this work, reviewed the article and take full responsibility for its content. No AI tool is listed as an author.
+> The codings of the solvers (Section 3.4) and the review of their source code (Section 4.3) were made by Claude Code. Claude Code with the model Claude Fable 5.2 was used to draft and edit the text of this article. The authors directed this work, reviewed the article and take full responsibility for its content.
 
 ## Decisions
 
@@ -152,7 +154,7 @@ Settled on 26 November 2026:
 - The paper has a Related Work section and explains the problem with a toy instance. This reverses the outline of 10 November 2026.
 - The codings of the 30 specialists are not checked by a person. The paper says that they were made by Claude Code. Decided on 27 November 2026: the paper does not mention the check by a person that was planned and not made, nor that no person checked the codings or the code review. That fact stays recorded as a deviation in EXPERIMENTS.md.
 - No DOI for the repository.
-- The acknowledgements and the funding text above.
+- The funding text above.
 - The paper is written as if the 17 solutions of October 2026 had not been sent to the organisers. It does not mention the submission or the acceptance. The best known scores are the organisers' table of 29 October 2026, cited with that date. New best solutions are reported from the main experiment only, as one result among the others. All 17 instances are among the 22 public instances on which a run of the main experiment is below that table; on 15 of them the main experiment's best run is also below the accepted solution, and on i17 and i19 it is slightly above it (39,830 against 39,730 and 42,993 against 42,883).
 - The 10 generalists are coded with the codebook of the specialists, in ten analysis sessions that the experimenter starts. They were run on 27 November 2026, and Section 5.2 is written from them (`results/analysis/generalist_*.csv`). Each generalist was coded once, and the paper says so.
 - Neither author has a competing interest.

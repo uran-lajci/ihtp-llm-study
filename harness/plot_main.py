@@ -220,19 +220,86 @@ def commit_times():
             out.append(text(left - 6, y + 2.8, s, 8, "end"))
         out.append(line(px(0), y, px(length[s]), y, AXIS))
         out.append(line(px(length[s]), y - 2.5, px(length[s]), y + 2.5, INK2))
-        for m in commits[s]:
-            out.append(f'<circle cx="{px(m):.1f}" cy="{y:.1f}" r="2.3" fill="{BLUE}" stroke="{SURFACE}" stroke-width="0.7"/>')
+        # the first commit of a session in the second colour, drawn last so that it stays on top
+        for m in sorted(commits[s], reverse=True):
+            colour = ORANGE if m == min(commits[s]) else BLUE
+            out.append(f'<circle cx="{px(m):.1f}" cy="{y:.1f}" r="2.3" fill="{colour}" stroke="{SURFACE}" stroke-width="0.7"/>')
     # two brackets above the plot: the first commits and the ends of the sessions
     for lo, hi, label, anchor in ((min(first), max(first), f"first commit: {min(first):.1f} to {max(first):.1f} min", "start"),
                                   (min(length.values()), max(length.values()),
                                    f"end of the session: {min(length.values()):.1f} to {max(length.values()):.1f} min", "end")):
         y = top - 9
-        out.append(f'<path d="M{px(lo):.1f} {y + 3} V{y} H{px(hi):.1f} V{y + 3}" fill="none" stroke="{INK}" stroke-width="1"/>')
+        colour = ORANGE if anchor == "start" else INK      # the bracket of the first commits matches their dots
+        out.append(f'<path d="M{px(lo):.1f} {y + 3} V{y} H{px(hi):.1f} V{y + 3}" fill="none" stroke="{colour}" stroke-width="1"/>')
         out.append(text(px(lo) - 1 if anchor == "start" else px(hi) + 1, y - 5, label, 8, anchor, INK))
     out.append(text(left + plot_w / 2, base + 27, "Minutes since the start of the session", 9, "middle", INK))
     out.append(text(0, 0, "Specialist session", 9, "middle", INK, f'transform="translate(8,{(top + base) / 2:.1f}) rotate(-90)"'))
     save("fig_commit_times", W, h, out)
     print(f"  {len(sessions)} sessions, {sum(len(c) for c in commits.values())} commits, first commit median {statistics.median(first):.1f} min")
+
+
+def specialist_commits():
+    """Minutes since the start of the session of every commit, per specialist session, in order."""
+    with open(ROOT / "solver_versions" / "versions.csv", newline="") as f:
+        versions = list(csv.DictReader(f))
+    commits = {}
+    for s in sorted({r["instance"] for r in versions}):
+        start = json.loads((ROOT / "sessions" / s / "session.json").read_text())["start_unix"]
+        commits[s] = sorted((datetime.datetime.strptime(r["commit_time"], "%Y-%m-%d %H:%M:%S").timestamp() - start) / 60
+                            for r in versions if r["instance"] == s)
+    return commits
+
+
+def commit_mean():
+    """One row per commit number: the mean minute of that commit, its earliest and latest time, and how many sessions have it."""
+    commits = specialist_commits()
+    most = max(len(c) for c in commits.values())
+    left, right, top, pitch = 62, 44, 8, 13
+    plot_w, base = W - left - right, top + pitch * most
+    px = lambda m: left + m / 60 * plot_w
+    out = []
+    for t in range(0, 61, 10):
+        out.append(line(px(t), top, px(t), base, GRID))
+        out.append(text(px(t), base + 12, t, 8, "middle"))
+    for n in range(most):
+        times = [c[n] for c in commits.values() if len(c) > n]
+        y = top + pitch * n + pitch / 2
+        label = ["1st", "2nd", "3rd"][n] if n < 3 else f"{n + 1}th"
+        out.append(text(left - 8, y + 2.8, f"{label} commit", 8, "end", INK))
+        out.append(line(px(min(times)), y, px(max(times)), y, AXIS, 2))
+        out.append(f'<circle cx="{px(statistics.mean(times)):.1f}" cy="{y:.1f}" r="3.2" fill="{BLUE}" '
+                   f'stroke="{SURFACE}" stroke-width="0.8"/>')
+        out.append(text(W - right + 8, y + 2.8, f"{len(times)}", 8, "start"))
+    out.append(text(W - right + 8, top - 1, "sessions", 7.5, "start"))
+    out.append(text(left + plot_w / 2, base + 27, "Minutes since the start of the session", 9, "middle", INK))
+    save("fig_commit_mean", W, int(base + 34), out)
+    for n in range(most):
+        times = [c[n] for c in commits.values() if len(c) > n]
+        print(f"  commit {n + 1}: {len(times)} sessions, mean {statistics.mean(times):.1f}, {min(times):.1f} to {max(times):.1f} min")
+
+
+def commit_counts():
+    """One bar per specialist session: its number of commits."""
+    commits = specialist_commits()
+    sessions = sorted(commits)
+    left, right, top, unit = 30, 6, 12, 7.5
+    step = (W - left - right) / len(sessions)
+    base = top + unit * 10
+    out = []
+    for v in (0, 5, 10):
+        out.append(line(left - 3, base - unit * v, W - right, base - unit * v, GRID if v else AXIS))
+        out.append(text(left - 7, base - unit * v + 2.8, v, 8, "end"))
+    for k, s in enumerate(sessions):
+        n, x = len(commits[s]), left + step * k + step / 2
+        out.append(f'<rect x="{x - step * 0.36:.1f}" y="{base - unit * n:.1f}" width="{step * 0.72:.1f}" height="{unit * n:.1f}" fill="{BLUE}"/>')
+        out.append(text(x, base - unit * n - 3, n, 7, "middle", INK))
+        if k == 0 or (k + 1) % 5 == 0:
+            out.append(text(x, base + 11, s, 8, "middle"))
+    out.append(text(left + (W - left - right) / 2, base + 26, "Specialist session", 9, "middle", INK))
+    out.append(text(0, 0, "Commits", 9, "middle", INK, f'transform="translate(8,{(top + base) / 2:.1f}) rotate(-90)"'))
+    save("fig_commit_counts", W, int(base + 33), out)
+    counts = [len(c) for c in commits.values()]
+    print(f"  commits per session: {min(counts)} to {max(counts)}, median {statistics.median(counts)}, total {sum(counts)}")
 
 
 def own_rank():
@@ -265,6 +332,47 @@ def own_rank():
     out.append(text(W / 2, base + 29, "Rank of a specialist on its own focus instance (1 = best of the 30 specialists)", 9, "middle", INK))
     save("fig_own_rank", W, h, out)
     print(f"  mean rank {mean:.2f}, first places {sum(v == 1 for v in own.values())}")
+
+
+def own_rank_bars():
+    """One bar per specialist: its rank among the 30 specialists on its own focus instance, with the value above the bar."""
+    rows = [r for r in read("solver_instance.csv") if r["kind"] == "specialist" and r["set"] == "public"]
+    spec = sorted({r["solver"] for r in rows})
+    med = {(r["solver"], r["instance"]): float(r["cost_median"]) if r["cost_median"] else None for r in rows}
+    own = {}
+    for s in spec:
+        i = s.split("-")[0]
+        own[i] = dict(zip(spec, avg_ranks([med[(t, i)] for t in spec])))[s]
+    mean, chance = statistics.mean(own.values()), (len(spec) + 1) / 2
+    names = sorted(own)
+    left, right, top, unit = 30, 70, 10, 3.3
+    step = (W - left - right) / len(names)
+    base = top + unit * len(spec)
+    py = lambda v: base - unit * v
+    out = []
+    for v in (0, 10, 20, 30):
+        out.append(line(left - 3, py(v), W - right, py(v), GRID if v else AXIS))
+        if v:
+            out.append(text(left - 7, py(v) + 2.8, v, 8, "end"))
+    # the two reference levels are drawn first, so that the bars and their values stay on top
+    out.append(line(left - 3, py(chance), W - right + 4, py(chance), INK2, 1, "3 3"))
+    out.append(text(W - right + 7, py(chance) + 2.8, f"by chance: {chance:g}", 7.5, "start", INK2))
+    out.append(line(left - 3, py(mean), W - right + 4, py(mean), INK, 1.2))
+    out.append(text(W - right + 7, py(mean) + 2.8, f"mean: {mean:.1f}", 7.5, "start", INK))
+    centre = lambda k: left + step * k + step / 2
+    for k, i in enumerate(names):          # a clear patch behind each value, so that a reference line does not cross it
+        label = f"{own[i]:g}"
+        out.append(f'<rect x="{centre(k) - len(label) * 1.9 - 0.8:.1f}" y="{py(own[i]) - 8.2:.1f}" width="{len(label) * 3.8 + 1.6:.1f}" height="7.2" fill="{SURFACE}"/>')
+    for k, i in enumerate(names):
+        v, x = own[i], centre(k)
+        out.append(f'<rect x="{x - step * 0.36:.1f}" y="{py(v):.1f}" width="{step * 0.72:.1f}" height="{unit * v:.1f}" fill="{ORANGE}"/>')
+        out.append(text(x, py(v) - 2.5, f"{v:g}", 6, "middle", INK))
+        if k == 0 or (k + 1) % 5 == 0:
+            out.append(text(x, base + 11, i, 8, "middle"))
+    out.append(text(left + (W - left - right) / 2, base + 26, "Specialist, by its focus instance", 9, "middle", INK))
+    out.append(text(0, 0, "Rank on own instance", 9, "middle", INK, f'transform="translate(8,{(top + base) / 2:.1f}) rotate(-90)"'))
+    save("fig_own_rank_bars", W, int(base + 33), out)
+    print(f"  own rank: mean {mean:.2f}, first places {sum(v == 1 for v in own.values())}, better than chance {sum(v < chance for v in own.values())}")
 
 
 def scatter():
@@ -407,7 +515,10 @@ def places():
 
 if __name__ == "__main__":
     commit_times()
+    commit_mean()
+    commit_counts()
     own_rank()
+    own_rank_bars()
     scatter()
     hidden_gap()
     places()
