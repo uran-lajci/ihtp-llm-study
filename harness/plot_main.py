@@ -294,7 +294,7 @@ def commit_mean():
         label = ["1st", "2nd", "3rd"][n] if n < 3 else f"{n + 1}th"
         out.append(text(left - 8, y + 2.8, f"{label} commit", 8, "end", INK))
         out.append(line(px(min(times)), y, px(max(times)), y, AXIS, 2))
-        out.append(f'<circle cx="{px(statistics.mean(times)):.1f}" cy="{y:.1f}" r="3.2" fill="{BLUE}" '
+        out.append(f'<circle cx="{px(statistics.mean(times)):.1f}" cy="{y:.1f}" r="3.2" fill="{ORANGE}" '
                    f'stroke="{SURFACE}" stroke-width="0.8"/>')
         out.append(text(W - right + 8, y + 2.8, f"{len(times)}", 8, "start"))
     out.append(text(W - right + 8, top - 1, "sessions", 7.5, "start"))
@@ -305,28 +305,88 @@ def commit_mean():
         print(f"  commit {n + 1}: {len(times)} sessions, mean {statistics.mean(times):.1f}, {min(times):.1f} to {max(times):.1f} min")
 
 
+def session_columns(left, right, gap=10):
+    """x position of one column per session: the 30 specialist sessions, a gap, the 10 generalist sessions."""
+    spec = [f"i{k:02d}" for k in range(1, 31)]
+    gen = [f"g{k:02d}" for k in range(1, 11)]
+    step = (W - left - right - gap) / (len(spec) + len(gen))
+    x = {s: left + step * k + step / 2 for k, s in enumerate(spec)}
+    x.update({g: left + step * (len(spec) + k) + gap + step / 2 for k, g in enumerate(gen)})
+    return spec, gen, step, x
+
+
+def column_labels(out, spec, gen, x, base):
+    """Names under every fifth column and the two group titles."""
+    for names in (spec, gen):
+        for k, s in enumerate(names):
+            if k == 0 or (k + 1) % 5 == 0:
+                out.append(text(x[s], base + 11, s, 8, "middle"))
+    out.append(text((x[spec[0]] + x[spec[-1]]) / 2, base + 26, "Specialist sessions", 9, "middle", INK))
+    out.append(text((x[gen[0]] + x[gen[-1]]) / 2, base + 26, "Generalist sessions", 9, "middle", INK))
+
+
 def commit_counts():
-    """One bar per specialist session: its number of commits."""
-    commits = specialist_commits()
-    sessions = sorted(commits)
-    left, right, top, unit = 30, 6, 12, 7.5
-    step = (W - left - right) / len(sessions)
-    base = top + unit * 10
+    """One bar per development session: its number of commits. Specialists orange, generalists blue."""
+    with open(ROOT / "config" / "solver_versions.csv", newline="") as f:
+        count = collections.Counter(r["session"] for r in csv.DictReader(f))
+    left, right, top = 30, 4, 12
+    spec, gen, step, x = session_columns(left, right)
+    top_value = 16
+    unit = 6.2
+    base = top + unit * top_value
     out = []
-    for v in (0, 5, 10):
+    for v in (0, 5, 10, 15):
         out.append(line(left - 3, base - unit * v, W - right, base - unit * v, GRID if v else AXIS))
         out.append(text(left - 7, base - unit * v + 2.8, v, 8, "end"))
-    for k, s in enumerate(sessions):
-        n, x = len(commits[s]), left + step * k + step / 2
-        out.append(f'<rect x="{x - step * 0.36:.1f}" y="{base - unit * n:.1f}" width="{step * 0.72:.1f}" height="{unit * n:.1f}" fill="{BLUE}"/>')
-        out.append(text(x, base - unit * n - 3, n, 7, "middle", INK))
-        if k == 0 or (k + 1) % 5 == 0:
-            out.append(text(x, base + 11, s, 8, "middle"))
-    out.append(text(left + (W - left - right) / 2, base + 26, "Specialist session", 9, "middle", INK))
+    for names, colour in ((spec, ORANGE), (gen, BLUE)):
+        for s in names:
+            n = count[s]
+            out.append(f'<rect x="{x[s] - step * 0.36:.1f}" y="{base - unit * n:.1f}" width="{step * 0.72:.1f}" height="{unit * n:.1f}" fill="{colour}"/>')
+            out.append(text(x[s], base - unit * n - 2.5, n, 5.8, "middle", INK))
+    column_labels(out, spec, gen, x, base)
     out.append(text(0, 0, "Commits", 9, "middle", INK, f'transform="translate(8,{(top + base) / 2:.1f}) rotate(-90)"'))
     save("fig_commit_counts", W, int(base + 33), out)
-    counts = [len(c) for c in commits.values()]
-    print(f"  commits per session: {min(counts)} to {max(counts)}, median {statistics.median(counts)}, total {sum(counts)}")
+    for names, label in ((spec, "specialist"), (gen, "generalist")):
+        c = [count[s] for s in names]
+        print(f"  commits per {label} session: {min(c)} to {max(c)}, median {statistics.median(c)}, total {sum(c)}")
+
+
+def code_lines():
+    """One column per solver: the number of source lines of its first and of its last committed version."""
+    first, last = {}, {}
+    for name in ("version_features.csv", "generalist_version_features.csv"):
+        with open(ROOT / "results" / "analysis" / name, newline="") as f:
+            for r in csv.DictReader(f):                     # the rows of a session are in the order of its versions
+                first.setdefault(r["instance"], int(r["lines"]))
+                last[r["instance"]] = int(r["lines"])
+    left, right, top = 34, 4, 22
+    spec, gen, step, x = session_columns(left, right)
+    unit = 0.13                                              # points per line
+    base = top + unit * 1000
+    py = lambda v: base - unit * v
+    out = []
+    for v in (0, 250, 500, 750, 1000):
+        out.append(line(left - 3, py(v), W - right, py(v), GRID if v else AXIS))
+        out.append(text(left - 7, py(v) + 2.8, v, 8, "end"))
+    for names, colour in ((spec, ORANGE), (gen, BLUE)):
+        for s in names:
+            out.append(line(x[s], py(first[s]), x[s], py(last[s]), colour, 1.6))
+            out.append(f'<circle cx="{x[s]:.1f}" cy="{py(first[s]):.1f}" r="2.2" fill="{SURFACE}" stroke="{colour}" stroke-width="1.2"/>')
+            out.append(f'<circle cx="{x[s]:.1f}" cy="{py(last[s]):.1f}" r="2.4" fill="{colour}"/>')
+    # key: an open mark for the first version, a filled mark for the last
+    kx = left + 2
+    out.append(f'<circle cx="{kx + 3:.1f}" cy="9" r="2.2" fill="{SURFACE}" stroke="{INK2}" stroke-width="1.2"/>')
+    out.append(text(kx + 9, 12, "first version", 8))
+    out.append(f'<circle cx="{kx + 72:.1f}" cy="9" r="2.4" fill="{INK2}"/>')
+    out.append(text(kx + 78, 12, "last version", 8))
+    column_labels(out, spec, gen, x, base)
+    out.append(text(0, 0, "Lines of source code", 9, "middle", INK, f'transform="translate(8,{(top + base) / 2:.1f}) rotate(-90)"'))
+    save("fig_code_lines", W, int(base + 33), out)
+    for names, label in ((spec, "specialists"), (gen, "generalists")):
+        a, b = [first[s] for s in names], [last[s] for s in names]
+        g = [last[s] - first[s] for s in names]
+        print(f"  {label}: first {min(a)} to {max(a)} (median {statistics.median(a)}), last {min(b)} to {max(b)} (median {statistics.median(b)}), "
+              f"growth {min(g)} to {max(g)} (median {statistics.median(g)})")
 
 
 def own_rank():
@@ -544,6 +604,7 @@ if __name__ == "__main__":
     commit_times()
     commit_mean()
     commit_counts()
+    code_lines()
     own_rank()
     own_rank_bars()
     scatter()
